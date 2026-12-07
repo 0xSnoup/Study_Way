@@ -1,143 +1,179 @@
 /* ==========================================================================
-   StudyWay Tunisia - Design Tokens & CSS Variables
+   StudyWay Tunisia - Design Tokens (BlockFrame × Wireframe Sketch Edition)
    ========================================================================== */
 
 :root {
+  /* BlockFrame Pastel-Neon Palette + Wireframe Paper Tones */
+  --nb-pink: #FE90E8;
+  --nb-blue: #C0F7FE;
+  --nb-green: #99E885;
+  --nb-yellow: #F7CB46;
+  --nb-cream: #FFDC8B;
+  --nb-offwhite: #FFFDF5;
+
+  --sketch-paper: #fbf6ec;
+  --sketch-paper-tint: #f5eedf;
+  --sketch-grid: #e3d8b8;
+  --sketch-ink: #1e1b18;
+  --sketch-pencil: #4d473d;
+  --sketch-accent: #d8482b;
+  --sketch-highlight: #f9d27c;
+  --note-yellow: #fff19a;
+  --note-pink: #ffd5c9;
+
   /* Color Palette - Light Theme */
-  --bg-primary: #f5f7fb;
-  --bg-secondary: #f1f5f9;
-  --bg-surface: #ffffff;
-  --bg-surface-hover: #f8fafc;
-  --bg-surface-active: #f1f5f9;
+  --bg-primary: #fbf6ec;
+  --bg-secondary: #f5eedf;
+  --bg-surface: #fffdf5;
+  --bg-surface-hover: #fff7df;
+  --bg-surface-active: #f9d27c;
   --bg-card: #ffffff;
-  --bg-input: #ffffff;
-  --bg-modal: #ffffff;
+  --bg-input: #fffdf5;
+  --bg-modal: #fffdf5;
 
   /* Text & Content */
-  --text-primary: #0b1b33;
-  --text-secondary: #33425b;
-  --text-muted: #64748b;
-  --text-light: #94a3b8;
+  --text-primary: #141210;
+  --text-secondary: #3b352c;
+  --text-muted: #5c5448;
+  --text-light: #8a8070;
   --text-inverse: #ffffff;
 
-  /* Primary Brand Colors (Deep Navy / Classic Academic) */
-  /* Brand palette extracted from the StudyWay logo */
+  /* Brand & Semantic Accents */
   --brand-navy: #052954;
   --brand-navy-deep: #031c3c;
   --brand-blue: #063c76;
-  --brand-gold: #d89933;
-  --brand-gold-light: #e8b455;
+  --brand-gold: #F7CB46;
+  --brand-gold-light: #FFDC8B;
 
-  --color-primary: #052954;
-  --color-primary-hover: #0a3d7a;
-  --color-primary-light: #e9eff8;
-  --color-primary-rgb: 5, 41, 84;
+  --color-primary: #141210;
+  --color-primary-hover: #2d2924;
+  --color-primary-light: #f9d27c;
+  --color-primary-rgb: 20, 18, 16;
 
-  /* Accent Colors */
-  --color-accent: #0a4a94;
-  --color-accent-hover: #063c76;
-  --color-accent-light: #eaf1fb;
+  --color-accent: #d8482b;
+  --color-accent-hover: #b8381e;
+  --color-accent-light: #ffd5c9;
 
-  --color-gold: #a86a0f;            /* gold for text on light backgrounds (AA contrast) */
-  --color-gold-bright: #d89933;     /* logo gold, for fills & accents */
-  --color-gold-hover: #c4871f;
-  --color-gold-light: #fbf1dc;
+  --color-gold: #9a6500;
+  --color-gold-bright: #F7CB46;
+  --color-gold-hover: #e5b832;
+  --color-gold-light: #fff19a;
 
   /* Status Colors */
-  --color-success: #15803d;
-  --color-success-bg: #f0fdf4;
-  --color-success-border: #bbf7d0;
+  --color-success: #14532d;
+  --color-success-bg: #dcfce7;
+  --color-success-border: #1e1b18;
 
-  --color-warning: #b45309;
-  --color-warning-bg: #fffbeb;
-  --color-warning-border: #fde68a;
+  --color-warning: #854d0e;
+  --color-warning-bg: #fef08a;
+  --color-warning-border: #1e1b18;
 
-  --color-danger: #b91c1c;
-  --color-danger-bg: #fef2f2;
-  --color-danger-border: #fecaca;
+  --color-danger: #991b1b;
+  --color-danger-bg: #fecaca;
+  --color-danger-border: #1e1b18;
 
-  --color-info: #0369a1;
-  --color-info-bg: #f0f9ff;
-  --color-info-border: #bae6fd;
+  --color-info: #0c4a6e;
+  --color-info-bg: #C0F7FE;
+  --color-info-border: #1e1b18;
 
-  /* Borders & Dividers */
-  --border-color: #e2e8f0;
-  --border-color-focus: #0a4a94;
-  --border-color-subtle: #f1f5f9;
+  /* Chunky Borders & Hard Offset Shadows */
+  --border-ink: #1e1b18;
+  --border-color: #1e1b18;
+  --border-color-soft: #c8bfa9;
+  --border-color-focus: #d8482b;
+  --border-color-subtle: #e3d8b8;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(5, 41, 84, 0.09), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
-  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.05);
-  --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 3px 3px 0px #1e1b18;
+  --shadow-md: 5px 5px 0px #1e1b18;
+  --shadow-lg: 7px 7px 0px #1e1b18;
+  --shadow-xl: 10px 10px 0px #1e1b18;
 
-  /* Radius */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  /* Crisp BlockFrame Radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
   --radius-full: 9999px;
 
+  /* Typography */
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --font-serif: 'DM Serif Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hand: 'Caveat', 'Patrick Hand', cursive;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
   /* Layout & Spacing */
-  --max-width: 1240px;
+  --max-width: 1260px;
   --nav-height: 78px;
-  --transition-fast: 0.15s ease;
-  --transition-normal: 0.25s ease;
+  --transition-fast: 0.14s ease;
+  --transition-normal: 0.22s ease;
 }
 
-/* Dark Theme Overrides */
+/* Dark Theme Overrides (Blueprint Darkroom + Neon BlockFrame) */
 [data-theme="dark"] {
-  --bg-primary: #061528;
-  --bg-secondary: #0a1d38;
-  --bg-surface: #0e2444;
-  --bg-surface-hover: #143059;
-  --bg-surface-active: #1a3a6b;
-  --bg-card: #0e2444;
-  --bg-input: #143059;
-  --bg-modal: #0e2444;
+  --sketch-paper: #0f1722;
+  --sketch-paper-tint: #15202e;
+  --sketch-grid: rgba(192, 247, 254, 0.08);
+  --sketch-ink: #f5efe0;
+  --sketch-pencil: #b8c2d1;
+  --sketch-accent: #ff785a;
+  --sketch-highlight: #F7CB46;
+  --note-yellow: #3b3315;
+  --note-pink: #3d1e26;
 
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --text-light: #64748b;
-  --text-inverse: #0f172a;
+  --bg-primary: #0f1722;
+  --bg-secondary: #162231;
+  --bg-surface: #182536;
+  --bg-surface-hover: #213248;
+  --bg-surface-active: #F7CB46;
+  --bg-card: #162231;
+  --bg-input: #101926;
+  --bg-modal: #162231;
 
-  --color-primary: #7fb2ee;
-  --color-primary-hover: #a9cbf5;
-  --color-primary-light: rgba(127, 178, 238, 0.15);
-  --color-primary-rgb: 127, 178, 238;
+  --text-primary: #f8f5ec;
+  --text-secondary: #d4dce8;
+  --text-muted: #9aa8bc;
+  --text-light: #6e7d94;
+  --text-inverse: #141210;
 
-  --color-accent: #5fa0ea;
-  --color-accent-hover: #8ebcf2;
-  --color-accent-light: rgba(95, 160, 234, 0.15);
+  --color-primary: #F7CB46;
+  --color-primary-hover: #FFDC8B;
+  --color-primary-light: rgba(247, 203, 70, 0.18);
+  --color-primary-rgb: 247, 203, 70;
 
-  --color-gold: #e8b455;
-  --color-gold-bright: #e8b455;
-  --color-gold-hover: #f0c26e;
-  --color-gold-light: rgba(232, 180, 85, 0.15);
+  --color-accent: #ff785a;
+  --color-accent-hover: #ff947c;
+  --color-accent-light: rgba(255, 120, 90, 0.18);
 
-  --color-success: #4ade80;
-  --color-success-bg: rgba(74, 222, 128, 0.12);
-  --color-success-border: rgba(74, 222, 128, 0.25);
+  --color-gold: #F7CB46;
+  --color-gold-bright: #F7CB46;
+  --color-gold-hover: #FFDC8B;
+  --color-gold-light: rgba(247, 203, 70, 0.18);
 
-  --color-warning: #fbbf24;
-  --color-warning-bg: rgba(251, 191, 36, 0.12);
-  --color-warning-border: rgba(251, 191, 36, 0.25);
+  --color-success: #99E885;
+  --color-success-bg: rgba(153, 232, 133, 0.14);
+  --color-success-border: #99E885;
 
-  --color-danger: #f87171;
-  --color-danger-bg: rgba(248, 113, 113, 0.12);
-  --color-danger-border: rgba(248, 113, 113, 0.25);
+  --color-warning: #F7CB46;
+  --color-warning-bg: rgba(247, 203, 70, 0.14);
+  --color-warning-border: #F7CB46;
 
-  --color-info: #38bdf8;
-  --color-info-bg: rgba(56, 189, 248, 0.12);
-  --color-info-border: rgba(56, 189, 248, 0.25);
+  --color-danger: #FE90E8;
+  --color-danger-bg: rgba(254, 144, 232, 0.14);
+  --color-danger-border: #FE90E8;
 
-  --border-color: #1d3a66;
-  --border-color-focus: #7fb2ee;
-  --border-color-subtle: #143059;
+  --color-info: #C0F7FE;
+  --color-info-bg: rgba(192, 247, 254, 0.14);
+  --color-info-border: #C0F7FE;
 
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6);
+  --border-ink: #f5efe0;
+  --border-color: #3a4a60;
+  --border-color-soft: #2a374a;
+  --border-color-focus: #F7CB46;
+  --border-color-subtle: #1f2c3d;
+
+  --shadow-sm: 3px 3px 0px #000000;
+  --shadow-md: 5px 5px 0px #000000;
+  --shadow-lg: 7px 7px 0px #000000;
+  --shadow-xl: 10px 10px 0px #000000;
 }

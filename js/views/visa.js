@@ -2,6 +2,7 @@
  * StudyWay Tunisia - Visa & Administrative Procedures View
  */
 
+import { renderFlag } from "../config.js";
 import { COUNTRIES } from "../data/countries.js";
 import { SOURCES } from "../data/sources.js";
 import { BudgetService } from "../services/budget.js";
@@ -26,7 +27,7 @@ export function renderVisa(state) {
           class="tab-btn ${selectedCountry === code ? 'active' : ''}" 
           onclick="window.app.setActiveVisaCountry('${code}')"
         >
-          ${item.flag} ${item.name}
+          ${renderFlag(item.code, 18)} ${item.name}
         </button>
       `).join('')}
     </div>
@@ -34,11 +35,13 @@ export function renderVisa(state) {
     <!-- Active Country Guide -->
     <div class="country-card">
       <div class="country-header">
-        <div>
-          <span style="font-size: 2.2rem; margin-right: 0.5rem;">${c.flag}</span>
-          <span style="font-size: 1.6rem; font-weight: 700; color: var(--color-primary);">${c.name}</span>
-          <div class="card-subtitle" style="margin-top: 0.25rem;">
-            Type de visa : <b>${c.visaType}</b>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          ${renderFlag(c.code, 38)}
+          <div>
+            <span style="font-size: 1.6rem; font-weight: 700; color: var(--color-primary);">${c.name}</span>
+            <div class="card-subtitle" style="margin-top: 0.15rem;">
+              Type de visa : <b>${c.visaType}</b>
+            </div>
           </div>
         </div>
         <div style="text-align: right;">

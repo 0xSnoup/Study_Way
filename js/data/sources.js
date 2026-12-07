@@ -105,118 +105,118 @@ export const SOURCES = [
     id: "s_nl",
     name: "IND Pays-Bas",
     url: "https://ind.nl/en",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Pays-Bas)",
+    desc: "Norme financière officielle IND (1 130,77 €/mois) et procédure MVV/VVR.",
     country: "NL",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_gb",
     name: "GOV.UK Student visa",
     url: "https://www.gov.uk/student-visa",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Royaume-Uni)",
+    desc: "Exigences CAS, règle des 28 jours (1 570 £ Londres / 1 203 £ hors Londres) et IHS.",
     country: "GB",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_es",
     name: "Ministère des Affaires étrangères d'Espagne",
     url: "https://www.exteriores.gob.es",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Espagne)",
+    desc: "Visas d'études, barème IPREM (600 €/mois) et homologation UNEDassis.",
     country: "ES",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_ch",
     name: "Secrétariat d'État aux migrations (SEM)",
     url: "https://www.sem.admin.ch",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Suisse)",
+    desc: "Conditions d'admission ETH/EPFL et preuve de ressources cantonales (21k–24k CHF).",
     country: "CH",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_tr",
     name: "Türkiye Bursları",
     url: "https://www.turkiyeburslari.gov.tr",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Turquie)",
+    desc: "Bourses complètes du gouvernement turc et permis d'études İkamet.",
     country: "TR",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_ro",
     name: "Ministère roumain de l'Éducation",
     url: "https://www.edu.ro",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Roumanie)",
+    desc: "Lettres d'acceptation ministérielles, filières médicales FR/EN et visas D/SD.",
     country: "RO",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_pl",
     name: "NAWA Pologne",
     url: "https://nawa.gov.pl",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Pologne)",
+    desc: "Admission, visas nationaux D et bourses NAWA.",
     country: "PL",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_pt",
     name: "DGES Portugal",
     url: "https://www.dges.gov.pt",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Portugal)",
+    desc: "Visas D4 (920 €/mois), admissions internationales et titres AIMA.",
     country: "PT",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_hu",
     name: "Stipendium Hungaricum",
     url: "https://stipendiumhungaricum.hu",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Hongrie)",
+    desc: "Bourses bilatérales Tunisie-Hongrie (~250 places/an) et visas D.",
     country: "HU",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_ie",
-    name: "Source officielle — Irlande",
+    name: "Irish Immigration & Education in Ireland",
     url: "https://www.irishimmigration.ie",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Irlande)",
+    desc: "Visa étudiant Stamp 2 (10 000 € preuve de fonds) et Stamp 1G post-études.",
     country: "IE",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_se",
-    name: "Source officielle — Suède",
+    name: "Migrationsverket — Suède",
     url: "https://www.migrationsverket.se",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Suède)",
+    desc: "Permis de séjour pour études (10 656 SEK/mois) et UniversityAdmissions.se.",
     country: "SE",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_at",
-    name: "Source officielle — Autriche",
+    name: "OeAD — Study in Austria",
     url: "https://www.oead.at",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Autriche)",
+    desc: "Frais publics (726,72 €/semestre) et permis de séjour étudiant.",
     country: "AT",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_fi",
-    name: "Source officielle — Finlande",
+    name: "Migri — Study in Finland",
     url: "https://migri.fi",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Finlande)",
+    desc: "Permis de séjour étudiant (800 €/mois = 9 600 €/an) et bourses universitaires.",
     country: "FI",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_dk",
@@ -229,21 +229,21 @@ export const SOURCES = [
   },
   {
     id: "s_lu",
-    name: "Source officielle — Luxembourg",
+    name: "Guichet.lu & Université du Luxembourg",
     url: "https://men.public.lu",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Luxembourg)",
+    desc: "Autorisation de séjour étudiant (80% SSM ~18 652 €/an) et frais 400 €/semestre.",
     country: "LU",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_no",
-    name: "Source officielle — Norvège",
+    name: "UDI — Study in Norway",
     url: "https://www.udi.no",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Norvège)",
+    desc: "Dépôt de subsistance UDI (170 368 NOK/an) et règles de scolarité.",
     country: "NO",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_cn",
@@ -256,65 +256,65 @@ export const SOURCES = [
   },
   {
     id: "s_jp",
-    name: "Source officielle — Japon",
+    name: "Study in Japan & MEXT",
     url: "https://www.studyinjapan.go.jp",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Japon)",
+    desc: "Procédure COE, visas étudiants et bourses MEXT.",
     country: "JP",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_kr",
-    name: "Source officielle — Corée du Sud",
+    name: "Study in Korea & GKS",
     url: "https://www.studyinkorea.go.kr",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Corée du Sud)",
+    desc: "Visas D-2, Global Korea Scholarship (GKS) et universités anglophones.",
     country: "KR",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_ae",
-    name: "Source officielle — Émirats arabes unis",
+    name: "ICP — Émirats arabes unis",
     url: "https://icp.gov.ae",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (EAU)",
+    desc: "Visas de résidence étudiante sponsorisés par les universités.",
     country: "AE",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_qa",
-    name: "Source officielle — Qatar",
+    name: "MOI Qatar & Qatar Foundation",
     url: "https://www.moi.gov.qa",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Qatar)",
+    desc: "Permis de résidence étudiant et bourses Education City / Qatar University.",
     country: "QA",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_my",
-    name: "Source officielle — Malaisie",
+    name: "EMGS — Education Malaysia",
     url: "https://educationmalaysia.gov.my",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Malaisie)",
+    desc: "Visa Approval Letter (VAL), Student Pass et bourses MIS.",
     country: "MY",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_us",
-    name: "Source officielle — États-Unis",
+    name: "U.S. Department of State — Visas F-1",
     url: "https://travel.state.gov",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (États-Unis)",
+    desc: "Procédure I-20, frais SEVIS I-901 (350 $), visa F-1 et OPT STEM.",
     country: "US",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_au",
-    name: "Source officielle — Australie",
+    name: "Department of Home Affairs — Australie",
     url: "https://immi.homeaffairs.gov.au",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Australie)",
+    desc: "Student Visa Subclass 500 (capacité financière 29 710 AUD/an, OSHC, CoE).",
     country: "AU",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   }
 ];

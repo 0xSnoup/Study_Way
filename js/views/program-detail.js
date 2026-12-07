@@ -6,7 +6,7 @@ import { PROGRAMS } from "../data/programs.js";
 import { UNIVERSITIES } from "../data/universities.js";
 import { COUNTRIES } from "../data/countries.js";
 import { SOURCES } from "../data/sources.js";
-import { CONFIG } from "../config.js";
+import { CONFIG, renderFlag } from "../config.js";
 import { ScoringService } from "../services/scoring.js";
 import { BudgetService } from "../services/budget.js";
 import { Storage } from "../services/storage.js";
@@ -46,7 +46,7 @@ export function renderProgramDetail(programId) {
     <div class="card" style="margin-bottom: 1.5rem;">
       <div class="flex-between">
         <div>
-          <span class="flag-pill">${c.flag} ${c.name}</span>
+          <span class="flag-pill">${renderFlag(c.code, 18)} ${c.name}</span>
           <span class="tag" style="margin-left: 0.5rem;">${u.city}</span>
           <span class="tag">${u.ranking}</span>
         </div>

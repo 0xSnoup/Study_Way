@@ -2,6 +2,7 @@
  * StudyWay Tunisia - Intelligent Chatbot Counselor ("Mohamed Salah")
  */
 
+import { replaceFlagsInHtml } from "../config.js";
 import { Storage } from "../services/storage.js";
 import { PROGRAMS } from "../data/programs.js";
 import { UNIVERSITIES } from "../data/universities.js";
@@ -489,13 +490,15 @@ export const Chatbot = {
 
         <!-- Quick Suggestions Strip -->
         <div class="chatbot-suggestions" id="chatbot-suggestions">
+          ${replaceFlagsInHtml(`
           <button class="suggestion-chip" onclick="window.app.chatbot.sendMessage('Comment fonctionne Campus France Tunisie ?')">🇫🇷 Campus France</button>
           <button class="suggestion-chip" onclick="window.app.chatbot.sendMessage('Quel est le montant du compte bloqué en Allemagne ?')">🇩🇪 Compte bloqué</button>
           <button class="suggestion-chip" onclick="window.app.chatbot.sendMessage('Comment étudier au Canada et obtenir le CAQ ?')">🇨🇦 Canada & CAQ</button>
           <button class="suggestion-chip" onclick="window.app.chatbot.sendMessage('Comment obtenir les bourses DSU en Italie ?')">🇮🇹 Bourses Italie</button>
           <button class="suggestion-chip" onclick="window.app.chatbot.sendMessage('Comment transférer mon allocation études avec la BCT ?')">🏦 Banque Centrale (BCT)</button>
           <button class="suggestion-chip" onclick="window.app.chatbot.sendMessage('Comment faire légaliser mes diplômes tunisiens ?')">📜 Légalisation diplômes</button>
-          <button class="suggestion-chip" onclick="window.app.chatbot.sendMessage('Où passer le TCF ou le DELF en Tunisie ?')">🗣️ TCF à l\'IFT</button>
+          <button class="suggestion-chip" onclick="window.app.chatbot.sendMessage('Où passer le TCF ou le DELF en Tunisie ?')">🗣️ TCF à l'IFT</button>
+          `)}
         </div>
 
         <!-- Input Footer -->
@@ -529,18 +532,18 @@ export const Chatbot = {
         <div class="chat-msg ${m.sender}">
           ${isBot ? '<div class="chatbot-avatar" style="width: 28px; height: 28px; font-size: 0.95rem; align-self: flex-end;">👨🏻‍🎓</div>' : ''}
           <div class="chat-bubble">
-            <div>${m.text}</div>
+            <div>${replaceFlagsInHtml(m.text)}</div>
             ${m.actions && m.actions.length ? `
               <div class="chat-actions">
                 ${m.actions.map(act => {
                   if (act.query) {
-                    return `<button class="chat-action-btn" onclick="window.app.chatbot.sendMessage('${escapeQuotes(act.query)}')">${escapeHtml(act.label)}</button>`;
+                    return `<button class="chat-action-btn" onclick="window.app.chatbot.sendMessage('${escapeQuotes(act.query)}')">${replaceFlagsInHtml(escapeHtml(act.label))}</button>`;
                   } else if (act.programId) {
-                    return `<button class="chat-action-btn" onclick="window.app.showProgramDetail(${act.programId}); window.app.chatbot.close();">${escapeHtml(act.label)}</button>`;
+                    return `<button class="chat-action-btn" onclick="window.app.showProgramDetail(${act.programId}); window.app.chatbot.close();">${replaceFlagsInHtml(escapeHtml(act.label))}</button>`;
                   } else if (act.filter) {
-                    return `<button class="chat-action-btn" onclick="window.app.setSearchFilter(${JSON.stringify(act.filter).replace(/"/g, '&quot;')}); window.app.navigate('search'); window.app.chatbot.close();">${escapeHtml(act.label)}</button>`;
+                    return `<button class="chat-action-btn" onclick="window.app.setSearchFilter(${JSON.stringify(act.filter).replace(/"/g, '&quot;')}); window.app.navigate('search'); window.app.chatbot.close();">${replaceFlagsInHtml(escapeHtml(act.label))}</button>`;
                   } else if (act.view) {
-                    return `<button class="chat-action-btn" onclick="window.app.navigate('${act.view}', '${act.tab || act.country || ''}'); window.app.chatbot.close();">${escapeHtml(act.label)}</button>`;
+                    return `<button class="chat-action-btn" onclick="window.app.navigate('${act.view}', '${act.tab || act.country || ''}'); window.app.chatbot.close();">${replaceFlagsInHtml(escapeHtml(act.label))}</button>`;
                   }
                   return '';
                 }).join('')}

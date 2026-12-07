@@ -2,6 +2,7 @@
  * StudyWay Tunisia - Language Tests & Certification Centers View
  */
 
+import { renderFlag, replaceFlagsInHtml } from "../config.js";
 import { TESTS } from "../data/tests.js";
 
 export function renderTests() {
@@ -16,7 +17,7 @@ export function renderTests() {
     <!-- Overview Cards Grid -->
     <div class="grid grid-3" style="margin-bottom: 2rem;">
       <div class="card" style="border-top: 4px solid var(--color-primary);">
-        <div class="badge badge-info" style="margin-bottom: 0.5rem;">Français 🇫🇷 🇨🇦 🇧🇪</div>
+        <div class="badge badge-info" style="margin-bottom: 0.5rem;">Français ${renderFlag("FR", 16)} ${renderFlag("CA", 16)} ${renderFlag("BE", 16)}</div>
         <h3 style="font-size: 1.1rem;">TCF, DELF & TEF</h3>
         <p style="font-size: 0.88rem; color: var(--text-secondary);">
           Indispensables pour Campus France Tunisie et les universités québécoises. Sessions régulières à l'Institut Français de Tunisie (Tunis, Sousse, Sfax).
@@ -24,7 +25,7 @@ export function renderTests() {
       </div>
 
       <div class="card" style="border-top: 4px solid var(--brand-gold);">
-        <div class="badge badge-info" style="margin-bottom: 0.5rem;">Anglais 🇬🇧 🇺🇸 🇨🇦 🇩🇪 🇮🇹</div>
+        <div class="badge badge-info" style="margin-bottom: 0.5rem;">Anglais ${renderFlag("GB", 16)} ${renderFlag("US", 16)} ${renderFlag("CA", 16)} ${renderFlag("DE", 16)} ${renderFlag("IT", 16)}</div>
         <h3 style="font-size: 1.1rem;">IELTS Academic & TOEFL iBT</h3>
         <p style="font-size: 0.88rem; color: var(--text-secondary);">
           Requis pour tous les cursus 100% en anglais. Examens organisés par le British Council (Berges du Lac) et Amideast (Cité El Khadra).
@@ -32,7 +33,7 @@ export function renderTests() {
       </div>
 
       <div class="card" style="border-top: 4px solid #b45309;">
-        <div class="badge badge-warning" style="margin-bottom: 0.5rem;">Allemand 🇩🇪 🇦🇹</div>
+        <div class="badge badge-warning" style="margin-bottom: 0.5rem;">Allemand ${renderFlag("DE", 16)} ${renderFlag("AT", 16)}</div>
         <h3 style="font-size: 1.1rem;">TestDaF & Goethe-Zertifikat</h3>
         <p style="font-size: 0.88rem; color: var(--text-secondary);">
           Exigés pour les universités allemandes germanophones (C1/TDN 4). Préparation et sessions officielles au Goethe-Institut Tunis (Lafayette).
@@ -59,7 +60,7 @@ export function renderTests() {
               <td>
                 <b style="color: var(--color-primary);">${escapeHtml(t.name)}</b>
                 <div class="input-help" style="margin-top: 3px;">
-                  Destinations : ${t.targetCountries.join(', ')}
+                  Destinations : ${replaceFlagsInHtml(t.targetCountries.join(', '))}
                 </div>
               </td>
               <td>

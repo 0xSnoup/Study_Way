@@ -7,6 +7,30 @@ import { COUNTRIES } from "../data/countries.js";
 import { UNIVERSITIES } from "../data/universities.js";
 import { Storage } from "./storage.js";
 
+const CURRENCY_TO_TND = {
+  TND: 1,
+  EUR: CONFIG.EXCHANGE_RATES.EUR_TO_TND,
+  CAD: CONFIG.EXCHANGE_RATES.CAD_TO_TND,
+  GBP: CONFIG.EXCHANGE_RATES.GBP_TO_TND,
+  CHF: CONFIG.EXCHANGE_RATES.CHF_TO_TND,
+  USD: CONFIG.EXCHANGE_RATES.USD_TO_TND,
+  AUD: CONFIG.EXCHANGE_RATES.AUD_TO_TND,
+  SEK: CONFIG.EXCHANGE_RATES.SEK_TO_TND,
+  NOK: CONFIG.EXCHANGE_RATES.NOK_TO_TND
+};
+
+const CURRENCY_LABELS = {
+  TND: " DT",
+  EUR: " €",
+  CAD: " $ CAD",
+  GBP: " £",
+  CHF: " CHF",
+  USD: " $",
+  AUD: " $ AUD",
+  SEK: " SEK",
+  NOK: " NOK"
+};
+
 export const BudgetService = {
   // Get active currency preference ('EUR' or 'TND')
   getCurrentCurrency() {
@@ -19,44 +43,26 @@ export const BudgetService = {
     }
   },
 
-  // Convert any amount to the desired target currency
-  convert(amount, fromCurrency, toCurrency) {
+  // Convert any supported currency to the desired target currency
+  convert(amount, fromCurrency = "EUR", toCurrency = "EUR") {
     if (fromCurrency === toCurrency) return amount;
-
-    // Convert from source to TND baseline first
-    let amountInTnd = amount;
-    if (fromCurrency === "EUR") {
-      amountInTnd = amount * CONFIG.EXCHANGE_RATES.EUR_TO_TND;
-    } else if (fromCurrency === "CAD") {
-      amountInTnd = amount * CONFIG.EXCHANGE_RATES.CAD_TO_TND;
-    }
-
-    // Convert from TND baseline to target currency
-    if (toCurrency === "TND") return amountInTnd;
-    if (toCurrency === "EUR") return amountInTnd * CONFIG.EXCHANGE_RATES.TND_TO_EUR;
-    if (toCurrency === "CAD") return amountInTnd * CONFIG.EXCHANGE_RATES.TND_TO_CAD;
-
-    return amount;
+    const fromRate = CURRENCY_TO_TND[fromCurrency] || CURRENCY_TO_TND.EUR;
+    const toRate = CURRENCY_TO_TND[toCurrency] || CURRENCY_TO_TND.EUR;
+    return (amount * fromRate) / toRate;
   },
 
   // Format currency with symbol and French locale
-  format(amountInEurOrCad, sourceCurrency = "EUR", overrideTargetCurrency = null) {
+  format(amount, sourceCurrency = "EUR", overrideTargetCurrency = null) {
     const target = overrideTargetCurrency || this.getCurrentCurrency();
-    const converted = this.convert(amountInEurOrCad, sourceCurrency, target);
+    const converted = this.convert(amount, sourceCurrency, target);
     const rounded = Math.round(converted);
-
-    if (target === "TND") {
-      return rounded.toLocaleString("fr-FR") + " DT";
-    } else if (target === "CAD") {
-      return rounded.toLocaleString("fr-FR") + " $ CAD";
-    }
-    return rounded.toLocaleString("fr-FR") + " €";
+    return rounded.toLocaleString("fr-FR") + (CURRENCY_LABELS[target] || ` ${target}`);
   },
 
   // Helper to format both EUR and TND together: e.g. "2 770 € (~9 280 DT)"
-  formatDual(amountInEurOrCad, sourceCurrency = "EUR") {
-    const primary = this.format(amountInEurOrCad, sourceCurrency, "EUR");
-    const tnd = this.format(amountInEurOrCad, sourceCurrency, "TND");
+  formatDual(amount, sourceCurrency = "EUR") {
+    const primary = this.format(amount, sourceCurrency, "EUR");
+    const tnd = this.format(amount, sourceCurrency, "TND");
     return `${primary} (${tnd})`;
   },
 
@@ -68,18 +74,15 @@ export const BudgetService = {
     const country = COUNTRIES[uni.country];
     if (!country) return null;
 
-    const monthlyLiving = country.livingCostPerMonth;
-    const annualLiving = monthlyLiving * 12;
+    const srcCurrency = program.currency || country.currency || "EUR";
+    const countryCurr = country.currency || "EUR";
+    const toSrc = (amt, from = countryCurr) => this.convert(amt, from, srcCurrency);
 
-    // Itemized breakdown in native country currency
-    const isCad = program.currency === "CAD";
-    const srcCurrency = isCad ? "CAD" : "EUR";
-
-    // Convert standard items to program currency if needed
-    const flightInSrc = isCad ? country.flightRoundTrip * CONFIG.EXCHANGE_RATES.EUR_TO_CAD : country.flightRoundTrip;
-    const visaFeeInSrc = country.visaFee;
-    const campusFeeInSrc = country.campusFranceFee;
-    const insuranceInSrc = country.insuranceAnnual;
+    const annualLiving = toSrc((country.livingCostPerMonth || 800) * 12, countryCurr);
+    const flightInSrc = toSrc(country.flightRoundTrip || 300, "EUR");
+    const visaFeeInSrc = toSrc(country.visaFee || 0, countryCurr);
+    const campusFeeInSrc = toSrc(country.campusFranceFee || 0, countryCurr);
+    const insuranceInSrc = toSrc(country.insuranceAnnual || 0, countryCurr);
 
     const breakdown = {
       "Frais de scolarité": program.feePerYear,
@@ -125,7 +128,6 @@ export const BudgetService = {
     if (!dateString) return 0;
     const target = new Date(dateString);
     const now = new Date();
-    // Normalize to midnight
     target.setHours(0, 0, 0, 0);
     now.setHours(0, 0, 0, 0);
     const diffTime = target - now;

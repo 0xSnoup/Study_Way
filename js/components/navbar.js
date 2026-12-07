@@ -2,6 +2,7 @@
  * StudyWay Tunisia - Header & Navigation Component
  */
 
+import { CONFIG, renderFlag } from "../config.js";
 import { Storage } from "../services/storage.js";
 import { BudgetService } from "../services/budget.js";
 
@@ -32,7 +33,7 @@ export function renderNavbar(state) {
       <div class="logo" onclick="window.app.navigate('home')" role="link" aria-label="StudyWay Tunisie — Accueil">
         <img class="logo-img" src="assets/logo-icon.png" alt="" width="100" height="56">
         <span class="logo-word">Study<span>Way</span></span>
-        <span class="logo-badge">Tunisie 🇹🇳</span>
+        <span class="logo-badge">Tunisie ${renderFlag("TN", 18)}</span>
       </div>
 
       <nav id="main-nav" class="${state.mobileMenuOpen ? 'open' : ''}">

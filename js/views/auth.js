@@ -2,7 +2,7 @@
  * StudyWay Tunisia - Login / Sign-up page (sliding panel interface)
  */
 
-import { CONFIG } from "../config.js";
+import { CONFIG, renderFlag } from "../config.js";
 import { COUNTRIES } from "../data/countries.js";
 import { Auth } from "../services/auth.js";
 
@@ -24,9 +24,9 @@ export function renderAuth(state) {
         <span class="sa-orb sa-orb-1"></span>
         <span class="sa-orb sa-orb-2"></span>
         <span class="sa-orb sa-orb-3"></span>
-        <span class="sa-fl sa-fl-1">🇫🇷</span><span class="sa-fl sa-fl-2">🇩🇪</span>
-        <span class="sa-fl sa-fl-3">🇨🇦</span><span class="sa-fl sa-fl-4">🇮🇹</span>
-        <span class="sa-fl sa-fl-5">🇧🇪</span><span class="sa-fl sa-fl-6">🎓</span>
+        <span class="sa-fl sa-fl-1">${renderFlag("FR", 34)}</span><span class="sa-fl sa-fl-2">${renderFlag("DE", 34)}</span>
+        <span class="sa-fl sa-fl-3">${renderFlag("CA", 34)}</span><span class="sa-fl sa-fl-4">${renderFlag("IT", 34)}</span>
+        <span class="sa-fl sa-fl-5">${renderFlag("BE", 34)}</span><span class="sa-fl sa-fl-6">🎓</span>
       </div>
 
       <div class="sa-wrap">

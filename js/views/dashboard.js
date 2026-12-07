@@ -5,7 +5,7 @@
 import { PROGRAMS } from "../data/programs.js";
 import { UNIVERSITIES } from "../data/universities.js";
 import { COUNTRIES } from "../data/countries.js";
-import { CONFIG } from "../config.js";
+import { CONFIG, renderFlag } from "../config.js";
 import { BudgetService } from "../services/budget.js";
 import { Storage } from "../services/storage.js";
 import { Toast } from "../components/toast.js";
@@ -196,7 +196,7 @@ function renderTabProfile() {
           ${Object.entries(COUNTRIES).map(([code, c]) => `
             <label class="checkbox-label">
               <input type="checkbox" name="pref_countries" value="${code}" ${p.preferredCountries?.includes(code) ? 'checked' : ''}>
-              <span>${c.flag} ${c.name}</span>
+              <span>${renderFlag(c.code, 18)} ${c.name}</span>
             </label>
           `).join('')}
         </div>
@@ -230,7 +230,7 @@ function renderTabFavorites(favorites) {
         return `
           <div class="card">
             <div class="card-header">
-              <span class="flag-pill">${c.flag} ${c.name}</span>
+              <span class="flag-pill">${renderFlag(c.code, 18)} ${c.name}</span>
               <span class="tag">${u.city}</span>
             </div>
             <h3 class="card-title">${escapeHtml(p.name)}</h3>
@@ -288,7 +288,7 @@ function renderTabApplications(applications) {
               <tr>
                 <td>
                   <b style="color: var(--color-primary);">${escapeHtml(p.name)}</b>
-                  <div class="card-subtitle">${c.flag} ${escapeHtml(u.name)} (${u.city})</div>
+                  <div class="card-subtitle">${renderFlag(c.code, 16)} ${escapeHtml(u.name)} (${u.city})</div>
                 </td>
                 <td>
                   <select 
@@ -367,7 +367,7 @@ function renderTabDeadlines(allProgramIds) {
                 <td><b>${BudgetService.formatDate(p.deadline)}</b></td>
                 <td>
                   <b>${escapeHtml(p.name)}</b>
-                  <div class="card-subtitle">${c.flag} ${escapeHtml(u.name)} (${u.city})</div>
+                  <div class="card-subtitle">${renderFlag(c.code, 16)} ${escapeHtml(u.name)} (${u.city})</div>
                 </td>
                 <td>
                   <span class="badge ${days <= 30 ? 'badge-danger' : 'badge-info'}" style="font-size: 0.9rem;">
@@ -435,7 +435,7 @@ function renderTabChecklist(allProgramIds) {
       const c = COUNTRIES[code];
       return `
         <div class="card checklist-group" style="margin-top: 1.5rem;">
-          <h4>${c.flag} Pièces Spécifiques pour ${c.name} (${c.visaType.split('(')[0]})</h4>
+          <h4>${renderFlag(c.code, 22)} Pièces Spécifiques pour ${c.name} (${c.visaType.split('(')[0]})</h4>
           <div style="margin-top: 0.75rem;">
             ${c.specialDocs.map((doc, idx) => {
               const key = `country_${code}_${idx}`;

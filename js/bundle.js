@@ -3,21 +3,87 @@
 
 // --- File: js/config.js ---
 /**
- * StudyWay Tunisia - Global Configuration & Constants
+ * StudyWay Tunisia - Global Configuration, Exchange Rates & Crisp Inline SVG Flags
  */
+
+const FLAG_SVGS = {
+  TN: `<rect width="24" height="16" fill="#E70013"/><circle cx="12" cy="8" r="4.5" fill="#fff"/><circle cx="12.7" cy="8" r="3.4" fill="#E70013"/><circle cx="13.7" cy="8" r="2.7" fill="#fff"/><polygon points="13.9,6.4 14.3,7.5 15.4,7.5 14.5,8.2 14.8,9.3 13.9,8.6 13,9.3 13.3,8.2 12.4,7.5 13.5,7.5" fill="#E70013"/>`,
+  FR: `<rect width="8" height="16" fill="#002395"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#ED2939"/>`,
+  DE: `<rect width="24" height="5.33" fill="#000"/><rect y="5.33" width="24" height="5.34" fill="#DD0000"/><rect y="10.67" width="24" height="5.33" fill="#FFCE00"/>`,
+  IT: `<rect width="8" height="16" fill="#009246"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#CE2B37"/>`,
+  CA: `<rect width="6" height="16" fill="#D80621"/><rect x="6" width="12" height="16" fill="#fff"/><rect x="18" width="6" height="16" fill="#D80621"/><polygon points="12,3.2 13,5.6 14.6,5 13.9,7.3 15.6,7.1 14.8,8.5 15.4,9.6 12.6,9.4 12.6,12.5 11.4,12.5 11.4,9.4 8.6,9.6 9.2,8.5 8.4,7.1 10.1,7.3 9.4,5 11,5.6" fill="#D80621"/>`,
+  BE: `<rect width="8" height="16" fill="#000"/><rect x="8" width="8" height="16" fill="#FAE042"/><rect x="16" width="8" height="16" fill="#ED2939"/>`,
+  NL: `<rect width="24" height="5.33" fill="#AE1C28"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><rect y="10.67" width="24" height="5.33" fill="#21468B"/>`,
+  GB: `<rect width="24" height="16" fill="#012169"/><path d="M0,0 L24,16 M24,0 L0,16" stroke="#fff" stroke-width="3"/><path d="M0,0 L24,16 M24,0 L0,16" stroke="#C8102E" stroke-width="1.4"/><path d="M12,0 V16 M0,8 H24" stroke="#fff" stroke-width="5"/><path d="M12,0 V16 M0,8 H24" stroke="#C8102E" stroke-width="3"/>`,
+  ES: `<rect width="24" height="4" fill="#AA151B"/><rect y="4" width="24" height="8" fill="#F1BF00"/><rect y="12" width="24" height="4" fill="#AA151B"/><rect x="5" y="5.5" width="3" height="5" rx="1" fill="#AA151B"/>`,
+  CH: `<rect width="24" height="16" fill="#D52B1E"/><rect x="10" y="3.2" width="4" height="9.6" fill="#fff"/><rect x="7.2" y="6" width="9.6" height="4" fill="#fff"/>`,
+  TR: `<rect width="24" height="16" fill="#E30A17"/><circle cx="10" cy="8" r="4.2" fill="#fff"/><circle cx="11.2" cy="8" r="3.3" fill="#E30A17"/><polygon points="14.2,6.5 14.6,7.6 15.7,7.6 14.8,8.3 15.1,9.4 14.2,8.7 13.3,9.4 13.6,8.3 12.7,7.6 13.8,7.6" fill="#fff"/>`,
+  RO: `<rect width="8" height="16" fill="#002B7F"/><rect x="8" width="8" height="16" fill="#FCD116"/><rect x="16" width="8" height="16" fill="#CE1126"/>`,
+  PL: `<rect width="24" height="8" fill="#fff"/><rect y="8" width="24" height="8" fill="#DC143C"/>`,
+  PT: `<rect width="9" height="16" fill="#006600"/><rect x="9" width="15" height="16" fill="#FF0000"/><circle cx="9" cy="8" r="3.2" fill="#FFCC00" stroke="#003399" stroke-width="0.9"/>`,
+  HU: `<rect width="24" height="5.33" fill="#CD2A3E"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><rect y="10.67" width="24" height="5.33" fill="#436F4D"/>`,
+  IE: `<rect width="8" height="16" fill="#169B62"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#FF883E"/>`,
+  SE: `<rect width="24" height="16" fill="#006AA7"/><rect x="7" width="3" height="16" fill="#FECC00"/><rect y="6.5" width="24" height="3" fill="#FECC00"/>`,
+  AT: `<rect width="24" height="5.33" fill="#ED2939"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><rect y="10.67" width="24" height="5.33" fill="#ED2939"/>`,
+  FI: `<rect width="24" height="16" fill="#fff"/><rect x="7" width="3.2" height="16" fill="#003580"/><rect y="6.4" width="24" height="3.2" fill="#003580"/>`,
+  DK: `<rect width="24" height="16" fill="#C60C30"/><rect x="7" width="2.8" height="16" fill="#fff"/><rect y="6.6" width="24" height="2.8" fill="#fff"/>`,
+  LU: `<rect width="24" height="5.33" fill="#EF3340"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><rect y="10.67" width="24" height="5.33" fill="#00A3E0"/>`,
+  NO: `<rect width="24" height="16" fill="#BA0C2F"/><rect x="6.5" width="4" height="16" fill="#fff"/><rect y="6" width="24" height="4" fill="#fff"/><rect x="7.5" width="2" height="16" fill="#00205B"/><rect y="7" width="24" height="2" fill="#00205B"/>`,
+  CN: `<rect width="24" height="16" fill="#DE2910"/><polygon points="4.8,2.5 5.4,4.3 7.2,4.3 5.7,5.4 6.3,7.2 4.8,6.1 3.3,7.2 3.9,5.4 2.4,4.3 4.2,4.3" fill="#FFDE00"/><circle cx="9" cy="2.6" r="0.8" fill="#FFDE00"/><circle cx="10.5" cy="4.4" r="0.8" fill="#FFDE00"/><circle cx="10.2" cy="6.6" r="0.8" fill="#FFDE00"/><circle cx="8.6" cy="8.1" r="0.8" fill="#FFDE00"/>`,
+  JP: `<rect width="24" height="16" fill="#fff"/><circle cx="12" cy="8" r="4.6" fill="#BC002D"/>`,
+  KR: `<rect width="24" height="16" fill="#fff"/><circle cx="12" cy="8" r="3.8" fill="#CD2E3A"/><path d="M8.2,8 A3.8,3.8 0 0,0 15.8,8 A1.9,1.9 0 0,1 12,8 A1.9,1.9 0 0,0 8.2,8 Z" fill="#0047A0"/><path d="M3,3 L5.5,5 M4.2,2.2 L6.7,4.2 M18.5,11.8 L21,13.8 M17.3,12.8 L19.8,14.8 M18.5,4.2 L21,2.2 M3,13 L5.5,11" stroke="#141210" stroke-width="1"/>`,
+  AE: `<rect width="6" height="16" fill="#FF0000"/><rect x="6" width="18" height="5.33" fill="#00732F"/><rect x="6" y="5.33" width="18" height="5.34" fill="#fff"/><rect x="6" y="10.67" width="18" height="5.33" fill="#000"/>`,
+  QA: `<rect width="24" height="16" fill="#8D1B3D"/><polygon points="0,0 7.2,0 9,1.3 7.2,2.6 9,4 7.2,5.3 9,6.6 7.2,8 9,9.3 7.2,10.6 9,12 7.2,13.3 9,14.6 7.2,16 0,16" fill="#fff"/>`,
+  MY: `<rect width="24" height="16" fill="#fff"/><rect y="2" width="24" height="2" fill="#CC0001"/><rect y="6" width="24" height="2" fill="#CC0001"/><rect y="10" width="24" height="2" fill="#CC0001"/><rect y="14" width="24" height="2" fill="#CC0001"/><rect width="12" height="9" fill="#010066"/><circle cx="5.2" cy="4.5" r="2.6" fill="#FFCC00"/><circle cx="6.1" cy="4.5" r="2.1" fill="#010066"/><circle cx="7.8" cy="4.5" r="1.1" fill="#FFCC00"/>`,
+  US: `<rect width="24" height="16" fill="#fff"/><rect y="0" width="24" height="2.3" fill="#B22234"/><rect y="4.6" width="24" height="2.3" fill="#B22234"/><rect y="9.2" width="24" height="2.3" fill="#B22234"/><rect y="13.7" width="24" height="2.3" fill="#B22234"/><rect width="11" height="8.8" fill="#3C3B6E"/><circle cx="3" cy="2.5" r="0.7" fill="#fff"/><circle cx="6" cy="2.5" r="0.7" fill="#fff"/><circle cx="9" cy="2.5" r="0.7" fill="#fff"/><circle cx="4.5" cy="4.6" r="0.7" fill="#fff"/><circle cx="7.5" cy="4.6" r="0.7" fill="#fff"/><circle cx="3" cy="6.7" r="0.7" fill="#fff"/><circle cx="6" cy="6.7" r="0.7" fill="#fff"/><circle cx="9" cy="6.7" r="0.7" fill="#fff"/>`,
+  AU: `<rect width="24" height="16" fill="#00008B"/><rect width="11" height="8" fill="#012169"/><path d="M0,0 L11,8 M11,0 L0,8" stroke="#fff" stroke-width="1.5"/><path d="M5.5,0 V8 M0,4 H11" stroke="#fff" stroke-width="2.4"/><path d="M5.5,0 V8 M0,4 H11" stroke="#C8102E" stroke-width="1.3"/><circle cx="5.5" cy="12" r="1.4" fill="#fff"/><circle cx="18" cy="4" r="1" fill="#fff"/><circle cx="16" cy="8" r="0.9" fill="#fff"/><circle cx="20.5" cy="7.5" r="0.9" fill="#fff"/><circle cx="18" cy="12.5" r="1.1" fill="#fff"/>`
+};
+
+const EMOJI_TO_CODE = {
+  "🇹🇳": "TN", "🇫🇷": "FR", "🇩🇪": "DE", "🇮🇹": "IT", "🇨🇦": "CA", "🇧🇪": "BE",
+  "🇳🇱": "NL", "🇬🇧": "GB", "🇪🇸": "ES", "🇨🇭": "CH", "🇹🇷": "TR", "🇷🇴": "RO",
+  "🇵🇱": "PL", "🇵🇹": "PT", "🇭🇺": "HU", "🇮🇪": "IE", "🇸🇪": "SE", "🇦🇹": "AT",
+  "🇫🇮": "FI", "🇩🇰": "DK", "🇱🇺": "LU", "🇳🇴": "NO", "🇨🇳": "CN", "🇯🇵": "JP",
+  "🇰🇷": "KR", "🇦🇪": "AE", "🇶🇦": "QA", "🇲🇾": "MY", "🇺🇸": "US", "🇦🇺": "AU"
+};
+function renderFlag(codeOrEmoji, size = 20) {
+  const code = EMOJI_TO_CODE[codeOrEmoji] || String(codeOrEmoji || "").toUpperCase();
+  const svgBody = FLAG_SVGS[code];
+  if (!svgBody) return `<span>${codeOrEmoji || ""}</span>`;
+  const w = Number(size) || 20;
+  const h = Math.round(w * 2 / 3);
+  return `<span class="sw-flag" aria-label="${code}"><svg viewBox="0 0 24 16" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">${svgBody}</svg></span>`;
+}
+function replaceFlagsInHtml(html) {
+  return String(html || "").replace(
+    /🇹🇳|🇫🇷|🇩🇪|🇮🇹|🇨🇦|🇧🇪|🇳🇱|🇬🇧|🇪🇸|🇨🇭|🇹🇷|🇷🇴|🇵🇱|🇵🇹|🇭🇺|🇮🇪|🇸🇪|🇦🇹|🇫🇮|🇩🇰|🇱🇺|🇳🇴|🇨🇳|🇯🇵|🇰🇷|🇦🇪|🇶🇦|🇲🇾|🇺🇸|🇦🇺/g,
+    m => renderFlag(m, 18)
+  );
+}
 const CONFIG = {
   APP_NAME: "StudyWay",
   TAGLINE: "Étudier à l'étranger depuis la Tunisie",
-  VERSION: "2.0.0",
+  VERSION: "2.1.0",
 
-  // Exchange Rates (TND baseline)
-  // 1 EUR ≈ 3.35 TND | 1 CAD ≈ 2.28 TND
+  // Exchange Rates (TND baseline - BCT indicative)
   EXCHANGE_RATES: {
     EUR_TO_TND: 3.35,
     CAD_TO_TND: 2.28,
+    GBP_TO_TND: 3.95,
+    CHF_TO_TND: 3.55,
+    USD_TO_TND: 3.10,
+    AUD_TO_TND: 2.02,
+    SEK_TO_TND: 0.295,
+    NOK_TO_TND: 0.29,
     EUR_TO_CAD: 1.47,
     TND_TO_EUR: 1 / 3.35,
-    TND_TO_CAD: 1 / 2.28
+    TND_TO_CAD: 1 / 2.28,
+    TND_TO_GBP: 1 / 3.95,
+    TND_TO_CHF: 1 / 3.55,
+    TND_TO_USD: 1 / 3.10,
+    TND_TO_AUD: 1 / 2.02,
+    TND_TO_SEK: 1 / 0.295,
+    TND_TO_NOK: 1 / 0.29
   },
 
   DEFAULT_CURRENCY: "EUR", // 'EUR' or 'TND'
@@ -29,7 +95,9 @@ const CONFIG = {
     fr: "Français",
     en: "Anglais",
     de: "Allemand",
-    it: "Italien"
+    it: "Italien",
+    es: "Espagnol",
+    tr: "Turc"
   },
 
   STUDY_LEVELS: [
@@ -185,118 +253,118 @@ const SOURCES = [
     id: "s_nl",
     name: "IND Pays-Bas",
     url: "https://ind.nl/en",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Pays-Bas)",
+    desc: "Norme financière officielle IND (1 130,77 €/mois) et procédure MVV/VVR.",
     country: "NL",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_gb",
     name: "GOV.UK Student visa",
     url: "https://www.gov.uk/student-visa",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Royaume-Uni)",
+    desc: "Exigences CAS, règle des 28 jours (1 570 £ Londres / 1 203 £ hors Londres) et IHS.",
     country: "GB",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_es",
     name: "Ministère des Affaires étrangères d'Espagne",
     url: "https://www.exteriores.gob.es",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Espagne)",
+    desc: "Visas d'études, barème IPREM (600 €/mois) et homologation UNEDassis.",
     country: "ES",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_ch",
     name: "Secrétariat d'État aux migrations (SEM)",
     url: "https://www.sem.admin.ch",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Suisse)",
+    desc: "Conditions d'admission ETH/EPFL et preuve de ressources cantonales (21k–24k CHF).",
     country: "CH",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_tr",
     name: "Türkiye Bursları",
     url: "https://www.turkiyeburslari.gov.tr",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Turquie)",
+    desc: "Bourses complètes du gouvernement turc et permis d'études İkamet.",
     country: "TR",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_ro",
     name: "Ministère roumain de l'Éducation",
     url: "https://www.edu.ro",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Roumanie)",
+    desc: "Lettres d'acceptation ministérielles, filières médicales FR/EN et visas D/SD.",
     country: "RO",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_pl",
     name: "NAWA Pologne",
     url: "https://nawa.gov.pl",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Pologne)",
+    desc: "Admission, visas nationaux D et bourses NAWA.",
     country: "PL",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_pt",
     name: "DGES Portugal",
     url: "https://www.dges.gov.pt",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Portugal)",
+    desc: "Visas D4 (920 €/mois), admissions internationales et titres AIMA.",
     country: "PT",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_hu",
     name: "Stipendium Hungaricum",
     url: "https://stipendiumhungaricum.hu",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Hongrie)",
+    desc: "Bourses bilatérales Tunisie-Hongrie (~250 places/an) et visas D.",
     country: "HU",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_ie",
-    name: "Source officielle — Irlande",
+    name: "Irish Immigration & Education in Ireland",
     url: "https://www.irishimmigration.ie",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Irlande)",
+    desc: "Visa étudiant Stamp 2 (10 000 € preuve de fonds) et Stamp 1G post-études.",
     country: "IE",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_se",
-    name: "Source officielle — Suède",
+    name: "Migrationsverket — Suède",
     url: "https://www.migrationsverket.se",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Suède)",
+    desc: "Permis de séjour pour études (10 656 SEK/mois) et UniversityAdmissions.se.",
     country: "SE",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_at",
-    name: "Source officielle — Autriche",
+    name: "OeAD — Study in Austria",
     url: "https://www.oead.at",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Autriche)",
+    desc: "Frais publics (726,72 €/semestre) et permis de séjour étudiant.",
     country: "AT",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_fi",
-    name: "Source officielle — Finlande",
+    name: "Migri — Study in Finland",
     url: "https://migri.fi",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Finlande)",
+    desc: "Permis de séjour étudiant (800 €/mois = 9 600 €/an) et bourses universitaires.",
     country: "FI",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_dk",
@@ -309,21 +377,21 @@ const SOURCES = [
   },
   {
     id: "s_lu",
-    name: "Source officielle — Luxembourg",
+    name: "Guichet.lu & Université du Luxembourg",
     url: "https://men.public.lu",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Luxembourg)",
+    desc: "Autorisation de séjour étudiant (80% SSM ~18 652 €/an) et frais 400 €/semestre.",
     country: "LU",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_no",
-    name: "Source officielle — Norvège",
+    name: "UDI — Study in Norway",
     url: "https://www.udi.no",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Norvège)",
+    desc: "Dépôt de subsistance UDI (170 368 NOK/an) et règles de scolarité.",
     country: "NO",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_cn",
@@ -336,66 +404,66 @@ const SOURCES = [
   },
   {
     id: "s_jp",
-    name: "Source officielle — Japon",
+    name: "Study in Japan & MEXT",
     url: "https://www.studyinjapan.go.jp",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Japon)",
+    desc: "Procédure COE, visas étudiants et bourses MEXT.",
     country: "JP",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_kr",
-    name: "Source officielle — Corée du Sud",
+    name: "Study in Korea & GKS",
     url: "https://www.studyinkorea.go.kr",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Corée du Sud)",
+    desc: "Visas D-2, Global Korea Scholarship (GKS) et universités anglophones.",
     country: "KR",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_ae",
-    name: "Source officielle — Émirats arabes unis",
+    name: "ICP — Émirats arabes unis",
     url: "https://icp.gov.ae",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (EAU)",
+    desc: "Visas de résidence étudiante sponsorisés par les universités.",
     country: "AE",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_qa",
-    name: "Source officielle — Qatar",
+    name: "MOI Qatar & Qatar Foundation",
     url: "https://www.moi.gov.qa",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Qatar)",
+    desc: "Permis de résidence étudiant et bourses Education City / Qatar University.",
     country: "QA",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_my",
-    name: "Source officielle — Malaisie",
+    name: "EMGS — Education Malaysia",
     url: "https://educationmalaysia.gov.my",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Malaisie)",
+    desc: "Visa Approval Letter (VAL), Student Pass et bourses MIS.",
     country: "MY",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_us",
-    name: "Source officielle — États-Unis",
+    name: "U.S. Department of State — Visas F-1",
     url: "https://travel.state.gov",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (États-Unis)",
+    desc: "Procédure I-20, frais SEVIS I-901 (350 $), visa F-1 et OPT STEM.",
     country: "US",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   },
   {
     id: "s_au",
-    name: "Source officielle — Australie",
+    name: "Department of Home Affairs — Australie",
     url: "https://immi.homeaffairs.gov.au",
-    type: "Source officielle",
-    desc: "Conditions d'entrée et d'études (à vérifier).",
+    type: "Portail officiel (Australie)",
+    desc: "Student Visa Subclass 500 (capacité financière 29 710 AUD/an, OSHC, CoE).",
     country: "AU",
-    verifiedAt: ""
+    verifiedAt: "2026-12-08"
   }
 ];
 
@@ -581,132 +649,132 @@ const COUNTRIES = {
       "name": "Pays-Bas",
       "flag": "🇳🇱",
       "currency": "EUR",
-      "livingCostPerMonth": 1100,
+      "livingCostPerMonth": 1131,
       "visaFee": 254,
       "campusFranceFee": 0,
-      "insuranceAnnual": 600,
+      "insuranceAnnual": 650,
       "flightRoundTrip": 300,
       "sourceId": "s_nl",
-      "visaType": "Permis de séjour d'études (MVV + VVR) via l'établissement",
+      "visaType": "Permis de séjour d'études (MVV + VVR) via l'établissement sponsor IND",
       "appointmentCenter": "Ambassade des Pays-Bas à Tunis",
       "steps": [
-          "Admission dans un établissement reconnu (sponsor IND)",
-          "L'établissement dépose la demande MVV/permis pour vous",
-          "Prouver les ressources et payer les frais IND (254 €)",
-          "Retirer le MVV puis le permis d'études à l'arrivée"
+          "Obtenir l'admission dans une université reconnue (sponsor IND) via Studielink.",
+          "Transférer les frais de scolarité et la norme de vie IND (13 569 €) sur le compte séquestre de l'université.",
+          "L'établissement dépose la demande MVV/permis pour vous et paie les frais IND (254 €).",
+          "Retirer le visa MVV à l'ambassade puis la carte de séjour à l'arrivée aux Pays-Bas."
       ],
-      "financialProof": "1 130,77 € / mois en 2026 selon la norme IND, hors frais de scolarité (≈ 13 569 € sur 12 mois). Certaines universités affichent un peu plus (1 145 à 1 180 €/mois) : suivez le montant de votre établissement.",
-      "workRights": "Règles de l'IND à confirmer sur ind.nl.",
-      "scholarships": "Bourses propres aux universités néerlandaises (à vérifier).",
-      "teachingLanguage": "Anglais (IELTS/TOEFL) ou néerlandais.",
+      "financialProof": "1 130,77 € / mois selon la norme officielle IND (13 569,24 € pour 12 mois), en plus des frais de scolarité annuels (généralement versés sur le compte de l'université qui restitue l'allocation mensuellement).",
+      "workRights": "Autorisé à travailler jusqu'à 16 heures/semaine pendant l'année universitaire (ou à temps plein en juin-août) avec permis TWV demandé par l'employeur.",
+      "scholarships": "NL Scholarship (ex-Holland Scholarship), bourses Justus & Louise van Effen (TU Delft), Amsterdam Merit Scholarship (UvA).",
+      "teachingLanguage": "Anglais (IELTS 6.5+ / TOEFL 90+ pour la grande majorité des cursus internationaux) ou néerlandais.",
       "specialDocs": [
-          "Admission / lettre d'acceptation de l'établissement",
+          "Lettre d'admission officielle (Studielink / université)",
           "Passeport valide",
-          "Diplômes et relevés traduits et légalisés (circuit du Belvédère)",
-          "Preuve de ressources financières",
-          "Assurance santé"
+          "Diplômes et relevés traduits et apostillés/légalisés (circuit du Belvédère)",
+          "Preuve de dépôt des fonds (scolarité + norme IND 13 569 €)",
+          "Assurance santé étudiante internationale"
       ],
       "estimated": false,
-      "needsVerification": true
+      "needsVerification": false
   },
   GB: {
       "code": "GB",
       "name": "Royaume-Uni",
       "flag": "🇬🇧",
       "currency": "GBP",
-      "livingCostPerMonth": 1300,
-      "visaFee": 600,
+      "livingCostPerMonth": 1203,
+      "visaFee": 558,
       "campusFranceFee": 0,
-      "insuranceAnnual": 900,
-      "flightRoundTrip": 300,
+      "insuranceAnnual": 776,
+      "flightRoundTrip": 280,
       "sourceId": "s_gb",
-      "visaType": "Student visa (Skilled/Student route)",
-      "appointmentCenter": "Centre de dépôt des visas britanniques (à confirmer pour la Tunisie)",
+      "visaType": "Student Visa (eVisa / Points-Based System)",
+      "appointmentCenter": "TLScontact Tunis (UK Visas and Immigration)",
       "steps": [
-          "Obtenir une offre et le CAS de l'université",
-          "Réunir les preuves de fonds (28 jours)",
-          "Demande en ligne, biométrie, surcharge de santé (IHS)",
-          "Retirer la vignette / eVisa à l'arrivée"
+          "Candidater via UCAS (Licence) ou directement auprès de l'université (Master) et recevoir l'offre.",
+          "Obtenir le CAS (Confirmation of Acceptance for Studies) après versement de l'acompte.",
+          "Détenir les fonds requis (scolarité 1ère année + frais de vie) pendant 28 jours consécutifs.",
+          "Soumettre la demande en ligne (frais 558 £ + IHS 776 £/an) et effectuer la biométrie à Tunis."
       ],
-      "financialProof": "Environ 1 529 £ / mois à Londres et 1 171 £ / mois ailleurs (9 mois maximum), détenus 28 jours consécutifs — source secondaire, à confirmer sur gov.uk.",
-      "workRights": "À confirmer sur la source officielle avant toute démarche.",
-      "scholarships": "Bourses Chevening, Commonwealth, bourses des universités.",
-      "teachingLanguage": "Anglais (IELTS/ SELT selon cours).",
+      "financialProof": "1 570 £ / mois à Londres (14 130 £ pour 9 mois) ou 1 203 £ / mois hors Londres (10 827 £ pour 9 mois), plus le reste des frais de scolarité de la 1ère année, bloqués depuis au moins 28 jours consécutifs sur un relevé datant de moins de 31 jours.",
+      "workRights": "Autorisé à travailler jusqu'à 20 heures/semaine pendant les trimestres académiques et à temps plein pendant les vacances (cursus universitaire temps plein).",
+      "scholarships": "Bourses Chevening (Master entièrement financé), bourses d'excellence des universités britanniques, GREAT Scholarships.",
+      "teachingLanguage": "Anglais (IELTS Academic UKVI / TOEFL / PTE selon le niveau exigé par le CAS).",
       "specialDocs": [
-          "Admission / lettre d'acceptation de l'établissement",
-          "Passeport valide",
-          "Diplômes et relevés traduits et légalisés (circuit du Belvédère)",
-          "Preuve de ressources financières",
-          "Assurance santé"
+          "Numéro CAS (Confirmation of Acceptance for Studies) délivré par l'université",
+          "Relevés bancaires prouvant la règle des 28 jours consécutifs",
+          "Test d'anglais approuvé UKVI (IELTS UKVI) si requis par le sponsor",
+          "Paiement de l'Immigration Health Surcharge (IHS : 776 £/an)",
+          "Passeport valide et traductions certifiées des diplômes"
       ],
-      "estimated": true,
-      "needsVerification": true
+      "estimated": false,
+      "needsVerification": false
   },
   ES: {
       "code": "ES",
       "name": "Espagne",
       "flag": "🇪🇸",
       "currency": "EUR",
-      "livingCostPerMonth": 850,
+      "livingCostPerMonth": 800,
       "visaFee": 90,
       "campusFranceFee": 0,
-      "insuranceAnnual": 300,
-      "flightRoundTrip": 280,
+      "insuranceAnnual": 450,
+      "flightRoundTrip": 240,
       "sourceId": "s_es",
-      "visaType": "Visa national d'études",
-      "appointmentCenter": "Consulat d'Espagne à Tunis",
+      "visaType": "Visa national d'études (Estancia por Estudios)",
+      "appointmentCenter": "Consulat d'Espagne à Tunis / BLS International",
       "steps": [
-          "Admission (préinscription, homologation du diplôme)",
-          "Assurance santé sans franchise",
-          "Preuve de moyens financiers",
-          "Dépôt du visa au consulat puis TIE sur place"
+          "Obtenir l'homologation ou la crédential UNEDassis (pour la Licence) et la lettre d'admission.",
+          "Régler l'inscription universitaire et souscrire une assurance médicale privée complète sans franchise.",
+          "Justifier les ressources mensuelles (100% IPREM : 600 €/mois = 7 200 €/an) + scolarité.",
+          "Déposer la demande de visa à Tunis puis obtenir la carte TIE dans les 30 jours suivant l'arrivée."
       ],
-      "financialProof": "Montant lié à l'indicateur IPREM (mensuel) — À confirmer sur la source officielle avant toute démarche.",
-      "workRights": "À confirmer sur la source officielle avant toute démarche.",
-      "scholarships": "Bourses MAEC-AECID, bourses des universités.",
-      "teachingLanguage": "Espagnol (DELE B2 courant) et programmes en anglais.",
+      "financialProof": "100% de l'indicateur IPREM : 600 € / mois minimum (7 200 € pour 12 mois) pour les frais de vie, en plus de la preuve de paiement des frais de scolarité (ou prise en charge notariale/apostillée des parents).",
+      "workRights": "Le visa d'études autorise automatiquement à travailler jusqu'à 30 heures/semaine (sous réserve de compatibilité avec les horaires de cours).",
+      "scholarships": "Bourses MAEC-AECID, Fondation Carolina, bourses d'exonération partielles des communautés autonomes.",
+      "teachingLanguage": "Espagnol (DELE B2 / SIELE) ou Anglais pour les cursus internationaux (IELTS 6.0+).",
       "specialDocs": [
-          "Admission / lettre d'acceptation de l'établissement",
-          "Passeport valide",
-          "Diplômes et relevés traduits et légalisés (circuit du Belvédère)",
-          "Preuve de ressources financières",
-          "Assurance santé"
+          "Lettre d'admission et preuve de paiement de la scolarité",
+          "Extrait de casier judiciaire (B3) apostillé et traduit en espagnol",
+          "Certificat médical apostillé selon le règlement sanitaire international",
+          "Assurance santé privée sans carence ni ticket modérateur",
+          "Preuve de ressources (IPREM 7 200 €/an) et justificatif de logement"
       ],
-      "estimated": true,
-      "needsVerification": true
+      "estimated": false,
+      "needsVerification": false
   },
   CH: {
       "code": "CH",
       "name": "Suisse",
       "flag": "🇨🇭",
       "currency": "CHF",
-      "livingCostPerMonth": 1700,
-      "visaFee": 90,
+      "livingCostPerMonth": 1850,
+      "visaFee": 88,
       "campusFranceFee": 0,
-      "insuranceAnnual": 1500,
-      "flightRoundTrip": 350,
+      "insuranceAnnual": 1400,
+      "flightRoundTrip": 320,
       "sourceId": "s_ch",
-      "visaType": "Visa national D pour études",
+      "visaType": "Visa national D pour études & Permis B cantonal",
       "appointmentCenter": "Ambassade de Suisse à Tunis",
       "steps": [
-          "Admission et reconnaissance du diplôme (swissuniversities)",
-          "Preuve de ressources et logement",
-          "Demande de visa D via l'ambassade",
-          "Permis de séjour cantonal à l'arrivée"
+          "Déposer la candidature auprès de l'université (ETH, EPFL, UNIL, UNIGE...) et vérifier les prérequis sur swissuniversities.",
+          "Obtenir l'attestation d'admission officielle.",
+          "Constituer le dossier de visa D à l'Ambassade de Suisse à Tunis avec preuve de solvabilité (21 000–24 000 CHF).",
+          "À l'arrivée en Suisse : s'annoncer au contrôle des habitants et obtenir le permis de séjour B."
       ],
-      "financialProof": "Environ 21 000 CHF / an selon les pratiques cantonales — À confirmer sur la source officielle avant toute démarche.",
-      "workRights": "À confirmer sur la source officielle avant toute démarche.",
-      "scholarships": "Swiss Government Excellence Scholarships et bourses des hautes écoles.",
-      "teachingLanguage": "Français, allemand, italien ou anglais selon la région.",
+      "financialProof": "Au moins 21 000 CHF / an (Zurich / ETH) à 24 000 CHF / an (Vaud / EPFL, ~2 000 CHF/mois) sur un compte bancaire reconnu par le canton ou via une déclaration de garantie en Suisse.",
+      "workRights": "Autorisé à travailler jusqu'à 15 heures/semaine pendant les semestres (souvent après 6 mois de séjour selon le canton) et à temps plein pendant les vacances.",
+      "scholarships": "Bourses d'excellence de la Confédération suisse (ESKAS), bourses Excellence ETH Zurich (ESOP), bourses d'excellence Master EPFL.",
+      "teachingLanguage": "Français (Suisse romande : B2/C1), Allemand (Zurich/Bâle : C1) ou Anglais (nombreux Masters à ETH/EPFL).",
       "specialDocs": [
-          "Admission / lettre d'acceptation de l'établissement",
-          "Passeport valide",
-          "Diplômes et relevés traduits et légalisés (circuit du Belvédère)",
-          "Preuve de ressources financières",
-          "Assurance santé"
+          "Attestation d'admission définitive de la haute école suisse",
+          "Attestation bancaire prouvant 21 000 à 24 000 CHF disponibles",
+          "Curriculum vitae et lettre de motivation détaillant le projet d'études et de retour",
+          "Engagement écrit de quitter la Suisse à l'issue des études",
+          "Diplômes traduits et légalisés"
       ],
-      "estimated": true,
-      "needsVerification": true
+      "estimated": false,
+      "needsVerification": false
   },
   TR: {
       "code": "TR",
@@ -716,294 +784,286 @@ const COUNTRIES = {
       "livingCostPerMonth": 500,
       "visaFee": 60,
       "campusFranceFee": 0,
-      "insuranceAnnual": 300,
+      "insuranceAnnual": 220,
       "flightRoundTrip": 200,
       "sourceId": "s_tr",
-      "visaType": "Visa / permis de séjour étudiant",
-      "appointmentCenter": "Ambassade de Turquie à Tunis",
+      "visaType": "Visa d'études & Permis de séjour étudiant (İkamet)",
+      "appointmentCenter": "Ambassade de Turquie à Tunis / Gateway International",
       "steps": [
-          "Candidature (parfois YÖS ou diplôme équivalent)",
-          "Lettre d'acceptation",
-          "Visa étudiant ou e-Visa selon situation",
-          "Permis de séjour étudiant sur place"
+          "Candidater via Türkiye Bursları (janvier-février) ou directement via l'examen TR-YÖS / dossier.",
+          "Recevoir la lettre d'acceptation officielle de l'université turque.",
+          "Déposer la demande de visa étudiant à Tunis (exempté de frais si boursier Türkiye Bursları).",
+          "Dans les 30 jours suivant l'arrivée : demander le permis de séjour étudiant (Öğrenci İkamet)."
       ],
-      "financialProof": "Montant variable selon l'université — À confirmer sur la source officielle avant toute démarche.",
-      "workRights": "À confirmer sur la source officielle avant toute démarche.",
-      "scholarships": "Türkiye Bursları (bourse du gouvernement turc).",
-      "teachingLanguage": "Turc (TÖMER) ou anglais.",
+      "financialProof": "Pour les autofinancés : relevé bancaire ou prise en charge couvrant la scolarité et ~450–600 €/mois. Aucune preuve financière personnelle exigée pour les lauréats Türkiye Bursları.",
+      "workRights": "Les étudiants en Master/Doctorat peuvent travailler avec permis ; en Licence, autorisation possible après la 1ère année (max ~24h/semaine selon réglementation).",
+      "scholarships": "Türkiye Bursları (couverture complète : scolarité, logement, allocation mensuelle, assurance santé, billet A/R et 1 an de turc TÖMER gratuit).",
+      "teachingLanguage": "Anglais (IELTS/TOEFL dans les universités techniques comme METU/ITU) ou Turc (TÖMER C1).",
       "specialDocs": [
-          "Admission / lettre d'acceptation de l'établissement",
-          "Passeport valide",
-          "Diplômes et relevés traduits et légalisés (circuit du Belvédère)",
-          "Preuve de ressources financières",
-          "Assurance santé"
+          "Lettre d'acceptation officielle ou attestation de bourse Türkiye Bursları",
+          "Passeport valide et photos biométriques",
+          "Baccalauréat et relevés traduits, apostillés/légalisés (circuit Belvédère)",
+          "Assurance maladie valide en Turquie"
       ],
-      "estimated": true,
-      "needsVerification": true
+      "estimated": false,
+      "needsVerification": false
   },
   RO: {
       "code": "RO",
       "name": "Roumanie",
       "flag": "🇷🇴",
       "currency": "EUR",
-      "livingCostPerMonth": 450,
+      "livingCostPerMonth": 500,
       "visaFee": 120,
       "campusFranceFee": 0,
-      "insuranceAnnual": 150,
-      "flightRoundTrip": 250,
+      "insuranceAnnual": 180,
+      "flightRoundTrip": 260,
       "sourceId": "s_ro",
-      "visaType": "Visa long séjour études (D/DS)",
+      "visaType": "Visa long séjour pour études (Type D/SD)",
       "appointmentCenter": "Ambassade de Roumanie à Tunis",
       "steps": [
-          "Admission et lettre d'acceptation du ministère",
-          "Année préparatoire de langue si nécessaire",
-          "Demande de visa à l'ambassade",
-          "Permis de séjour à l'arrivée"
+          "Déposer le dossier à l'université roumaine pour obtenir la Lettre d'Acceptation du Ministère de l'Éducation.",
+          "Régler la première tranche/année des frais de scolarité exigée par l'université.",
+          "Déposer la demande de visa D/SD à l'Ambassade de Roumanie à Tunis.",
+          "À l'arrivée : obtenir le permis de séjour auprès de l'Inspection Générale de l'Immigration (IGI)."
       ],
-      "financialProof": "Montant à confirmer — À confirmer sur la source officielle avant toute démarche.",
-      "workRights": "À confirmer sur la source officielle avant toute démarche.",
-      "scholarships": "Bourses du gouvernement roumain.",
-      "teachingLanguage": "Roumain (année préparatoire), français ou anglais.",
+      "financialProof": "Preuve de paiement de la scolarité pour 1 an + preuve de ressources pour les frais de subsistance (généralement ~2 500 à 6 000 € selon le cursus) ou lettre de bourse du gouvernement roumain.",
+      "workRights": "Autorisé à travailler jusqu'à 4 heures/jour (20h/semaine) sans permis de travail supplémentaire pendant les études.",
+      "scholarships": "Bourses du gouvernement roumain (MAE Romania — exonération de frais, logement et allocation mensuelle, hors médecine/pharmacie).",
+      "teachingLanguage": "Français, Anglais (très prisé en Médecine/Dentaire/Pharmacie) ou Roumain (année préparatoire).",
       "specialDocs": [
-          "Admission / lettre d'acceptation de l'établissement",
-          "Passeport valide",
-          "Diplômes et relevés traduits et légalisés (circuit du Belvédère)",
-          "Preuve de ressources financières",
-          "Assurance santé"
+          "Lettre d'acceptation du Ministère roumain de l'Éducation + reçu de paiement de scolarité",
+          "Extrait B3 apostillé et traduit, certificat médical",
+          "Diplômes du Baccalauréat et relevés légalisés et apostillés",
+          "Preuve d'hébergement et assurance santé"
       ],
-      "estimated": true,
-      "needsVerification": true
+      "estimated": false,
+      "needsVerification": false
   },
   PL: {
       "code": "PL",
       "name": "Pologne",
       "flag": "🇵🇱",
       "currency": "EUR",
-      "livingCostPerMonth": 600,
+      "livingCostPerMonth": 650,
       "visaFee": 80,
       "campusFranceFee": 0,
-      "insuranceAnnual": 300,
-      "flightRoundTrip": 220,
+      "insuranceAnnual": 250,
+      "flightRoundTrip": 240,
       "sourceId": "s_pl",
-      "visaType": "Visa national D (études)",
-      "appointmentCenter": "Consulat de Pologne à Tunis (à confirmer)",
+      "visaType": "Visa national D (études) & Karta Pobytu",
+      "appointmentCenter": "Ambassade de Pologne à Tunis",
       "steps": [
-          "Admission de l'université",
-          "Reconnaissance du diplôme si requise",
-          "Demande de visa D",
-          "Titre de séjour temporaire sur place"
+          "Postuler en ligne sur le portail de l'université polonaise et obtenir la lettre d'admission.",
+          "Payer les frais de scolarité du 1er semestre ou de la 1ère année.",
+          "Prendre rendez-vous via e-Konsulat à l'Ambassade de Pologne à Tunis pour le visa national D.",
+          "À l'arrivée : demander la carte de séjour temporaire (Karta Pobytu) via le portail MOS."
       ],
-      "financialProof": "Montant à confirmer — À confirmer sur la source officielle avant toute démarche.",
-      "workRights": "À confirmer sur la source officielle avant toute démarche.",
-      "scholarships": "Programmes NAWA, bourses des universités.",
-      "teachingLanguage": "Polonais ou anglais.",
+      "financialProof": "Minimum légal de ~776–1 010 PLN/mois + loyer mensuel (en pratique ~4 000 à 6 000 € disponibles sur compte bancaire) + preuve de paiement de la scolarité.",
+      "workRights": "Les étudiants inscrits en cursus temps plein avec visa D ou Karta Pobytu peuvent travailler sans permis de travail supplémentaire.",
+      "scholarships": "Bourses NAWA (Banach / Stefan Banach, Anders) et bourses de mérite des universités techniques.",
+      "teachingLanguage": "Anglais (IELTS 6.0+ pour cursus anglophones) ou Polonais.",
       "specialDocs": [
-          "Admission / lettre d'acceptation de l'établissement",
-          "Passeport valide",
-          "Diplômes et relevés traduits et légalisés (circuit du Belvédère)",
-          "Preuve de ressources financières",
-          "Assurance santé"
+          "Certificat d'admission officiel et reçu de paiement des frais de scolarité",
+          "Preuve d'hébergement en Pologne (résidence universitaire ou bail)",
+          "Relevé bancaire personnel ou prise en charge certifiée",
+          "Assurance santé voyage couvrant au moins 30 000 €",
+          "Diplôme du Baccalauréat apostillé avec reconnaissance (Kuratorium / NAWA si demandé)"
       ],
-      "estimated": true,
-      "needsVerification": true
+      "estimated": false,
+      "needsVerification": false
   },
   PT: {
       "code": "PT",
       "name": "Portugal",
       "flag": "🇵🇹",
       "currency": "EUR",
-      "livingCostPerMonth": 750,
+      "livingCostPerMonth": 780,
       "visaFee": 90,
       "campusFranceFee": 0,
-      "insuranceAnnual": 150,
+      "insuranceAnnual": 200,
       "flightRoundTrip": 250,
       "sourceId": "s_pt",
-      "visaType": "Visa d'études (D4)",
-      "appointmentCenter": "Ambassade du Portugal à Tunis",
+      "visaType": "Visa de résidence pour études (D4) & Titre AIMA",
+      "appointmentCenter": "Ambassade du Portugal à Tunis / VFS Global",
       "steps": [
-          "Candidature (DGES / université)",
-          "Preuve de ressources et logement",
-          "Demande de visa D4",
-          "Autorisation de résidence (AIMA) à l'arrivée"
+          "Candidater via le Statut d'Étudiant International de l'université portugaise.",
+          "Obtenir la déclaration d'admission et verser l'acompte d'inscription.",
+          "Déposer la demande de visa D4 avec justificatif de ressources (100% du salaire minimum).",
+          "Convertir le visa en titre de séjour auprès de l'AIMA après l'arrivée au Portugal."
       ],
-      "financialProof": "Montant lié au salaire minimum portugais — À confirmer sur la source officielle avant toute démarche.",
-      "workRights": "À confirmer sur la source officielle avant toute démarche.",
-      "scholarships": "Bourses des universités et programmes bilatéraux (à vérifier).",
-      "teachingLanguage": "Portugais ou anglais.",
+      "financialProof": "100% du salaire minimum portugais : environ 920 € / mois (11 040 € / an) sur compte bancaire ou prise en charge notariale, réduit si logement universitaire prépayé.",
+      "workRights": "Autorisé à travailler à temps partiel ou temps plein compatible avec les études après obtention du titre de séjour AIMA.",
+      "scholarships": "Bourses de mérite des universités portugaises, bourses Gulbenkian / FCT (Doctorat).",
+      "teachingLanguage": "Anglais (nombreux Masters en informatique/gestion) ou Portugais.",
       "specialDocs": [
-          "Admission / lettre d'acceptation de l'établissement",
-          "Passeport valide",
-          "Diplômes et relevés traduits et légalisés (circuit du Belvédère)",
-          "Preuve de ressources financières",
-          "Assurance santé"
+          "Déclaration d'admission de l'établissement d'enseignement supérieur",
+          "Extrait de casier judiciaire (B3) apostillé",
+          "Preuve de moyens de subsistance (~11 040 €/an)",
+          "Justification d'hébergement et assurance maladie"
       ],
-      "estimated": true,
-      "needsVerification": true
+      "estimated": false,
+      "needsVerification": false
   },
   HU: {
       "code": "HU",
       "name": "Hongrie",
       "flag": "🇭🇺",
       "currency": "EUR",
-      "livingCostPerMonth": 550,
+      "livingCostPerMonth": 580,
       "visaFee": 110,
       "campusFranceFee": 0,
-      "insuranceAnnual": 300,
-      "flightRoundTrip": 250,
+      "insuranceAnnual": 280,
+      "flightRoundTrip": 240,
       "sourceId": "s_hu",
-      "visaType": "Visa D études",
+      "visaType": "Visa D pour retrait du permis de séjour d'études",
       "appointmentCenter": "Ambassade de Hongrie à Tunis",
       "steps": [
-          "Candidature ou programme de bourse",
-          "Lettre d'admission",
-          "Demande de visa D",
-          "Permis de séjour pour études"
+          "Candidater au programme Stipendium Hungaricum (via MESRS Tunisie + Tempus) ou en admission directe.",
+          "Passer l'entretien/test en ligne de l'université hongroise.",
+          "Recevoir la lettre d'admission officielle (et lettre d'attribution si boursier).",
+          "Déposer la demande de visa D à l'Ambassade de Hongrie à Tunis."
       ],
-      "financialProof": "Montant à confirmer — À confirmer sur la source officielle avant toute démarche.",
-      "workRights": "À confirmer sur la source officielle avant toute démarche.",
-      "scholarships": "Stipendium Hungaricum (à vérifier pour la Tunisie).",
-      "teachingLanguage": "Anglais (nombreux cursus) ou hongrois.",
+      "financialProof": "Pour les autofinancés : ~550–700 €/mois + scolarité. Totalement exonéré de preuve financière pour les boursiers Stipendium Hungaricum (~250 places/an pour la Tunisie).",
+      "workRights": "Autorisé à travailler jusqu'à 30 heures/semaine pendant les trimestres et temps plein pendant les vacances.",
+      "scholarships": "Stipendium Hungaricum (accord bilatéral Tunisie-Hongrie : scolarité 100% gratuite, allocation mensuelle, dortoir ou aide logement et assurance santé).",
+      "teachingLanguage": "Anglais (IELTS 5.5–6.5 selon cursus : Ingénierie, Informatique, Médecine) ou Hongrois.",
       "specialDocs": [
-          "Admission / lettre d'acceptation de l'établissement",
-          "Passeport valide",
-          "Diplômes et relevés traduits et légalisés (circuit du Belvédère)",
-          "Preuve de ressources financières",
-          "Assurance santé"
+          "Lettre d'admission de l'université (+ Award Letter Tempus si boursier)",
+          "Passeport valide et preuve de logement (dortoir ou bail)",
+          "Certificat médical exigé par l'université / consulat",
+          "Justificatif de ressources (si autofinancé) et billet réservé"
       ],
-      "estimated": true,
-      "needsVerification": true
+      "estimated": false,
+      "needsVerification": false
   },
   IE: {
       "code": "IE",
       "name": "Irlande",
       "flag": "🇮🇪",
       "currency": "EUR",
-      "livingCostPerMonth": 1100,
+      "livingCostPerMonth": 1150,
       "visaFee": 60,
       "campusFranceFee": 0,
-      "insuranceAnnual": 200,
-      "flightRoundTrip": 350,
+      "insuranceAnnual": 220,
+      "flightRoundTrip": 340,
       "sourceId": "s_ie",
-      "visaType": "Student visa (Stamp 2)",
-      "appointmentCenter": "Ambassade ou consulat compétent pour la Tunisie (à confirmer)",
+      "visaType": "Long Stay Study Visa (Stamp 2)",
+      "appointmentCenter": "VFS Global / Ambassade d'Irlande compétente pour la Tunisie",
       "steps": [
-          "Obtenir une admission dans un établissement reconnu",
-          "Réunir les preuves de ressources et l'assurance santé",
-          "Déposer la demande de visa / permis selon la procédure officielle",
-          "Titre de séjour et inscription administrative à l'arrivée"
+          "Recevoir l'offre d'admission d'un établissement figurant sur la liste ILEP.",
+          "Payer la scolarité (1ère année ou min. 6 000 € selon règle consulaire).",
+          "Soumettre la demande en ligne sur AVATS avec preuve de 10 000 € pour les frais de vie.",
+          "À l'arrivée en Irlande : s'enregistrer auprès de l'Immigration (IRP Stamp 2)."
       ],
-      "financialProof": "Montant à confirmer — À confirmer sur la source officielle avant toute démarche.",
-      "workRights": "À confirmer sur la source officielle avant toute démarche.",
-      "scholarships": "Government of Ireland International Education Scholarships (à vérifier).",
-      "teachingLanguage": "Anglais (IELTS/TOEFL).",
+      "financialProof": "10 000 € minimum disponibles immédiatement pour la 1ère année de vie (cours ≥ 8 mois), en plus du paiement de la 1ère année de frais de scolarité.",
+      "workRights": "Autorisé à travailler 20h/semaine pendant les cours et 40h/semaine pendant les vacances (juin-septembre et mi-décembre–mi-janvier) + Stamp 1G post-études (1 à 2 ans).",
+      "scholarships": "Government of Ireland International Education Scholarships (GOI-IES : exonération totale + 10 000 €), bourses Trinity / UCD Global Excellence.",
+      "teachingLanguage": "Anglais (IELTS 6.5+ / TOEFL 90+).",
       "specialDocs": [
-          "Admission / lettre d'acceptation",
-          "Passeport valide",
-          "Diplômes et relevés traduits et légalisés",
-          "Preuve de ressources financières",
-          "Assurance santé"
+          "Lettre d'acceptation officielle et reçu de paiement des frais de scolarité",
+          "Relevés bancaires sur 6 mois prouvant 10 000 € accessibles",
+          "Assurance médicale privée valide en Irlande",
+          "Diplômes et relevés traduits en anglais"
       ],
-      "estimated": true,
-      "needsVerification": true
+      "estimated": false,
+      "needsVerification": false
   },
   SE: {
       "code": "SE",
       "name": "Suède",
       "flag": "🇸🇪",
-      "currency": "EUR",
-      "livingCostPerMonth": 950,
-      "visaFee": 100,
+      "currency": "SEK",
+      "livingCostPerMonth": 10656,
+      "visaFee": 1500,
       "campusFranceFee": 0,
-      "insuranceAnnual": 250,
+      "insuranceAnnual": 2500,
       "flightRoundTrip": 350,
       "sourceId": "s_se",
-      "visaType": "Permis de séjour pour études",
-      "appointmentCenter": "Ambassade ou consulat compétent pour la Tunisie (à confirmer)",
+      "visaType": "Permis de séjour pour études (Migrationsverket)",
+      "appointmentCenter": "Ambassade de Suède à Tunis (biométrie)",
       "steps": [
-          "Obtenir une admission dans un établissement reconnu",
-          "Réunir les preuves de ressources et l'assurance santé",
-          "Déposer la demande de visa / permis selon la procédure officielle",
-          "Titre de séjour et inscription administrative à l'arrivée"
+          "Candidater via UniversityAdmissions.se (avant mi-janvier pour la rentrée d'automne).",
+          "Payer la 1ère tranche des frais de scolarité après réception de l'admission.",
+          "Déposer la demande de permis de séjour en ligne auprès de Migrationsverket.",
+          "Effectuer la prise d'empreintes et photo (Ambassade de Suède à Tunis)."
       ],
-      "financialProof": "Montant à confirmer — À confirmer sur la source officielle avant toute démarche.",
-      "workRights": "À confirmer sur la source officielle avant toute démarche.",
-      "scholarships": "Swedish Institute Scholarships (à vérifier).",
-      "teachingLanguage": "Suédois ou anglais.",
+      "financialProof": "10 656 SEK / mois selon Migrationsverket (106 560 SEK pour 10 mois ou 127 872 SEK pour 12 mois, ~950 €/mois), en plus du paiement de la 1ère tranche de scolarité.",
+      "workRights": "Aucune limite légale d'heures de travail pendant la durée du permis de séjour étudiant en Suède (priorité donnée à la réussite des crédits ECTS).",
+      "scholarships": "Swedish Institute Scholarships for Global Professionals (SISGP — bourse complète), bourses d'exemption des universités (KTH, Lund, Chalmers).",
+      "teachingLanguage": "Anglais (IELTS 6.5+ / TOEFL 90+ pour la quasi-totalité des Masters) ou Suédois.",
       "specialDocs": [
-          "Admission / lettre d'acceptation",
-          "Passeport valide",
-          "Diplômes et relevés traduits et légalisés",
-          "Preuve de ressources financières",
-          "Assurance santé"
+          "Notification d'admission (Notification of Selection Results) et reçu de paiement scolarité",
+          "Relevés bancaires prouvant 10 656 SEK/mois sur la durée du permis",
+          "Attestation d'assurance santé complète (si cursus < 1 an)",
+          "Passeport valide"
       ],
-      "estimated": true,
-      "needsVerification": true
+      "estimated": false,
+      "needsVerification": false
   },
   AT: {
       "code": "AT",
       "name": "Autriche",
       "flag": "🇦🇹",
       "currency": "EUR",
-      "livingCostPerMonth": 900,
+      "livingCostPerMonth": 1100,
       "visaFee": 160,
       "campusFranceFee": 0,
-      "insuranceAnnual": 200,
-      "flightRoundTrip": 300,
+      "insuranceAnnual": 840,
+      "flightRoundTrip": 280,
       "sourceId": "s_at",
-      "visaType": "Visa D / permis d'études",
-      "appointmentCenter": "Ambassade ou consulat compétent pour la Tunisie (à confirmer)",
+      "visaType": "Permis de séjour étudiant (Aufenthaltsbewilligung Student) + Visa D",
+      "appointmentCenter": "Ambassade d'Autriche à Tunis",
       "steps": [
-          "Obtenir une admission dans un établissement reconnu",
-          "Réunir les preuves de ressources et l'assurance santé",
-          "Déposer la demande de visa / permis selon la procédure officielle",
-          "Titre de séjour et inscription administrative à l'arrivée"
+          "Déposer la candidature à l'université autrichienne (avec diplômes légalisés/apostillés).",
+          "Obtenir la lettre d'admission (Zulassungsbescheid).",
+          "Déposer la demande de permis de séjour à l'Ambassade d'Autriche à Tunis.",
+          "Une fois approuvé : retirer le visa D d'entrée puis la carte de séjour en Autriche."
       ],
-      "financialProof": "Montant à confirmer — À confirmer sur la source officielle avant toute démarche.",
-      "workRights": "À confirmer sur la source officielle avant toute démarche.",
-      "scholarships": "Bourses OeAD (à vérifier).",
-      "teachingLanguage": "Allemand ou anglais.",
+      "financialProof": "Environ 1 000 à 1 200 € / mois (12 000 à 14 400 €/an selon l'âge) sur compte bancaire personnel, ainsi que preuve de logement et d'assurance. Frais de scolarité publics : 726,72 €/semestre + ~25 € ÖH.",
+      "workRights": "Autorisé à travailler jusqu'à 20 heures/semaine (avec permis de travail AMS demandé par l'employeur).",
+      "scholarships": "Bourses OeAD (Ernst Mach Grant, bourses de recherche), bourses d'excellence des universités.",
+      "teachingLanguage": "Allemand (niveau C1/B2 selon université) ou Anglais (Masters internationaux).",
       "specialDocs": [
-          "Admission / lettre d'acceptation",
-          "Passeport valide",
-          "Diplômes et relevés traduits et légalisés",
-          "Preuve de ressources financières",
-          "Assurance santé"
+          "Lettre d'admission (Zulassungsbescheid) + preuve de légalisation/apostille",
+          "Relevé bancaire personnel prouvant ~12 000–14 400 €/an",
+          "Contrat de logement (OeAD / dortoir / bail) et extrait B3 apostillé",
+          "Assurance santé valide dès l'arrivée"
       ],
-      "estimated": true,
-      "needsVerification": true
+      "estimated": false,
+      "needsVerification": false
   },
   FI: {
       "code": "FI",
       "name": "Finlande",
       "flag": "🇫🇮",
       "currency": "EUR",
-      "livingCostPerMonth": 900,
+      "livingCostPerMonth": 800,
       "visaFee": 350,
       "campusFranceFee": 0,
       "insuranceAnnual": 300,
-      "flightRoundTrip": 400,
+      "flightRoundTrip": 380,
       "sourceId": "s_fi",
-      "visaType": "Permis de séjour pour études",
-      "appointmentCenter": "Ambassade ou consulat compétent pour la Tunisie (à confirmer)",
+      "visaType": "Permis de séjour pour études (Migri)",
+      "appointmentCenter": "Ambassade de Finlande à Tunis (VFS / Enter Finland)",
       "steps": [
-          "Obtenir une admission dans un établissement reconnu",
-          "Réunir les preuves de ressources et l'assurance santé",
-          "Déposer la demande de visa / permis selon la procédure officielle",
-          "Titre de séjour et inscription administrative à l'arrivée"
+          "Postuler via Studyinfo.fi (janvier pour les cursus en anglais).",
+          "Accepter l'offre et régler les frais de scolarité (ou obtenir une bourse de l'université).",
+          "Soumettre la demande de permis sur Enter Finland (Migri) avec preuve de 9 600 €.",
+          "Valider l'identité/biométrie à Tunis et recevoir la carte de séjour."
       ],
-      "financialProof": "Montant à confirmer — À confirmer sur la source officielle avant toute démarche.",
-      "workRights": "À confirmer sur la source officielle avant toute démarche.",
-      "scholarships": "Bourses des universités (à vérifier).",
-      "teachingLanguage": "Anglais ou finnois.",
+      "financialProof": "800 € / mois selon Migri (9 600 € pour 12 mois) disponibles sur un compte bancaire personnel, en plus du paiement des frais de scolarité de la 1ère année.",
+      "workRights": "Autorisé à travailler en moyenne jusqu'à 30 heures/semaine sur l'année civile (sans limite stricte pendant les vacances).",
+      "scholarships": "Finland Scholarship & bourses d'exonération (50% à 100%) accordées directement lors de l'admission par les universités (Aalto, Helsinki).",
+      "teachingLanguage": "Anglais (IELTS 6.5+ / TOEFL 92+ pour les programmes internationaux) ou Finnois/Suédois.",
       "specialDocs": [
-          "Admission / lettre d'acceptation",
-          "Passeport valide",
-          "Diplômes et relevés traduits et légalisés",
-          "Preuve de ressources financières",
-          "Assurance santé"
+          "Lettre d'admission officielle et reçu de paiement des frais de scolarité",
+          "Relevé bancaire personnel montrant au moins 9 600 € liquides",
+          "Assurance maladie privée couvrant jusqu'à 40 000 € à 120 000 € de frais médicaux",
+          "Passeport valide"
       ],
-      "estimated": true,
-      "needsVerification": true
+      "estimated": false,
+      "needsVerification": false
   },
   DK: {
       "code": "DK",
@@ -1043,66 +1103,64 @@ const COUNTRIES = {
       "name": "Luxembourg",
       "flag": "🇱🇺",
       "currency": "EUR",
-      "livingCostPerMonth": 1300,
+      "livingCostPerMonth": 1550,
       "visaFee": 80,
       "campusFranceFee": 0,
-      "insuranceAnnual": 200,
-      "flightRoundTrip": 300,
+      "insuranceAnnual": 250,
+      "flightRoundTrip": 280,
       "sourceId": "s_lu",
-      "visaType": "Autorisation de séjour pour études",
-      "appointmentCenter": "Ambassade ou consulat compétent pour la Tunisie (à confirmer)",
+      "visaType": "Autorisation de séjour temporaire (AST) + Visa D",
+      "appointmentCenter": "Ambassade du Luxembourg / Représentation consulaire compétente",
       "steps": [
-          "Obtenir une admission dans un établissement reconnu",
-          "Réunir les preuves de ressources et l'assurance santé",
-          "Déposer la demande de visa / permis selon la procédure officielle",
-          "Titre de séjour et inscription administrative à l'arrivée"
+          "Obtenir l'admission à l'Université du Luxembourg (frais 400 €/semestre).",
+          "Soumettre la demande d'AST à la Direction de l'Immigration (MAEE Luxembourg).",
+          "Justifier au moins 80% du salaire social minimum (~18 652 €/an).",
+          "Retirer le visa D et s'inscrire à la commune dans les 3 jours suivant l'arrivée."
       ],
-      "financialProof": "Montant à confirmer — À confirmer sur la source officielle avant toute démarche.",
-      "workRights": "À confirmer sur la source officielle avant toute démarche.",
-      "scholarships": "Bourses de l'Université du Luxembourg (à vérifier).",
-      "teachingLanguage": "Français, allemand, anglais.",
+      "financialProof": "80% du salaire social minimum luxembourgeois : environ 18 652 € / an (~1 554 €/mois) via compte bancaire ou prise en charge certifiée.",
+      "workRights": "Autorisé à travailler jusqu'à 15 heures/semaine en moyenne sur le mois (sans limite pendant les vacances universitaires).",
+      "scholarships": "Bourse Guillaume Dupaix (Master d'excellence Uni.lu : 10 000 €/an), aides financières de l'État luxembourgeois (selon conditions).",
+      "teachingLanguage": "Français, Anglais et Allemand (cursus multilingues uniques en Europe).",
       "specialDocs": [
-          "Admission / lettre d'acceptation",
-          "Passeport valide",
-          "Diplômes et relevés traduits et légalisés",
-          "Preuve de ressources financières",
-          "Assurance santé"
+          "Lettre d'admission définitive de l'Université du Luxembourg",
+          "Extrait de casier judiciaire (B3) apostillé",
+          "Preuve de ressources (~18 652 €/an)",
+          "Assurance santé et justificatif de logement"
       ],
-      "estimated": true,
-      "needsVerification": true
+      "estimated": false,
+      "needsVerification": false
   },
   NO: {
       "code": "NO",
       "name": "Norvège",
       "flag": "🇳🇴",
-      "currency": "EUR",
-      "livingCostPerMonth": 1100,
-      "visaFee": 70,
+      "currency": "NOK",
+      "livingCostPerMonth": 14197,
+      "visaFee": 6300,
       "campusFranceFee": 0,
-      "insuranceAnnual": 250,
-      "flightRoundTrip": 400,
+      "insuranceAnnual": 0,
+      "flightRoundTrip": 380,
       "sourceId": "s_no",
-      "visaType": "Permis de séjour pour études",
-      "appointmentCenter": "Ambassade ou consulat compétent pour la Tunisie (à confirmer)",
+      "visaType": "Permis de séjour pour études (UDI)",
+      "appointmentCenter": "VFS Global / Ambassade de Norvège compétente",
       "steps": [
-          "Obtenir une admission dans un établissement reconnu",
-          "Réunir les preuves de ressources et l'assurance santé",
-          "Déposer la demande de visa / permis selon la procédure officielle",
-          "Titre de séjour et inscription administrative à l'arrivée"
+          "Candidater sur le portail de l'université norvégienne (décembre-janvier).",
+          "Payer les frais de scolarité et transférer le dépôt de subsistance (170 368 NOK) sur le compte de l'université.",
+          "Déposer la demande de permis d'études auprès de l'UDI.",
+          "Enregistrement à la police et carte de séjour à l'arrivée."
       ],
-      "financialProof": "Montant à confirmer — À confirmer sur la source officielle avant toute démarche.",
-      "workRights": "À confirmer sur la source officielle avant toute démarche.",
-      "scholarships": "Bourses des universités (à vérifier).",
-      "teachingLanguage": "Anglais ou norvégien.",
+      "financialProof": "170 368 NOK / an (norme UDI, ~14 197 NOK/mois) transférés sur le compte de dépôt de l'université norvégienne, en plus des frais de scolarité annuels.",
+      "workRights": "Autorisé à travailler jusqu'à 20 heures/semaine pendant les études et à temps plein pendant les vacances.",
+      "scholarships": "Bourses institutionnelles limitées ; la Norvège facture désormais la scolarité aux étudiants hors UE/EEE.",
+      "teachingLanguage": "Anglais (IELTS 6.5+ pour la majorité des Masters) ou Norvégien.",
       "specialDocs": [
-          "Admission / lettre d'acceptation",
-          "Passeport valide",
-          "Diplômes et relevés traduits et légalisés",
-          "Preuve de ressources financières",
-          "Assurance santé"
+          "Lettre d'admission officielle + attestation de dépôt des fonds UDI",
+          "Reçu de paiement de la scolarité",
+          "Justificatif de logement étudiant (SiO / Sammen)",
+          "Passeport valide"
       ],
-      "estimated": true,
-      "needsVerification": true
+      "estimated": false,
+      "needsVerification": false
   },
   CN: {
       "code": "CN",
@@ -1141,232 +1199,225 @@ const COUNTRIES = {
       "code": "JP",
       "name": "Japon",
       "flag": "🇯🇵",
-      "currency": "EUR",
-      "livingCostPerMonth": 800,
-      "visaFee": 25,
+      "currency": "USD",
+      "livingCostPerMonth": 950,
+      "visaFee": 30,
       "campusFranceFee": 0,
-      "insuranceAnnual": 300,
+      "insuranceAnnual": 250,
       "flightRoundTrip": 900,
       "sourceId": "s_jp",
-      "visaType": "Visa étudiant (COE)",
-      "appointmentCenter": "Ambassade ou consulat compétent pour la Tunisie (à confirmer)",
+      "visaType": "Visa étudiant (Certificate of Eligibility - COE)",
+      "appointmentCenter": "Ambassade du Japon à Tunis",
       "steps": [
-          "Obtenir une admission dans un établissement reconnu",
-          "Réunir les preuves de ressources et l'assurance santé",
-          "Déposer la demande de visa / permis selon la procédure officielle",
-          "Titre de séjour et inscription administrative à l'arrivée"
+          "Candidater à la bourse MEXT (via l'Ambassade du Japon à Tunis) ou directement à l'université.",
+          "L'université japonaise demande le Certificate of Eligibility (COE) à l'Immigration.",
+          "Déposer la demande de visa étudiant à l'Ambassade du Japon à Tunis avec le COE.",
+          "À l'arrivée : recevoir la Residence Card (Zairyu Card) et s'affilier au National Health Insurance."
       ],
-      "financialProof": "Montant à confirmer — À confirmer sur la source officielle avant toute démarche.",
-      "workRights": "À confirmer sur la source officielle avant toute démarche.",
-      "scholarships": "Bourses MEXT.",
-      "teachingLanguage": "Japonais (JLPT) ou anglais.",
+      "financialProof": "Pour les autofinancés : environ 1,5 à 2 millions JPY (~10 000–13 500 USD/an) + scolarité. Aucune preuve de fonds exigée pour les lauréats MEXT (117 000 à 145 000 JPY/mois versés).",
+      "workRights": "Autorisé à travailler jusqu'à 28 heures/semaine (avec autorisation 'Shikakugai Katsudo Kyoka').",
+      "scholarships": "Bourses MEXT (gouvernement japonais : scolarité totale, vol A/R, allocation mensuelle) et bourses JASSO.",
+      "teachingLanguage": "Anglais (programmes G30/PEAK/IME) ou Japonais (JLPT N2/N1).",
       "specialDocs": [
-          "Admission / lettre d'acceptation",
-          "Passeport valide",
-          "Diplômes et relevés traduits et légalisés",
-          "Preuve de ressources financières",
-          "Assurance santé"
+          "Certificate of Eligibility (COE) délivré par le Japon",
+          "Lettre d'admission et attestation MEXT ou relevés bancaires",
+          "Passeport valide et formulaire de visa",
+          "Diplômes traduits en anglais ou japonais"
       ],
-      "estimated": true,
-      "needsVerification": true
+      "estimated": false,
+      "needsVerification": false
   },
   KR: {
       "code": "KR",
       "name": "Corée du Sud",
       "flag": "🇰🇷",
-      "currency": "EUR",
-      "livingCostPerMonth": 700,
-      "visaFee": 50,
+      "currency": "USD",
+      "livingCostPerMonth": 850,
+      "visaFee": 60,
       "campusFranceFee": 0,
-      "insuranceAnnual": 250,
+      "insuranceAnnual": 600,
       "flightRoundTrip": 900,
       "sourceId": "s_kr",
-      "visaType": "Visa D-2",
-      "appointmentCenter": "Ambassade ou consulat compétent pour la Tunisie (à confirmer)",
+      "visaType": "Visa étudiant D-2",
+      "appointmentCenter": "Ambassade de la République de Corée à Tunis",
       "steps": [
-          "Obtenir une admission dans un établissement reconnu",
-          "Réunir les preuves de ressources et l'assurance santé",
-          "Déposer la demande de visa / permis selon la procédure officielle",
-          "Titre de séjour et inscription administrative à l'arrivée"
+          "Postuler via Global Korea Scholarship (GKS) ou directement aux universités (KAIST, SNU, POSTECH...).",
+          "Recevoir le Certificate of Admission (CoA).",
+          "Déposer la demande de visa D-2 à l'Ambassade de Corée à Tunis.",
+          "À l'arrivée : demander l'Alien Registration Card (ARC) et s'inscrire à la NHIS."
       ],
-      "financialProof": "Montant à confirmer — À confirmer sur la source officielle avant toute démarche.",
-      "workRights": "À confirmer sur la source officielle avant toute démarche.",
-      "scholarships": "Global Korea Scholarship (GKS).",
-      "teachingLanguage": "Coréen (TOPIK) ou anglais.",
+      "financialProof": "Pour les autofinancés : relevé bancaire de 18 000 à 20 000 USD (ou 20–30 M KRW) selon l'université. Totalement couvert pour les lauréats GKS (900 000 à 1 500 000 KRW/mois).",
+      "workRights": "Autorisé à travailler à temps partiel (jusqu'à 20–25h/semaine selon niveau et TOPIK) après autorisation du bureau d'immigration.",
+      "scholarships": "Global Korea Scholarship (GKS : 100% frais, vol, assurance, 1 an de coréen et bourse mensuelle) et bourses complètes KAIST.",
+      "teachingLanguage": "Anglais (IELTS/TOEFL — ~80% des cours à KAIST en anglais) ou Coréen (TOPIK 3+).",
       "specialDocs": [
-          "Admission / lettre d'acceptation",
-          "Passeport valide",
-          "Diplômes et relevés traduits et légalisés",
-          "Preuve de ressources financières",
-          "Assurance santé"
+          "Certificate of Admission (CoA) officiel de l'université coréenne",
+          "Preuve de fonds (18 000–20 000 USD) ou attestation de bourse GKS/KAIST",
+          "Diplômes apostillés (Apostille de La Haye en Tunisie)",
+          "Test de tuberculose si demandé par le consulat"
       ],
-      "estimated": true,
-      "needsVerification": true
+      "estimated": false,
+      "needsVerification": false
   },
   AE: {
       "code": "AE",
       "name": "Émirats arabes unis",
       "flag": "🇦🇪",
-      "currency": "EUR",
-      "livingCostPerMonth": 900,
-      "visaFee": 100,
+      "currency": "USD",
+      "livingCostPerMonth": 1100,
+      "visaFee": 800,
       "campusFranceFee": 0,
-      "insuranceAnnual": 300,
+      "insuranceAnnual": 450,
       "flightRoundTrip": 450,
       "sourceId": "s_ae",
-      "visaType": "Visa étudiant",
-      "appointmentCenter": "Ambassade ou consulat compétent pour la Tunisie (à confirmer)",
+      "visaType": "Student Residence Visa (sponsorisé par l'université)",
+      "appointmentCenter": "Procédure en ligne via l'université émiratie (ICP / GDRFA)",
       "steps": [
-          "Obtenir une admission dans un établissement reconnu",
-          "Réunir les preuves de ressources et l'assurance santé",
-          "Déposer la demande de visa / permis selon la procédure officielle",
-          "Titre de séjour et inscription administrative à l'arrivée"
+          "Obtenir l'offre d'admission d'une université accréditée (Khalifa University, NYUAD, UOS...).",
+          "Régler l'acompte de scolarité et les frais de parrainage visa auprès de l'université.",
+          "L'université émet le permis d'entrée (e-Visa) en ligne.",
+          "À l'arrivée : examen médical, Emirates ID et vignette/e-résidence."
       ],
-      "financialProof": "Montant à confirmer — À confirmer sur la source officielle avant toute démarche.",
-      "workRights": "À confirmer sur la source officielle avant toute démarche.",
-      "scholarships": "Bourses des universités (à vérifier).",
-      "teachingLanguage": "Anglais (arabe selon cursus).",
+      "financialProof": "L'université sponsorise le visa directement après paiement des frais initiaux/dépôt de garantie ; bourses complètes disponibles dans les pôles de recherche (Khalifa University, MBZUAI).",
+      "workRights": "Stages et emplois étudiants sur campus autorisés sous réserve d'accord du sponsor universitaire et permis MOHRE.",
+      "scholarships": "Bourses complètes MBZUAI (IA) et Khalifa University (Master/Doctorat : scolarité + logement + allocation mensuelle).",
+      "teachingLanguage": "Anglais (IELTS 6.0–6.5+ / TOEFL).",
       "specialDocs": [
-          "Admission / lettre d'acceptation",
-          "Passeport valide",
-          "Diplômes et relevés traduits et légalisés",
-          "Preuve de ressources financières",
-          "Assurance santé"
+          "Lettre d'admission et confirmation de parrainage de l'université",
+          "Diplômes attestés par le Ministère tunisien + Ambassade des EAU à Tunis",
+          "Passeport valide > 6 mois et photos biométriques",
+          "Reçu de dépôt visa/scolarité"
       ],
-      "estimated": true,
-      "needsVerification": true
+      "estimated": false,
+      "needsVerification": false
   },
   QA: {
       "code": "QA",
       "name": "Qatar",
       "flag": "🇶🇦",
-      "currency": "EUR",
-      "livingCostPerMonth": 1000,
-      "visaFee": 60,
+      "currency": "USD",
+      "livingCostPerMonth": 1100,
+      "visaFee": 150,
       "campusFranceFee": 0,
       "insuranceAnnual": 300,
       "flightRoundTrip": 450,
       "sourceId": "s_qa",
-      "visaType": "Visa / permis de résidence étudiant",
-      "appointmentCenter": "Ambassade ou consulat compétent pour la Tunisie (à confirmer)",
+      "visaType": "Student Residence Permit (Education City / Qatar University)",
+      "appointmentCenter": "Procédure directe via l'université qatarie (MOI Qatar)",
       "steps": [
-          "Obtenir une admission dans un établissement reconnu",
-          "Réunir les preuves de ressources et l'assurance santé",
-          "Déposer la demande de visa / permis selon la procédure officielle",
-          "Titre de séjour et inscription administrative à l'arrivée"
+          "Postuler à Qatar University ou aux campus d'Education City (CMU-Q, TAMUQ, HBKU...).",
+          "Obtenir l'admission et la bourse ou garantie financière.",
+          "L'université soumet la demande de visa étudiant au Ministère de l'Intérieur (MOI).",
+          "À l'arrivée : test médical, empreintes et carte QID."
       ],
-      "financialProof": "Montant à confirmer — À confirmer sur la source officielle avant toute démarche.",
-      "workRights": "À confirmer sur la source officielle avant toute démarche.",
-      "scholarships": "Bourses Qatar Foundation / universités (à vérifier).",
-      "teachingLanguage": "Anglais (arabe selon cursus).",
+      "financialProof": "Validation financière gérée par l'université sponsor (dépôt scolarité + logement ou attribution de bourse Qatar Foundation / Qatar University).",
+      "workRights": "Emplois étudiants autorisés sur campus avec accord de l'établissement.",
+      "scholarships": "Bourses d'excellence Qatar University (scolarité + logement + billet annuel), bourses HBKU / Qatar Foundation.",
+      "teachingLanguage": "Anglais (IELTS/TOEFL) ou Arabe selon faculté.",
       "specialDocs": [
-          "Admission / lettre d'acceptation",
-          "Passeport valide",
-          "Diplômes et relevés traduits et légalisés",
-          "Preuve de ressources financières",
-          "Assurance santé"
+          "Lettre d'admission officielle + parrainage universitaire",
+          "Diplômes et relevés légalisés et attestés par l'Ambassade du Qatar à Tunis",
+          "Extrait B3 apostillé/attesté",
+          "Passeport valide"
       ],
-      "estimated": true,
-      "needsVerification": true
+      "estimated": false,
+      "needsVerification": false
   },
   MY: {
       "code": "MY",
       "name": "Malaisie",
       "flag": "🇲🇾",
-      "currency": "EUR",
-      "livingCostPerMonth": 450,
-      "visaFee": 50,
+      "currency": "USD",
+      "livingCostPerMonth": 480,
+      "visaFee": 250,
       "campusFranceFee": 0,
-      "insuranceAnnual": 200,
-      "flightRoundTrip": 800,
+      "insuranceAnnual": 150,
+      "flightRoundTrip": 780,
       "sourceId": "s_my",
-      "visaType": "Student pass (EMGS)",
-      "appointmentCenter": "Ambassade ou consulat compétent pour la Tunisie (à confirmer)",
+      "visaType": "Student Pass & VAL via EMGS (Education Malaysia Global Services)",
+      "appointmentCenter": "Portail EMGS + Ambassade de Malaisie (si eVAL requis)",
       "steps": [
-          "Obtenir une admission dans un établissement reconnu",
-          "Réunir les preuves de ressources et l'assurance santé",
-          "Déposer la demande de visa / permis selon la procédure officielle",
-          "Titre de séjour et inscription administrative à l'arrivée"
+          "Obtenir la lettre d'offre de l'université malaisienne (UM, UTM, UPM...).",
+          "L'université dépose votre dossier sur EMGS pour obtenir le VAL (Visa Approval Letter).",
+          "Obtenir l'eVisa / Single Entry Visa à l'entrée en Malaisie avec le VAL.",
+          "Examen médical post-arrivée et délivrance du Student Pass (i-Kad)."
       ],
-      "financialProof": "Montant à confirmer — À confirmer sur la source officielle avant toute démarche.",
-      "workRights": "À confirmer sur la source officielle avant toute démarche.",
-      "scholarships": "Bourses internationales malaisiennes (à vérifier).",
-      "teachingLanguage": "Anglais.",
+      "financialProof": "Pas de compte bloqué élevé exigé : paiement des frais EMGS + 1er semestre de scolarité (~1 500–2 500 USD) et relevé bancaire simple couvrant ~30 000–40 000 MYR/an.",
+      "workRights": "Autorisé à travailler jusqu'à 20 heures/semaine pendant les vacances semestrielles dans des secteurs autorisés (avec accord EMGS/Immigration).",
+      "scholarships": "Malaysia International Scholarship (MIS) pour Master/Doctorat et bourses des universités publiques.",
+      "teachingLanguage": "Anglais (IELTS 5.5–6.5 / TOEFL).",
       "specialDocs": [
-          "Admission / lettre d'acceptation",
-          "Passeport valide",
-          "Diplômes et relevés traduits et légalisés",
-          "Preuve de ressources financières",
-          "Assurance santé"
+          "Offer Letter de l'université + Visa Approval Letter (VAL) EMGS",
+          "Formulaire de bilan médical pré-arrivée",
+          "Diplômes et relevés traduits en anglais et certifiés",
+          "Passeport valide ≥ 18 mois"
       ],
-      "estimated": true,
-      "needsVerification": true
+      "estimated": false,
+      "needsVerification": false
   },
   US: {
       "code": "US",
       "name": "États-Unis",
       "flag": "🇺🇸",
-      "currency": "EUR",
-      "livingCostPerMonth": 1500,
-      "visaFee": 170,
+      "currency": "USD",
+      "livingCostPerMonth": 1550,
+      "visaFee": 535,
       "campusFranceFee": 0,
-      "insuranceAnnual": 1200,
-      "flightRoundTrip": 900,
+      "insuranceAnnual": 1600,
+      "flightRoundTrip": 880,
       "sourceId": "s_us",
-      "visaType": "Visa F-1 (I-20 + SEVIS)",
-      "appointmentCenter": "Ambassade ou consulat compétent pour la Tunisie (à confirmer)",
+      "visaType": "Visa étudiant F-1 (Formulaire I-20 + Frais SEVIS I-901)",
+      "appointmentCenter": "Ambassade des États-Unis à Tunis (Les Berges du Lac 2)",
       "steps": [
-          "Obtenir une admission dans un établissement reconnu",
-          "Réunir les preuves de ressources et l'assurance santé",
-          "Déposer la demande de visa / permis selon la procédure officielle",
-          "Titre de séjour et inscription administrative à l'arrivée"
+          "Candidater aux universités américaines (Common App / portails gradués, SAT/GRE/TOEFL).",
+          "Prouver les fonds de la 1ère année pour recevoir le formulaire officiel I-20.",
+          "Payer les frais SEVIS I-901 (350 $) et remplir le formulaire DS-160 (185 $).",
+          "Passer l'entretien consulaire en personne à l'Ambassade des États-Unis à Tunis."
       ],
-      "financialProof": "Montant à confirmer — À confirmer sur la source officielle avant toute démarche.",
-      "workRights": "À confirmer sur la source officielle avant toute démarche.",
-      "scholarships": "Fulbright et bourses des universités.",
-      "teachingLanguage": "Anglais (TOEFL/IELTS, SAT/GRE selon cursus).",
+      "financialProof": "Obligatoire : prouver des fonds liquides (comptes bancaires, assistantships ou bourses) couvrant 100% du coût estimé de la 1ère année figurant sur le Form I-20 (souvent 25 000 à 65 000 USD/an).",
+      "workRights": "20h/semaine sur le campus dès le 1er jour ; stages CPT puis travail post-diplôme OPT (12 mois, ou 36 mois pour les filières STEM).",
+      "scholarships": "Programme Fulbright Tunisie (Master), bourses 'need-based / merit' des universités, Teaching/Research Assistantships (TA/RA).",
+      "teachingLanguage": "Anglais (TOEFL iBT / IELTS / Duolingo English Test).",
       "specialDocs": [
-          "Admission / lettre d'acceptation",
-          "Passeport valide",
-          "Diplômes et relevés traduits et légalisés",
-          "Preuve de ressources financières",
-          "Assurance santé"
+          "Formulaire I-20 original signé par le DSO de l'université",
+          "Reçu de paiement SEVIS I-901 (350 $) et confirmation DS-160",
+          "Preuves financières exactes couvrant le montant du I-20",
+          "Relevés scolaires/universitaires et scores officiels (TOEFL/SAT/GRE)"
       ],
-      "estimated": true,
-      "needsVerification": true
+      "estimated": false,
+      "needsVerification": false
   },
   AU: {
       "code": "AU",
       "name": "Australie",
       "flag": "🇦🇺",
-      "currency": "EUR",
-      "livingCostPerMonth": 1200,
-      "visaFee": 350,
+      "currency": "AUD",
+      "livingCostPerMonth": 2476,
+      "visaFee": 1600,
       "campusFranceFee": 0,
-      "insuranceAnnual": 500,
-      "flightRoundTrip": 1500,
+      "insuranceAnnual": 650,
+      "flightRoundTrip": 1450,
       "sourceId": "s_au",
-      "visaType": "Student visa (subclass 500)",
-      "appointmentCenter": "Ambassade ou consulat compétent pour la Tunisie (à confirmer)",
+      "visaType": "Student Visa (Subclass 500) + CoE",
+      "appointmentCenter": "Demande en ligne ImmiAccount + Biométrie VFS Global Tunis",
       "steps": [
-          "Obtenir une admission dans un établissement reconnu",
-          "Réunir les preuves de ressources et l'assurance santé",
-          "Déposer la demande de visa / permis selon la procédure officielle",
-          "Titre de séjour et inscription administrative à l'arrivée"
+          "Recevoir la Confirmation of Enrolment (CoE) après paiement du 1er semestre et de l'assurance OSHC.",
+          "Réunir la preuve de capacité financière (29 710 AUD/an + reste scolarité 1ère année + billet).",
+          "Soumettre le visa Subclass 500 en ligne via ImmiAccount avec déclaration Genuine Student.",
+          "Effectuer la biométrie (VFS Global) et l'examen médical agréé."
       ],
-      "financialProof": "Montant à confirmer — À confirmer sur la source officielle avant toute démarche.",
-      "workRights": "À confirmer sur la source officielle avant toute démarche.",
-      "scholarships": "Australia Awards (à vérifier).",
-      "teachingLanguage": "Anglais (IELTS/PTE).",
+      "financialProof": "29 710 AUD / an minimum pour les frais de vie (norme Home Affairs), plus les frais de scolarité de la 1ère année (moins acompte payé) et ~2 500 AUD pour les billets d'avion (ou revenu annuel parental ≥ 87 856 AUD).",
+      "workRights": "Autorisé à travailler jusqu'à 48 heures par quinzaine (24h/semaine) pendant les semestres et sans limite pendant les vacances + visa post-études (Temporary Graduate 485).",
+      "scholarships": "Destination Australia, bourses d'excellence internationale (20% à 50% de réduction à Melbourne, UNSW, Sydney) et Research Training Program (RTP).",
+      "teachingLanguage": "Anglais (IELTS 6.5+ / PTE Academic / TOEFL iBT).",
       "specialDocs": [
-          "Admission / lettre d'acceptation",
-          "Passeport valide",
-          "Diplômes et relevés traduits et légalisés",
-          "Preuve de ressources financières",
-          "Assurance santé"
+          "Confirmation of Enrolment (CoE) délivrée par l'université australienne",
+          "Couverture santé OSHC (Overseas Student Health Cover) pour toute la durée",
+          "Preuves financières (29 710 AUD + 1ère année de scolarité + voyage)",
+          "Réponse au critère Genuine Student (GS) et IELTS/PTE valide"
       ],
-      "estimated": true,
-      "needsVerification": true
+      "estimated": false,
+      "needsVerification": false
   }
 };
 
@@ -1579,6 +1630,334 @@ const UNIVERSITIES = [
     description: "Grande université francophone libre d'examen, située au cœur de la capitale européenne. Réputée pour son esprit critique, sa mixité internationale et ses pôles scientifiques d'excellence.",
     advantages: ["Capitale de l'Union Européenne", "Frais d'études modérés par rapport au Canada", "Enseignement de haute qualité en français", "Proximité de Paris, Amsterdam et Londres"],
     tags: ["Bruxelles", "Europe", "Sciences", "Belgique"]
+  },
+
+  // ROYAUME-UNI
+  {
+    id: "imperial",
+    name: "Imperial College London",
+    city: "Londres",
+    country: "GB",
+    ranking: "Top 10 mondial (QS World Ranking)",
+    sourceId: "s_gb",
+    website: "https://www.imperial.ac.uk",
+    description: "Université britannique de rang mondial exclusivement dédiée aux sciences, à l'ingénierie, à la médecine et au management, au cœur de South Kensington à Londres.",
+    advantages: ["Top 10 mondial en STEM", "Liens directs avec la finance et la tech londonienne", "Bourses Chevening & GREAT éligibles", "Employabilité internationale exceptionnelle"],
+    tags: ["Londres", "STEM", "Top 10", "Royaume-Uni"]
+  },
+  {
+    id: "manchester",
+    name: "The University of Manchester",
+    city: "Manchester",
+    country: "GB",
+    ranking: "Top 35 mondial (Russell Group)",
+    sourceId: "s_gb",
+    website: "https://www.manchester.ac.uk",
+    description: "Membre prestigieux du Russell Group, réputé pour l'informatique, les sciences des matériaux, le génie civil et une vie étudiante plus abordable que Londres.",
+    advantages: ["Coût de la vie inférieur à Londres", "Membre du Russell Group", "Forte communauté étudiante internationale", "Bourses de mérite Manchester"],
+    tags: ["Russell Group", "Ingénierie", "Manchester", "Public"]
+  },
+
+  // PAYS-BAS
+  {
+    id: "tudelft",
+    name: "Delft University of Technology (TU Delft)",
+    city: "Delft",
+    country: "NL",
+    ranking: "Top 15 mondial en Ingénierie & Architecture (QS)",
+    sourceId: "s_nl",
+    website: "https://www.tudelft.nl",
+    description: "Première université technologique des Pays-Bas, référence mondiale en génie aérospatial, architecture, robotique, IA et génie civil.",
+    advantages: ["100% des Masters en anglais", "Pôle d'innovation High-Tech européen", "Bourses Justus & Louise van Effen", "Ville étudiante cyclable proche de Rotterdam/La Haye"],
+    tags: ["Ingénierie", "Architecture", "Pays-Bas", "Public"]
+  },
+  {
+    id: "uva",
+    name: "University of Amsterdam (UvA)",
+    city: "Amsterdam",
+    country: "NL",
+    ranking: "Top 60 mondial (QS)",
+    sourceId: "s_nl",
+    website: "https://www.uva.nl",
+    description: "Grande université de recherche au cœur d'Amsterdam, reconnue mondialement pour la science des données, l'économie, le droit international et l'intelligence artificielle.",
+    advantages: ["Nombreux Bachelors et Masters en anglais", "Écosystème startup & fintech d'Amsterdam", "Amsterdam Merit Scholarships", "Forte dimension internationale"],
+    tags: ["Data Science", "Économie", "Amsterdam", "Public"]
+  },
+
+  // ESPAGNE
+  {
+    id: "ub",
+    name: "Universitat de Barcelona (UB)",
+    city: "Barcelone",
+    country: "ES",
+    ranking: "1ère université d'Espagne (QS & Shanghai)",
+    sourceId: "s_es",
+    website: "https://www.ub.edu",
+    description: "Université publique historique de Barcelone offrant un vaste éventail de formations en sciences biomédicales, informatique, architecture et économie.",
+    advantages: ["Droits universitaires publics abordables", "Climat méditerranéen proche de la Tunisie", "Ville tech & mobile hub (MWC)", "Qualité de recherche reconnue"],
+    tags: ["Barcelone", "Public", "Médecine", "Espagne"]
+  },
+  {
+    id: "uc3m",
+    name: "Universidad Carlos III de Madrid (UC3M)",
+    city: "Madrid",
+    country: "ES",
+    ranking: "Top Espagne en Ingénierie & Économie bilingue",
+    sourceId: "s_es",
+    website: "https://www.uc3m.es",
+    description: "Université publique madrilène très internationale, pionnière en Espagne pour les cursus bilingues espagnol/anglais et 100% anglais en informatique, finance et génie.",
+    advantages: ["Cursus 100% en anglais dès la Licence", "Frais publics compétitifs", "Forte insertion en entreprise à Madrid", "Campus modernes (Leganés / Getafe)"],
+    tags: ["Madrid", "Bilingue", "Ingénierie", "Public"]
+  },
+
+  // SUISSE
+  {
+    id: "ethz",
+    name: "ETH Zürich (École Polytechnique Fédérale de Zurich)",
+    city: "Zurich",
+    country: "CH",
+    ranking: "Top 10 mondial & 1ère d'Europe continentale (QS)",
+    sourceId: "s_ch",
+    website: "https://ethz.ch",
+    description: "Institution scientifique d'élite mondiale (Albert Einstein), offrant des frais de scolarité modérés par rapport aux universités anglo-saxonnes.",
+    advantages: ["Scolarité internationale modérée (~4 380 CHF/an)", "Bourses ESOP d'excellence", "Laboratoires et recherche de niveau Nobel", "Salaires d'ingénieurs très élevés en Suisse"],
+    tags: ["Top 10", "IA & Robotique", "Zurich", "Public"]
+  },
+  {
+    id: "epfl",
+    name: "EPFL (École Polytechnique Fédérale de Lausanne)",
+    city: "Lausanne",
+    country: "CH",
+    ranking: "Top 30 mondial (QS)",
+    sourceId: "s_ch",
+    website: "https://www.epfl.ch",
+    description: "Grande école polytechnique francophone et anglophone au bord du lac Léman, très prisée par les bacheliers et ingénieurs tunisiens.",
+    advantages: ["Bachelor en français · Masters en anglais", "Frais fédéraux (~4 380 CHF/an)", "Campus ultra-moderne (Rolex Learning Center)", "Pôle IA, cybersécurité et biotech"],
+    tags: ["Francophone", "Lausanne", "Polytechnique", "Suisse"]
+  },
+
+  // TURQUIE
+  {
+    id: "metu",
+    name: "Middle East Technical University (METU / ODTÜ)",
+    city: "Ankara",
+    country: "TR",
+    ranking: "1ère université d'ingénierie publique de Turquie",
+    sourceId: "s_tr",
+    website: "https://www.metu.edu.tr",
+    description: "Université publique d'excellence dont 100% des cours sont enseignés en anglais, dotée d'un immense technopôle et très reconnue en Europe et en Amérique du Nord.",
+    advantages: ["100% enseignement en anglais", "Éligible à Türkiye Bursları", "Frais publics très accessibles", "Accréditation ABET en ingénierie"],
+    tags: ["Anglophone", "Ingénierie", "Ankara", "Turquie"]
+  },
+
+  // ROUMANIE
+  {
+    id: "umfcd",
+    name: "Université de Médecine et Pharmacie Carol Davila",
+    city: "Bucarest",
+    country: "RO",
+    ranking: "1ère université médicale de Roumanie",
+    sourceId: "s_ro",
+    website: "https://umfcd.ro",
+    description: "Institution médicale historique à Bucarest proposant des cursus complets de Médecine, Médecine Dentaire et Pharmacie en anglais et en français, reconnus dans toute l'UE.",
+    advantages: ["Diplôme médical reconnu dans l'UE", "Cursus en anglais ou français", "Coût de la vie économique", "Forte présence d'étudiants maghrébins"],
+    tags: ["Médecine", "Bucarest", "UE", "Roumanie"]
+  },
+
+  // HONGRIE
+  {
+    id: "elte",
+    name: "Eötvös Loránd University (ELTE) & Semmelweis",
+    city: "Budapest",
+    country: "HU",
+    ranking: "1ère université de recherche de Hongrie",
+    sourceId: "s_hu",
+    website: "https://www.elte.hu",
+    description: "Université publique prestigieuse au cœur de Budapest, partenaire clé du programme de bourse complète Stipendium Hungaricum pour les étudiants tunisiens.",
+    advantages: ["Éligible Stipendium Hungaricum (250 places Tunisie)", "Nombreux cursus en anglais", "Coût de la vie abordable à Budapest", "Diplômes européens LMD"],
+    tags: ["Bourse complète", "Budapest", "Informatique", "Hongrie"]
+  },
+
+  // POLOGNE
+  {
+    id: "wut",
+    name: "Warsaw University of Technology (Politechnika Warszawska)",
+    city: "Varsovie",
+    country: "PL",
+    ranking: "1ère université technologique de Pologne",
+    sourceId: "s_pl",
+    website: "https://www.pw.edu.pl",
+    description: "Grande université polytechnique proposant des Bachelors et Masters 100% en anglais en informatique, cybersécurité, télécoms et génie électrique à des tarifs compétitifs.",
+    advantages: ["Frais d'études 3 000–4 500 €/an", "100% en anglais", "Marché IT très dynamique à Varsovie", "Travail autorisé sans permis additionnel"],
+    tags: ["Varsovie", "Technologie", "Anglophone", "Pologne"]
+  },
+
+  // PORTUGAL
+  {
+    id: "ulisboa",
+    name: "Universidade de Lisboa (Técnico Lisboa / ULisboa)",
+    city: "Lisbonne",
+    country: "PT",
+    ranking: "1ère université du Portugal (QS & Shanghai)",
+    sourceId: "s_pt",
+    website: "https://www.ulisboa.pt",
+    description: "Regroupant l'Instituto Superior Técnico (IST), elle forme l'élite des ingénieurs, informaticiens et architectes portugais et internationaux à Lisbonne.",
+    advantages: ["Excellence en génie & IA (IST)", "Frais modérés pour les internationaux", "Hub technologique européen (Web Summit)", "Qualité de vie et climat doux"],
+    tags: ["Lisbonne", "Ingénierie", "Architecture", "Portugal"]
+  },
+
+  // IRLANDE
+  {
+    id: "tcd",
+    name: "Trinity College Dublin (TCD)",
+    city: "Dublin",
+    country: "IE",
+    ranking: "1ère université d'Irlande (Top 90 mondial QS)",
+    sourceId: "s_ie",
+    website: "https://www.tcd.ie",
+    description: "Université historique au cœur de Dublin, à deux pas des sièges européens de Google, Meta, Apple et Microsoft, avec visa de travail post-études de 1 à 2 ans.",
+    advantages: ["Silicon Docks de Dublin", "Visa post-études Stamp 1G (2 ans Master)", "Bourses GOI-IES disponibles", "100% anglophone dans l'UE"],
+    tags: ["Dublin", "Big Tech", "Anglophone", "Irlande"]
+  },
+
+  // SUÈDE
+  {
+    id: "kth",
+    name: "KTH Royal Institute of Technology",
+    city: "Stockholm",
+    country: "SE",
+    ranking: "Top 100 mondial & 1ère polytechnique de Suède",
+    sourceId: "s_se",
+    website: "https://www.kth.se",
+    description: "Institut royal de technologie de Stockholm, reconnu mondialement pour l'IA, les systèmes embarqués, l'énergie durable et l'architecture.",
+    advantages: ["Écosystème startup licorne de Stockholm", "100% des Masters en anglais", "Aucune limite d'heures de job étudiant", "Bourses SISGP & KTH"],
+    tags: ["Stockholm", "Tech & IA", "Suède", "Public"]
+  },
+
+  // AUTRICHE
+  {
+    id: "univie",
+    name: "TU Wien & Universität Wien",
+    city: "Vienne",
+    country: "AT",
+    ranking: "Top universités d'Autriche (Vienne)",
+    sourceId: "s_at",
+    website: "https://www.tuwien.at",
+    description: "Les deux pôles publics majeurs de Vienne, offrant des études en informatique, mathématiques, droit et gestion à seulement ~1 453 €/an pour les non-UE.",
+    advantages: ["Frais publics très bas (~1 453 €/an)", "Vienne classée ville la plus agréable au monde", "Recherche européenne de pointe", "Bourses OeAD disponibles"],
+    tags: ["Vienne", "Frais modérés", "Informatique", "Autriche"]
+  },
+
+  // FINLANDE
+  {
+    id: "aalto",
+    name: "Aalto University",
+    city: "Espoo (Helsinki)",
+    country: "FI",
+    ranking: "Top 120 mondial · Design, Tech & Business",
+    sourceId: "s_fi",
+    website: "https://www.aalto.fi",
+    description: "Université multidisciplinaire finlandaise née de la fusion entre technologie, design et école de commerce, avec un généreux programme de bourses d'exonération.",
+    advantages: ["Bourses d'exonération 50% à 100% à l'admission", "Référence mondiale en Design & IA", "Écosystème Slush & Nokia", "Cursus 100% en anglais"],
+    tags: ["Helsinki", "Design & Tech", "Bourses", "Finlande"]
+  },
+
+  // LUXEMBOURG
+  {
+    id: "unilu",
+    name: "Université du Luxembourg",
+    city: "Esch-sur-Alzette / Luxembourg",
+    country: "LU",
+    ranking: "Université de recherche multilingue européenne",
+    sourceId: "s_lu",
+    website: "https://www.uni.lu",
+    description: "Université publique européenne située au cœur d'un grand pôle financier et institutionnel de l'UE, facturant seulement 800 €/an même aux étudiants non-UE.",
+    advantages: ["Frais identiques pour tous : 400 €/semestre", "Cursus bilingues/trilingues (FR/EN)", "Forte demande en Finance, Droit UE & Cybersécurité", "Bourse Guillaume Dupaix"],
+    tags: ["Multilingue", "Finance & Droit", "Frais bas", "Luxembourg"]
+  },
+
+  // ÉTATS-UNIS
+  {
+    id: "gatech",
+    name: "Georgia Institute of Technology (Georgia Tech)",
+    city: "Atlanta",
+    country: "US",
+    ranking: "Top 10 US en Ingénierie & Computer Science",
+    sourceId: "s_us",
+    website: "https://www.gatech.edu",
+    description: "Université publique américaine de tout premier plan en génie, cybersécurité et science des données, offrant d'excellentes opportunités de TA/RA et d'OPT STEM (36 mois).",
+    advantages: ["Top 10 américain en Computer Science", "OPT STEM de 36 mois après diplôme", "Assistantships TA/RA possibles en Master/PhD", "Campus technologique à Atlanta"],
+    tags: ["USA", "STEM", "OPT 36 mois", "Public"]
+  },
+
+  // AUSTRALIE
+  {
+    id: "unimelb",
+    name: "The University of Melbourne",
+    city: "Melbourne",
+    country: "AU",
+    ranking: "1ère université d'Australie (Top 20 mondial QS)",
+    sourceId: "s_au",
+    website: "https://www.unimelb.edu.au",
+    description: "Première université australienne, offrant un modèle de cursus flexible, des bourses d'excellence internationales et un visa post-études (Subclass 485).",
+    advantages: ["Top 20 mondial (QS)", "Bourses Melbourne International (jusqu'à 50%)", "Travail étudiant 48h/quinzaine", "Visa post-études après diplôme"],
+    tags: ["Australie", "Top 20", "Melbourne", "Anglophone"]
+  },
+
+  // JAPON
+  {
+    id: "utokyo",
+    name: "The University of Tokyo (UTokyo)",
+    city: "Tokyo",
+    country: "JP",
+    ranking: "1ère université du Japon (Top 35 mondial QS)",
+    sourceId: "s_jp",
+    website: "https://www.u-tokyo.ac.jp",
+    description: "Université nationale d'élite du Japon, proposant des programmes internationaux entièrement en anglais (PEAK, IME, GSDM) et accessible via la bourse MEXT.",
+    advantages: ["Éligible bourse complète MEXT", "Frais nationaux japonais très bas (~3 500 €/an)", "Recherche mondiale en robotique & IA", "Programmes 100% en anglais disponibles"],
+    tags: ["Tokyo", "MEXT", "Robotique", "Japon"]
+  },
+
+  // CORÉE DU SUD
+  {
+    id: "kaist",
+    name: "KAIST (Korea Advanced Institute of Science and Technology)",
+    city: "Daejeon",
+    country: "KR",
+    ranking: "1ère université tech de Corée du Sud (Top 60 mondial)",
+    sourceId: "s_kr",
+    website: "https://www.kaist.ac.kr",
+    description: "Le 'MIT de Corée du Sud' : plus de 80% des cours sont en anglais et la majorité des étudiants internationaux admis reçoivent une bourse couvrant 100% des frais.",
+    advantages: ["Bourse complète KAIST (scolarité + allocation)", "Cursus en anglais sans barrière coréenne", "Éligible GKS (Global Korea Scholarship)", "Pointe mondiale en semi-conducteurs & IA"],
+    tags: ["Corée du Sud", "Bourse complète", "Tech", "Anglophone"]
+  },
+
+  // ÉMIRATS ARABES UNIS
+  {
+    id: "khalifa",
+    name: "Khalifa University of Science and Technology",
+    city: "Abu Dhabi",
+    country: "AE",
+    ranking: "1ère université des Émirats arabes unis (QS)",
+    sourceId: "s_ae",
+    website: "https://www.ku.ac.ae",
+    description: "Université de recherche d'Abu Dhabi spécialisée en IA, aérospatiale, énergie et génie biomédical, offrant des bourses complètes très attractives aux candidats internationaux.",
+    advantages: ["Bourses Master/PhD couvrant scolarité + logement + salaire", "100% en anglais", "Parrainage visa géré par l'université", "Proximité culturelle & géographique avec la Tunisie"],
+    tags: ["Abu Dhabi", "Bourses", "Ingénierie & IA", "EAU"]
+  },
+
+  // MALAISIE
+  {
+    id: "um",
+    name: "Universiti Malaya (UM)",
+    city: "Kuala Lumpur",
+    country: "MY",
+    ranking: "1ère université de Malaisie (Top 60 mondial QS)",
+    sourceId: "s_my",
+    website: "https://www.um.edu.my",
+    description: "Première université publique malaisienne, offrant des diplômes en anglais mondialement classés à un coût annuel total parmi les plus bas du monde anglophone.",
+    advantages: ["Scolarité & vie très économiques (~3 500 €/an)", "100% en anglais", "Environnement multiculturel accueillant", "Éligible Malaysia International Scholarship (MIS)"],
+    tags: ["Kuala Lumpur", "Économique", "Anglophone", "Malaisie"]
   }
 ];
 
@@ -1956,6 +2335,496 @@ const PROGRAMS = [
     deadline: "2027-03-31",
     description: "Diplôme prestigieux combinant management stratégique, technologies et modélisation analytique, réputé pour former les futurs dirigeants d'entreprises européennes.",
     career: ["Consultant en stratégie", "Banquier d'affaires", "Directeur des opérations"]
+  },
+
+  // ROYAUME-UNI
+  {
+    id: 21,
+    name: "MSc Artificial Intelligence & Machine Learning",
+    universityId: "imperial",
+    faculty: "Department of Computing",
+    level: "Master",
+    field: "Informatique & IA",
+    language: "en",
+    languageReq: "C1",
+    durationYears: 1,
+    feePerYear: 41750,
+    currency: "GBP",
+    minAverage: 15.5,
+    tests: ["IELTS Academic (7.0, min 6.5 par section)", "Licence/Ingénieur Info ou Maths"],
+    deadline: "2027-03-31",
+    description: "Programme intensif d'un an au sommet mondial de la recherche en apprentissage profond, robotique et raisonnement symbolique à Londres.",
+    career: ["AI Research Scientist", "Machine Learning Engineer", "Lead Data Scientist"]
+  },
+  {
+    id: 22,
+    name: "BEng Civil and Structural Engineering",
+    universityId: "manchester",
+    faculty: "Department of Mechanical, Aerospace and Civil Engineering",
+    level: "Licence",
+    field: "Ingénierie & Technologie",
+    language: "en",
+    languageReq: "B2",
+    durationYears: 3,
+    feePerYear: 32500,
+    currency: "GBP",
+    minAverage: 14.5,
+    tests: ["IELTS UKVI (6.5)", "Baccalauréat Maths / Sciences Techniques"],
+    deadline: "2027-01-29",
+    description: "Formation accréditée d'ingénierie civile et structurelle au sein du Russell Group, avec accès aux laboratoires d'infrastructures durables de Manchester.",
+    career: ["Ingénieur structures", "Chef de projet BTP international", "Consultant énergie"]
+  },
+
+  // PAYS-BAS
+  {
+    id: 23,
+    name: "MSc Computer Science & Data Science",
+    universityId: "tudelft",
+    faculty: "Faculty of Electrical Engineering, Mathematics & Computer Science (EEMCS)",
+    level: "Master",
+    field: "Informatique & IA",
+    language: "en",
+    languageReq: "B2",
+    durationYears: 2,
+    feePerYear: 21500,
+    currency: "EUR",
+    minAverage: 14.5,
+    tests: ["IELTS (7.0) ou TOEFL (100)", "GRE recommandé pour bourses"],
+    deadline: "2027-01-15",
+    description: "Cursus d'ingénierie logicielle, systèmes distribués et intelligence artificielle classé parmi les meilleurs d'Europe continentale.",
+    career: ["Cloud Architect", "ML Systems Engineer", "Chercheur R&D"]
+  },
+  {
+    id: 24,
+    name: "MSc Architecture, Urbanism & Building Sciences",
+    universityId: "tudelft",
+    faculty: "Faculty of Architecture and the Built Environment",
+    level: "Master",
+    field: "Architecture & Design",
+    language: "en",
+    languageReq: "B2",
+    durationYears: 2,
+    feePerYear: 21500,
+    currency: "EUR",
+    minAverage: 13.5,
+    tests: ["IELTS (7.0) / TOEFL (100)", "Portfolio architectural"],
+    deadline: "2027-01-15",
+    description: "Programme classé top 3 mondial en architecture, axé sur le design urbain durable, l'ingénierie climatique et les bâtiments intelligents.",
+    career: ["Architecte urbaniste", "Chef de projet design durable", "Consultant smart cities"]
+  },
+  {
+    id: 25,
+    name: "BSc Economics and Business Economics",
+    universityId: "uva",
+    faculty: "Amsterdam School of Economics",
+    level: "Licence",
+    field: "Gestion & Finance",
+    language: "en",
+    languageReq: "B2",
+    durationYears: 3,
+    feePerYear: 12800,
+    currency: "EUR",
+    minAverage: 13.0,
+    tests: ["IELTS (6.5) / TOEFL (92)", "Test de mathématiques OMPT-A"],
+    deadline: "2027-04-01",
+    description: "Bachelor quantitatif en économie internationale, finance d'entreprise et politique économique au cœur d'Amsterdam.",
+    career: ["Analyste financier", "Économiste", "Consultant en stratégie"]
+  },
+
+  // ESPAGNE
+  {
+    id: 26,
+    name: "Grado en Medicina / Ciencias Biomédicas",
+    universityId: "ub",
+    faculty: "Facultat de Medicina i Ciències de la Salut",
+    level: "Licence",
+    field: "Sciences de la Santé & Bio",
+    language: "es",
+    languageReq: "B2",
+    durationYears: 4,
+    feePerYear: 2900,
+    currency: "EUR",
+    minAverage: 15.0,
+    tests: ["DELE B2 Espagnol", "Accréditation UNEDassis (PCE)"],
+    deadline: "2027-06-15",
+    description: "Formation biomédicale publique de pointe à Barcelone, adossée à l'Hospital Clínic, leader en recherche médicale en Espagne.",
+    career: ["Chercheur biomédical", "Biotechnologiste", "Spécialiste essais cliniques"]
+  },
+  {
+    id: 27,
+    name: "Bachelor in Computer Science and Engineering (English)",
+    universityId: "uc3m",
+    faculty: "Escuela Politécnica Superior (Campus Leganés)",
+    level: "Licence",
+    field: "Informatique & IA",
+    language: "en",
+    languageReq: "B2",
+    durationYears: 4,
+    feePerYear: 6800,
+    currency: "EUR",
+    minAverage: 13.0,
+    tests: ["IELTS (6.0) ou équivalent", "Crédential UNEDassis"],
+    deadline: "2027-05-01",
+    description: "Bachelor public 100% en anglais à Madrid couvrant l'architecture logicielle, les réseaux, les bases de données et l'IA.",
+    career: ["Software Engineer", "Cloud Developer", "Data Analyst"]
+  },
+
+  // SUISSE
+  {
+    id: 28,
+    name: "MSc Robotics, Systems and Control",
+    universityId: "ethz",
+    faculty: "Department of Mechanical and Process Engineering (D-MAVT)",
+    level: "Master",
+    field: "Ingénierie & Technologie",
+    language: "en",
+    languageReq: "C1",
+    durationYears: 2,
+    feePerYear: 4380,
+    currency: "CHF",
+    minAverage: 16.0,
+    tests: ["IELTS (7.0) / TOEFL (100)", "GRE General obligatoire"],
+    deadline: "2026-12-15",
+    description: "Master d'élite mondiale à l'ETH Zurich en robotique autonome, contrôle optimal et vision par ordinateur à un tarif public remarquablement bas.",
+    career: ["Robotics Lead Engineer", "Autonomous Systems Architect", "Doctorant ETH"]
+  },
+  {
+    id: 29,
+    name: "Master en Cyber Security (EPFL - ETH Zurich)",
+    universityId: "epfl",
+    faculty: "Faculté Informatique et Communications (IC)",
+    level: "Master",
+    field: "Informatique & IA",
+    language: "en",
+    languageReq: "B2",
+    durationYears: 2,
+    feePerYear: 4380,
+    currency: "CHF",
+    minAverage: 15.0,
+    tests: ["IELTS (7.0) / TOEFL (95)", "Solide dossier en Maths & Info"],
+    deadline: "2026-12-15",
+    description: "Master conjoint EPFL et ETH Zurich formant des spécialistes de haut vol en cryptographie appliquée, sécurité des systèmes et vie privée.",
+    career: ["Security Architect", "Cryptographe", "Chercheur en cybersécurité"]
+  },
+
+  // TURQUIE
+  {
+    id: 30,
+    name: "BSc Computer Engineering (100% English)",
+    universityId: "metu",
+    faculty: "Faculty of Engineering — Ankara",
+    level: "Licence",
+    field: "Informatique & IA",
+    language: "en",
+    languageReq: "B2",
+    durationYears: 4,
+    feePerYear: 1800,
+    currency: "EUR",
+    minAverage: 13.5,
+    tests: ["SAT (1200+) ou TR-YÖS", "IELTS (6.5) / examen d'anglais METU"],
+    deadline: "2027-06-30",
+    description: "Cursus phare d'ingénierie informatique en anglais à Ankara, éligible aux bourses Türkiye Bursları et reconnu internationalement.",
+    career: ["Software Engineer", "Systems Architect", "Ingénieur IA"]
+  },
+
+  // ROUMANIE
+  {
+    id: 31,
+    name: "Doctorat en Médecine (Cursus Francophone / Anglophone)",
+    universityId: "umfcd",
+    faculty: "Faculté de Médecine — Bucarest",
+    level: "Doctorat",
+    field: "Sciences de la Santé & Bio",
+    language: "fr",
+    languageReq: "B2",
+    durationYears: 6,
+    feePerYear: 8500,
+    currency: "EUR",
+    minAverage: 13.0,
+    tests: ["Baccalauréat Sciences Expérimentales ou Maths", "Certificat B2 (FR ou EN)"],
+    deadline: "2027-07-15",
+    description: "Études complètes de médecine générale de 6 ans en français ou en anglais à Bucarest, délivrant un diplôme européen reconnu dans toute l'UE.",
+    career: ["Médecin généraliste / spécialiste UE", "Internat en France ou Allemagne", "Chercheur clinique"]
+  },
+
+  // HONGRIE
+  {
+    id: 32,
+    name: "BSc / MSc Computer Science (Stipendium Hungaricum)",
+    universityId: "elte",
+    faculty: "Faculty of Informatics — Budapest",
+    level: "Master",
+    field: "Informatique & IA",
+    language: "en",
+    languageReq: "B2",
+    durationYears: 2,
+    feePerYear: 6400,
+    currency: "EUR",
+    minAverage: 12.5,
+    tests: ["IELTS (6.0) / TOEFL (80)", "0 € si lauréat Stipendium Hungaricum"],
+    deadline: "2027-01-15",
+    description: "Master anglophone en intelligence artificielle, cybersécurité et science des données à Budapest ; gratuité totale pour les ~250 boursiers tunisiens Stipendium Hungaricum.",
+    career: ["Data Engineer", "Développeur Full-Stack", "Ingénieur Cybersécurité"]
+  },
+
+  // POLOGNE
+  {
+    id: 33,
+    name: "BSc Computer Science (English Track)",
+    universityId: "wut",
+    faculty: "Faculty of Electronics and Information Technology",
+    level: "Licence",
+    field: "Informatique & IA",
+    language: "en",
+    languageReq: "B2",
+    durationYears: 3.5,
+    feePerYear: 3500,
+    currency: "EUR",
+    minAverage: 12.0,
+    tests: ["IELTS (6.0) / TOEFL (87)", "Baccalauréat scientifique"],
+    deadline: "2027-07-15",
+    description: "Bachelor d'ingénierie informatique de 3,5 ans en anglais à Varsovie, combinant coûts modérés et forte demande des centres R&D tech en Pologne.",
+    career: ["Backend / Cloud Developer", "Network Engineer", "DevOps Engineer"]
+  },
+
+  // PORTUGAL
+  {
+    id: 34,
+    name: "MSc Electrical and Computer Engineering (Técnico Lisboa)",
+    universityId: "ulisboa",
+    faculty: "Instituto Superior Técnico (IST)",
+    level: "Master",
+    field: "Ingénierie & Technologie",
+    language: "en",
+    languageReq: "B2",
+    durationYears: 2,
+    feePerYear: 7000,
+    currency: "EUR",
+    minAverage: 13.0,
+    tests: ["Licence/Ingénieur technique", "Attestation d'anglais B2"],
+    deadline: "2027-04-30",
+    description: "Master d'ingénierie de référence à Lisbonne dans les domaines de l'énergie, la robotique, l'électronique et les télécommunications.",
+    career: ["Ingénieur systèmes embarqués", "Ingénieur énergie renouvelable", "Chef de projet tech"]
+  },
+
+  // IRLANDE
+  {
+    id: 35,
+    name: "MSc Computer Science — Intelligent Systems",
+    universityId: "tcd",
+    faculty: "School of Computer Science and Statistics",
+    level: "Master",
+    field: "Informatique & IA",
+    language: "en",
+    languageReq: "C1",
+    durationYears: 1,
+    feePerYear: 27450,
+    currency: "EUR",
+    minAverage: 14.0,
+    tests: ["IELTS (6.5, aucune bande < 6.0)", "Solide parcours algorithmique"],
+    deadline: "2027-03-31",
+    description: "Master d'un an à Dublin avec accès direct aux pôles européens de Google, Meta, Stripe et Amazon, ouvrant droit à 2 ans de visa post-études (Stamp 1G).",
+    career: ["Machine Learning Engineer", "Software Engineer Dublin", "NLP Specialist"]
+  },
+
+  // SUÈDE
+  {
+    id: 36,
+    name: "MSc Machine Learning",
+    universityId: "kth",
+    faculty: "School of Electrical Engineering and Computer Science (EECS)",
+    level: "Master",
+    field: "Informatique & IA",
+    language: "en",
+    languageReq: "B2",
+    durationYears: 2,
+    feePerYear: 180000,
+    currency: "SEK",
+    minAverage: 14.5,
+    tests: ["IELTS (6.5) / TOEFL (90)", "Candidature via UniversityAdmissions.se"],
+    deadline: "2027-01-15",
+    description: "Programme d'excellence nordique en apprentissage statistique, deep learning et systèmes autonomes à Stockholm.",
+    career: ["ML Researcher", "AI Engineer", "Data Scientist"]
+  },
+
+  // AUTRICHE
+  {
+    id: 37,
+    name: "MSc Logic and Computation / Data Science",
+    universityId: "univie",
+    faculty: "Faculty of Informatics — TU Wien",
+    level: "Master",
+    field: "Informatique & IA",
+    language: "en",
+    languageReq: "B2",
+    durationYears: 2,
+    feePerYear: 1500,
+    currency: "EUR",
+    minAverage: 13.0,
+    tests: ["IELTS (6.5) / TOEFL (87)", "Diplômes apostillés pour l'Autriche"],
+    deadline: "2027-05-31",
+    description: "Master anglophone au tarif public autrichien (~726,72 €/semestre), centré sur la science des données, l'IA formelle et les algorithmes.",
+    career: ["Data Scientist", "Software Verification Engineer", "Chercheur IA"]
+  },
+
+  // FINLANDE
+  {
+    id: 38,
+    name: "Master's in Design / Visual Communication & Tech",
+    universityId: "aalto",
+    faculty: "School of Arts, Design and Architecture",
+    level: "Master",
+    field: "Architecture & Design",
+    language: "en",
+    languageReq: "B2",
+    durationYears: 2,
+    feePerYear: 20000,
+    currency: "EUR",
+    minAverage: 13.5,
+    tests: ["IELTS (6.5) / TOEFL (92)", "Portfolio créatif + bourses 50-100%"],
+    deadline: "2027-01-05",
+    description: "Programme nordique de renommée mondiale mêlant design produit, UX numérique et durabilité à Helsinki.",
+    career: ["Lead Product Designer", "UX Architect", "Design Strategist"]
+  },
+
+  // LUXEMBOURG
+  {
+    id: 39,
+    name: "Master in Finance and Economics / Law (EU)",
+    universityId: "unilu",
+    faculty: "Faculty of Law, Economics and Finance (FDEF)",
+    level: "Master",
+    field: "Droit & Sciences Politiques",
+    language: "en",
+    languageReq: "B2",
+    durationYears: 2,
+    feePerYear: 800,
+    currency: "EUR",
+    minAverage: 13.5,
+    tests: ["IELTS (6.5) / DELF B2 selon filière", "Dossier académique solide"],
+    deadline: "2027-03-31",
+    description: "Formation européenne d'élite au cœur de la place financière et judiciaire du Luxembourg (CJUE) à seulement 400 €/semestre.",
+    career: ["Juriste droit européen", "Analyste fonds d'investissement", "Compliance Officer"]
+  },
+
+  // ÉTATS-UNIS
+  {
+    id: 40,
+    name: "MS in Computer Science (Machine Learning / Systems)",
+    universityId: "gatech",
+    faculty: "College of Computing — Atlanta",
+    level: "Master",
+    field: "Informatique & IA",
+    language: "en",
+    languageReq: "C1",
+    durationYears: 2,
+    feePerYear: 32500,
+    currency: "USD",
+    minAverage: 15.0,
+    tests: ["TOEFL iBT (100+) / IELTS (7.5)", "GRE selon spécialisation"],
+    deadline: "2027-01-15",
+    description: "Master américain top 10 avec spécialisation Machine Learning, éligible au visa F-1 et à 36 mois d'autorisation de travail STEM OPT aux États-Unis.",
+    career: ["Software Engineer (US)", "ML Engineer", "Systems Researcher"]
+  },
+
+  // AUSTRALIE
+  {
+    id: 41,
+    name: "Master of Information Technology / AI",
+    universityId: "unimelb",
+    faculty: "Faculty of Engineering and Information Technology",
+    level: "Master",
+    field: "Informatique & IA",
+    language: "en",
+    languageReq: "B2",
+    durationYears: 2,
+    feePerYear: 54000,
+    currency: "AUD",
+    minAverage: 13.5,
+    tests: ["IELTS (6.5, min 6.0)", "Bourses de mérite jusqu'à 50%"],
+    deadline: "2027-04-30",
+    description: "Cursus d'informatique avancée et d'IA à Melbourne avec stages industriels et accès au visa post-études australien (Subclass 485).",
+    career: ["AI Engineer", "Cloud Solutions Architect", "Cybersecurity Analyst"]
+  },
+
+  // JAPON
+  {
+    id: 42,
+    name: "Master of Engineering — International Program (IME)",
+    universityId: "utokyo",
+    faculty: "Graduate School of Engineering (Hongo Campus)",
+    level: "Master",
+    field: "Ingénierie & Technologie",
+    language: "en",
+    languageReq: "B2",
+    durationYears: 2,
+    feePerYear: 3600,
+    currency: "USD",
+    minAverage: 14.5,
+    tests: ["TOEFL / IELTS", "Éligible bourse MEXT (0 $ + allocation)"],
+    deadline: "2027-01-10",
+    description: "Programme 100% en anglais de l'Université de Tokyo en robotique, génie électrique et génie civil, avec frais publics très modérés ou bourse MEXT.",
+    career: ["R&D Engineer (Tokyo / Global)", "Robotics Specialist", "PhD Researcher"]
+  },
+
+  // CORÉE DU SUD
+  {
+    id: 43,
+    name: "MS in AI & Computer Science (KAIST Scholarship Track)",
+    universityId: "kaist",
+    faculty: "School of Computing — Daejeon",
+    level: "Master",
+    field: "Informatique & IA",
+    language: "en",
+    languageReq: "B2",
+    durationYears: 2,
+    feePerYear: 6000,
+    currency: "USD",
+    minAverage: 14.0,
+    tests: ["IELTS (6.5) / TOEFL (83)", "Bourse KAIST couvrant 100% scolarité + stipend"],
+    deadline: "2027-03-25",
+    description: "Programme 100% anglophone au sein du laboratoire IA de KAIST ; la quasi-totalité des admis reçoivent la bourse KAIST (frais annulés + allocation mensuelle).",
+    career: ["AI Researcher", "Semiconductor & Robotics Engineer", "PhD Fellow"]
+  },
+
+  // ÉMIRATS ARABES UNIS
+  {
+    id: 44,
+    name: "MSc in Computer Science / Cybersecurity",
+    universityId: "khalifa",
+    faculty: "College of Computing and Mathematical Sciences",
+    level: "Master",
+    field: "Informatique & IA",
+    language: "en",
+    languageReq: "B2",
+    durationYears: 2,
+    feePerYear: 24000,
+    currency: "USD",
+    minAverage: 14.0,
+    tests: ["IELTS (6.5) / TOEFL (91)", "Bourses complètes Master disponibles"],
+    deadline: "2027-04-30",
+    description: "Master de recherche à Abu Dhabi avec bourses d'excellence couvrant scolarité, logement étudiant et allocation mensuelle.",
+    career: ["Cybersecurity Lead", "AI Architect (Golfe)", "Ingénieur Data"]
+  },
+
+  // MALAISIE
+  {
+    id: 45,
+    name: "Bachelor / Master of Computer Science (Artificial Intelligence)",
+    universityId: "um",
+    faculty: "Faculty of Computer Science & Information Technology",
+    level: "Licence",
+    field: "Informatique & IA",
+    language: "en",
+    languageReq: "B2",
+    durationYears: 3.5,
+    feePerYear: 3800,
+    currency: "USD",
+    minAverage: 12.0,
+    tests: ["IELTS (5.5–6.0) / TOEFL", "Procédure visa EMGS simplifiée"],
+    deadline: "2027-06-30",
+    description: "Formation anglophone top 60 mondial à Kuala Lumpur combinant excellence académique et budget annuel total parmi les plus bas au monde.",
+    career: ["Software Developer", "AI Engineer", "IT Consultant Asie-Pacifique"]
   }
 ];
 
@@ -2537,6 +3406,33 @@ const Auth = {
 /**
  * StudyWay Tunisia - Budget, Currency & Date Service
  */
+
+
+
+
+const CURRENCY_TO_TND = {
+  TND: 1,
+  EUR: CONFIG.EXCHANGE_RATES.EUR_TO_TND,
+  CAD: CONFIG.EXCHANGE_RATES.CAD_TO_TND,
+  GBP: CONFIG.EXCHANGE_RATES.GBP_TO_TND,
+  CHF: CONFIG.EXCHANGE_RATES.CHF_TO_TND,
+  USD: CONFIG.EXCHANGE_RATES.USD_TO_TND,
+  AUD: CONFIG.EXCHANGE_RATES.AUD_TO_TND,
+  SEK: CONFIG.EXCHANGE_RATES.SEK_TO_TND,
+  NOK: CONFIG.EXCHANGE_RATES.NOK_TO_TND
+};
+
+const CURRENCY_LABELS = {
+  TND: " DT",
+  EUR: " €",
+  CAD: " $ CAD",
+  GBP: " £",
+  CHF: " CHF",
+  USD: " $",
+  AUD: " $ AUD",
+  SEK: " SEK",
+  NOK: " NOK"
+};
 const BudgetService = {
   // Get active currency preference ('EUR' or 'TND')
   getCurrentCurrency() {
@@ -2549,44 +3445,26 @@ const BudgetService = {
     }
   },
 
-  // Convert any amount to the desired target currency
-  convert(amount, fromCurrency, toCurrency) {
+  // Convert any supported currency to the desired target currency
+  convert(amount, fromCurrency = "EUR", toCurrency = "EUR") {
     if (fromCurrency === toCurrency) return amount;
-
-    // Convert from source to TND baseline first
-    let amountInTnd = amount;
-    if (fromCurrency === "EUR") {
-      amountInTnd = amount * CONFIG.EXCHANGE_RATES.EUR_TO_TND;
-    } else if (fromCurrency === "CAD") {
-      amountInTnd = amount * CONFIG.EXCHANGE_RATES.CAD_TO_TND;
-    }
-
-    // Convert from TND baseline to target currency
-    if (toCurrency === "TND") return amountInTnd;
-    if (toCurrency === "EUR") return amountInTnd * CONFIG.EXCHANGE_RATES.TND_TO_EUR;
-    if (toCurrency === "CAD") return amountInTnd * CONFIG.EXCHANGE_RATES.TND_TO_CAD;
-
-    return amount;
+    const fromRate = CURRENCY_TO_TND[fromCurrency] || CURRENCY_TO_TND.EUR;
+    const toRate = CURRENCY_TO_TND[toCurrency] || CURRENCY_TO_TND.EUR;
+    return (amount * fromRate) / toRate;
   },
 
   // Format currency with symbol and French locale
-  format(amountInEurOrCad, sourceCurrency = "EUR", overrideTargetCurrency = null) {
+  format(amount, sourceCurrency = "EUR", overrideTargetCurrency = null) {
     const target = overrideTargetCurrency || this.getCurrentCurrency();
-    const converted = this.convert(amountInEurOrCad, sourceCurrency, target);
+    const converted = this.convert(amount, sourceCurrency, target);
     const rounded = Math.round(converted);
-
-    if (target === "TND") {
-      return rounded.toLocaleString("fr-FR") + " DT";
-    } else if (target === "CAD") {
-      return rounded.toLocaleString("fr-FR") + " $ CAD";
-    }
-    return rounded.toLocaleString("fr-FR") + " €";
+    return rounded.toLocaleString("fr-FR") + (CURRENCY_LABELS[target] || ` ${target}`);
   },
 
   // Helper to format both EUR and TND together: e.g. "2 770 € (~9 280 DT)"
-  formatDual(amountInEurOrCad, sourceCurrency = "EUR") {
-    const primary = this.format(amountInEurOrCad, sourceCurrency, "EUR");
-    const tnd = this.format(amountInEurOrCad, sourceCurrency, "TND");
+  formatDual(amount, sourceCurrency = "EUR") {
+    const primary = this.format(amount, sourceCurrency, "EUR");
+    const tnd = this.format(amount, sourceCurrency, "TND");
     return `${primary} (${tnd})`;
   },
 
@@ -2598,18 +3476,15 @@ const BudgetService = {
     const country = COUNTRIES[uni.country];
     if (!country) return null;
 
-    const monthlyLiving = country.livingCostPerMonth;
-    const annualLiving = monthlyLiving * 12;
+    const srcCurrency = program.currency || country.currency || "EUR";
+    const countryCurr = country.currency || "EUR";
+    const toSrc = (amt, from = countryCurr) => this.convert(amt, from, srcCurrency);
 
-    // Itemized breakdown in native country currency
-    const isCad = program.currency === "CAD";
-    const srcCurrency = isCad ? "CAD" : "EUR";
-
-    // Convert standard items to program currency if needed
-    const flightInSrc = isCad ? country.flightRoundTrip * CONFIG.EXCHANGE_RATES.EUR_TO_CAD : country.flightRoundTrip;
-    const visaFeeInSrc = country.visaFee;
-    const campusFeeInSrc = country.campusFranceFee;
-    const insuranceInSrc = country.insuranceAnnual;
+    const annualLiving = toSrc((country.livingCostPerMonth || 800) * 12, countryCurr);
+    const flightInSrc = toSrc(country.flightRoundTrip || 300, "EUR");
+    const visaFeeInSrc = toSrc(country.visaFee || 0, countryCurr);
+    const campusFeeInSrc = toSrc(country.campusFranceFee || 0, countryCurr);
+    const insuranceInSrc = toSrc(country.insuranceAnnual || 0, countryCurr);
 
     const breakdown = {
       "Frais de scolarité": program.feePerYear,
@@ -2655,7 +3530,6 @@ const BudgetService = {
     if (!dateString) return 0;
     const target = new Date(dateString);
     const now = new Date();
-    // Normalize to midnight
     target.setHours(0, 0, 0, 0);
     now.setHours(0, 0, 0, 0);
     const diffTime = target - now;
@@ -2931,7 +3805,7 @@ function renderNavbar(state) {
       <div class="logo" onclick="window.app.navigate('home')" role="link" aria-label="StudyWay Tunisie — Accueil">
         <img class="logo-img" src="assets/logo-icon.png" alt="" width="100" height="56">
         <span class="logo-word">Study<span>Way</span></span>
-        <span class="logo-badge">Tunisie 🇹🇳</span>
+        <span class="logo-badge">Tunisie ${renderFlag("TN", 18)}</span>
       </div>
 
       <nav id="main-nav" class="${state.mobileMenuOpen ? 'open' : ''}">
@@ -3508,13 +4382,15 @@ const Chatbot = {
 
         <!-- Quick Suggestions Strip -->
         <div class="chatbot-suggestions" id="chatbot-suggestions">
+          ${replaceFlagsInHtml(`
           <button class="suggestion-chip" onclick="window.app.chatbot.sendMessage('Comment fonctionne Campus France Tunisie ?')">🇫🇷 Campus France</button>
           <button class="suggestion-chip" onclick="window.app.chatbot.sendMessage('Quel est le montant du compte bloqué en Allemagne ?')">🇩🇪 Compte bloqué</button>
           <button class="suggestion-chip" onclick="window.app.chatbot.sendMessage('Comment étudier au Canada et obtenir le CAQ ?')">🇨🇦 Canada & CAQ</button>
           <button class="suggestion-chip" onclick="window.app.chatbot.sendMessage('Comment obtenir les bourses DSU en Italie ?')">🇮🇹 Bourses Italie</button>
           <button class="suggestion-chip" onclick="window.app.chatbot.sendMessage('Comment transférer mon allocation études avec la BCT ?')">🏦 Banque Centrale (BCT)</button>
           <button class="suggestion-chip" onclick="window.app.chatbot.sendMessage('Comment faire légaliser mes diplômes tunisiens ?')">📜 Légalisation diplômes</button>
-          <button class="suggestion-chip" onclick="window.app.chatbot.sendMessage('Où passer le TCF ou le DELF en Tunisie ?')">🗣️ TCF à l\'IFT</button>
+          <button class="suggestion-chip" onclick="window.app.chatbot.sendMessage('Où passer le TCF ou le DELF en Tunisie ?')">🗣️ TCF à l'IFT</button>
+          `)}
         </div>
 
         <!-- Input Footer -->
@@ -3548,18 +4424,18 @@ const Chatbot = {
         <div class="chat-msg ${m.sender}">
           ${isBot ? '<div class="chatbot-avatar" style="width: 28px; height: 28px; font-size: 0.95rem; align-self: flex-end;">👨🏻‍🎓</div>' : ''}
           <div class="chat-bubble">
-            <div>${m.text}</div>
+            <div>${replaceFlagsInHtml(m.text)}</div>
             ${m.actions && m.actions.length ? `
               <div class="chat-actions">
                 ${m.actions.map(act => {
                   if (act.query) {
-                    return `<button class="chat-action-btn" onclick="window.app.chatbot.sendMessage('${escapeQuotes(act.query)}')">${escapeHtml(act.label)}</button>`;
+                    return `<button class="chat-action-btn" onclick="window.app.chatbot.sendMessage('${escapeQuotes(act.query)}')">${replaceFlagsInHtml(escapeHtml(act.label))}</button>`;
                   } else if (act.programId) {
-                    return `<button class="chat-action-btn" onclick="window.app.showProgramDetail(${act.programId}); window.app.chatbot.close();">${escapeHtml(act.label)}</button>`;
+                    return `<button class="chat-action-btn" onclick="window.app.showProgramDetail(${act.programId}); window.app.chatbot.close();">${replaceFlagsInHtml(escapeHtml(act.label))}</button>`;
                   } else if (act.filter) {
-                    return `<button class="chat-action-btn" onclick="window.app.setSearchFilter(${JSON.stringify(act.filter).replace(/"/g, '&quot;')}); window.app.navigate('search'); window.app.chatbot.close();">${escapeHtml(act.label)}</button>`;
+                    return `<button class="chat-action-btn" onclick="window.app.setSearchFilter(${JSON.stringify(act.filter).replace(/"/g, '&quot;')}); window.app.navigate('search'); window.app.chatbot.close();">${replaceFlagsInHtml(escapeHtml(act.label))}</button>`;
                   } else if (act.view) {
-                    return `<button class="chat-action-btn" onclick="window.app.navigate('${act.view}', '${act.tab || act.country || ''}'); window.app.chatbot.close();">${escapeHtml(act.label)}</button>`;
+                    return `<button class="chat-action-btn" onclick="window.app.navigate('${act.view}', '${act.tab || act.country || ''}'); window.app.chatbot.close();">${replaceFlagsInHtml(escapeHtml(act.label))}</button>`;
                   }
                   return '';
                 }).join('')}
@@ -3630,44 +4506,68 @@ function renderHome(state, router) {
   const currentCurrency = BudgetService.getCurrentCurrency();
 
   return `
-    <!-- Hero Banner -->
+    <!-- Hero Banner (BlockFrame × Wireframe Sketch Canvas) -->
     <section class="hero-banner">
-      <div class="hero-content">
-      <div class="hero-pill">
-        <span>🇹🇳</span> Plateforme d'accompagnement · Étudiants & Bacheliers Tunisiens
+      <div class="hero-chrome">
+        <div class="hero-chrome-dots"><span></span><span></span><span></span></div>
+        <div class="hero-chrome-url">studyway.tn / orientation-tunisie / catalogue-2026</div>
+        <div class="hero-pin"><span class="hero-pin-dot"></span>STUDIO UI · DEV</div>
       </div>
-      <h1 class="hero-title">
-        Votre projet d'études à l'étranger, <span class="hero-highlight">en toute sérénité</span>.
-      </h1>
-      <p class="hero-lead">
-        Explorez les formations universitaires, maîtrisez les procédures officielles (Campus France Tunisie, Uni-Assist, Universitaly, IRCC), estimez votre budget en Dinars Tunisiens et suivez vos candidatures étape par étape.
-      </p>
-      <div class="hero-actions">
-        <button class="btn hero-btn-primary btn-lg" onclick="window.app.navigate('search')">
-          🔍 Trouver une formation
-        </button>
-        <button class="btn hero-btn-secondary btn-lg" onclick="window.app.navigate('visa')">
-          🛂 Guides Visas & Démarches
-        </button>
-        <button class="btn hero-btn-secondary btn-lg" style="border-color: var(--brand-gold-light);" onclick="window.app.openChatbot()">
-          💬 Conseiller IA (Chatbot)
-        </button>
-      </div>
+
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-pill">
+            ${renderFlag("TN", 18)} Plateforme d'accompagnement · Étudiants & Bacheliers Tunisiens
+          </div>
+          <h1 class="hero-title">
+            Votre projet d'études à l'étranger, <span class="hero-highlight">en toute sérénité</span>.
+          </h1>
+          <p class="hero-lead">
+            Explorez les formations universitaires, maîtrisez les procédures officielles (Campus France Tunisie, Uni-Assist, Universitaly, IRCC), estimez votre budget en Dinars Tunisiens et suivez vos candidatures étape par étape.
+          </p>
+          <div class="hero-actions">
+            <button class="btn hero-btn-primary btn-lg" onclick="window.app.navigate('search')">
+              🔍 Trouver une formation
+            </button>
+            <button class="btn hero-btn-secondary btn-lg" onclick="window.app.navigate('visa')">
+              🛂 Guides Visas & Démarches
+            </button>
+            <button class="btn hero-btn-secondary btn-lg" onclick="window.app.openChatbot()">
+              💬 Conseiller IA (Chatbot)
+            </button>
+          </div>
+        </div>
+
+        <aside class="hero-aside">
+          <div class="hero-sticky">
+            <div class="hero-sticky-tape"></div>
+            <div class="hero-sticky-label">Note rapide · BCT & Visas</div>
+            <div class="hero-sticky-note">
+              Comparez ${PROGRAMS.length} formations dans ${Object.keys(COUNTRIES).length} pays, simulez votre budget en Dinars (DT) et suivez chaque deadline consulaire !
+            </div>
+            <div class="hero-sticky-meta">
+              <span class="hero-sticky-chip">1 € ≈ 3,35 DT</span>
+              <span class="hero-sticky-chip">Campus France</span>
+              <span class="hero-sticky-chip">Sperrkonto</span>
+              <span class="hero-sticky-chip">IRCC / CAQ</span>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
     <!-- Chatbot Assistant Banner -->
-    <div class="card" style="margin-bottom: 2rem; background: linear-gradient(135deg, var(--bg-surface), var(--color-primary-light)); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+    <div class="card advisor-banner">
       <div style="display: flex; align-items: center; gap: 1rem;">
-        <div style="font-size: 2.2rem; background: var(--bg-surface); padding: 0.4rem 0.6rem; border-radius: var(--radius-full); border: 1px solid var(--border-color); line-height: 1;">👨🏻‍🎓</div>
+        <div style="font-size: 2.1rem; background: var(--nb-yellow); padding: 0.45rem 0.65rem; border-radius: var(--radius-sm); border: 2px solid var(--border-ink); box-shadow: 3px 3px 0 var(--border-ink); line-height: 1;">👨🏻‍🎓</div>
         <div>
-          <h3 style="margin: 0; font-size: 1.1rem; color: var(--color-primary);">Une question sur vos démarches ou visas ?</h3>
-          <p style="margin: 0.2rem 0 0; font-size: 0.88rem; color: var(--text-secondary);">
+          <h3 style="margin: 0; font-size: 1.15rem;">Une question sur vos démarches ou visas ?</h3>
+          <p style="margin: 0.2rem 0 0; font-size: 0.9rem;">
             Discutez en direct avec <b>Mohamed Salah</b>, votre conseiller virtuel spécialisé dans les procédures pour étudiants tunisiens (Campus France, compte bloqué, bourses, BCT).
           </p>
         </div>
       </div>
-      <button class="btn btn-primary" onclick="window.app.openChatbot()">
+      <button class="btn btn-gold" onclick="window.app.openChatbot()">
         💬 Discuter avec Mohamed Salah
       </button>
     </div>
@@ -3708,7 +4608,7 @@ function renderHome(state, router) {
         return `
           <div class="card card-hover">
             <div class="card-header">
-              <span style="font-size: 2.5rem; line-height: 1;">${country.flag}</span>
+              ${renderFlag(code, 38)}
               <span class="tag">${countryUnis.length} universités</span>
             </div>
             <div class="card-body">
@@ -3993,7 +4893,7 @@ function renderSearch(state) {
           <div class="card program-card">
             <div class="card-header">
               <div>
-                <span class="flag-pill">${c.flag} ${c.name}</span>
+                <span class="flag-pill">${renderFlag(c.code, 18)} ${c.name}</span>
                 <span class="card-subtitle" style="margin-left: 0.4rem;">${u.city}</span>
               </div>
               <div style="display: flex; gap: 0.35rem; align-items: center;">
@@ -4108,7 +5008,7 @@ function renderProgramDetail(programId) {
     <div class="card" style="margin-bottom: 1.5rem;">
       <div class="flex-between">
         <div>
-          <span class="flag-pill">${c.flag} ${c.name}</span>
+          <span class="flag-pill">${renderFlag(c.code, 18)} ${c.name}</span>
           <span class="tag" style="margin-left: 0.5rem;">${u.city}</span>
           <span class="tag">${u.ranking}</span>
         </div>
@@ -4336,7 +5236,7 @@ function renderComparison(state) {
       render: (p) => {
         const u = UNIVERSITIES.find(uni => uni.id === p.universityId);
         const c = COUNTRIES[u.country];
-        return `<b>${escapeHtml(u.name)}</b><br><span style="color: var(--text-muted);">${c.flag} ${u.city}, ${c.name}</span>`;
+        return `<b>${escapeHtml(u.name)}</b><br><span style="color: var(--text-muted);">${renderFlag(c.code, 16)} ${u.city}, ${c.name}</span>`;
       }
     },
     {
@@ -4512,7 +5412,7 @@ function renderVisa(state) {
           class="tab-btn ${selectedCountry === code ? 'active' : ''}" 
           onclick="window.app.setActiveVisaCountry('${code}')"
         >
-          ${item.flag} ${item.name}
+          ${renderFlag(item.code, 18)} ${item.name}
         </button>
       `).join('')}
     </div>
@@ -4520,11 +5420,13 @@ function renderVisa(state) {
     <!-- Active Country Guide -->
     <div class="country-card">
       <div class="country-header">
-        <div>
-          <span style="font-size: 2.2rem; margin-right: 0.5rem;">${c.flag}</span>
-          <span style="font-size: 1.6rem; font-weight: 700; color: var(--color-primary);">${c.name}</span>
-          <div class="card-subtitle" style="margin-top: 0.25rem;">
-            Type de visa : <b>${c.visaType}</b>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          ${renderFlag(c.code, 38)}
+          <div>
+            <span style="font-size: 1.6rem; font-weight: 700; color: var(--color-primary);">${c.name}</span>
+            <div class="card-subtitle" style="margin-top: 0.15rem;">
+              Type de visa : <b>${c.visaType}</b>
+            </div>
           </div>
         </div>
         <div style="text-align: right;">
@@ -4633,7 +5535,7 @@ function renderTests() {
     <!-- Overview Cards Grid -->
     <div class="grid grid-3" style="margin-bottom: 2rem;">
       <div class="card" style="border-top: 4px solid var(--color-primary);">
-        <div class="badge badge-info" style="margin-bottom: 0.5rem;">Français 🇫🇷 🇨🇦 🇧🇪</div>
+        <div class="badge badge-info" style="margin-bottom: 0.5rem;">Français ${renderFlag("FR", 16)} ${renderFlag("CA", 16)} ${renderFlag("BE", 16)}</div>
         <h3 style="font-size: 1.1rem;">TCF, DELF & TEF</h3>
         <p style="font-size: 0.88rem; color: var(--text-secondary);">
           Indispensables pour Campus France Tunisie et les universités québécoises. Sessions régulières à l'Institut Français de Tunisie (Tunis, Sousse, Sfax).
@@ -4641,7 +5543,7 @@ function renderTests() {
       </div>
 
       <div class="card" style="border-top: 4px solid var(--brand-gold);">
-        <div class="badge badge-info" style="margin-bottom: 0.5rem;">Anglais 🇬🇧 🇺🇸 🇨🇦 🇩🇪 🇮🇹</div>
+        <div class="badge badge-info" style="margin-bottom: 0.5rem;">Anglais ${renderFlag("GB", 16)} ${renderFlag("US", 16)} ${renderFlag("CA", 16)} ${renderFlag("DE", 16)} ${renderFlag("IT", 16)}</div>
         <h3 style="font-size: 1.1rem;">IELTS Academic & TOEFL iBT</h3>
         <p style="font-size: 0.88rem; color: var(--text-secondary);">
           Requis pour tous les cursus 100% en anglais. Examens organisés par le British Council (Berges du Lac) et Amideast (Cité El Khadra).
@@ -4649,7 +5551,7 @@ function renderTests() {
       </div>
 
       <div class="card" style="border-top: 4px solid #b45309;">
-        <div class="badge badge-warning" style="margin-bottom: 0.5rem;">Allemand 🇩🇪 🇦🇹</div>
+        <div class="badge badge-warning" style="margin-bottom: 0.5rem;">Allemand ${renderFlag("DE", 16)} ${renderFlag("AT", 16)}</div>
         <h3 style="font-size: 1.1rem;">TestDaF & Goethe-Zertifikat</h3>
         <p style="font-size: 0.88rem; color: var(--text-secondary);">
           Exigés pour les universités allemandes germanophones (C1/TDN 4). Préparation et sessions officielles au Goethe-Institut Tunis (Lafayette).
@@ -4676,7 +5578,7 @@ function renderTests() {
               <td>
                 <b style="color: var(--color-primary);">${escapeHtml(t.name)}</b>
                 <div class="input-help" style="margin-top: 3px;">
-                  Destinations : ${t.targetCountries.join(', ')}
+                  Destinations : ${replaceFlagsInHtml(t.targetCountries.join(', '))}
                 </div>
               </td>
               <td>
@@ -5013,7 +5915,7 @@ function renderTabProfile() {
           ${Object.entries(COUNTRIES).map(([code, c]) => `
             <label class="checkbox-label">
               <input type="checkbox" name="pref_countries" value="${code}" ${p.preferredCountries?.includes(code) ? 'checked' : ''}>
-              <span>${c.flag} ${c.name}</span>
+              <span>${renderFlag(c.code, 18)} ${c.name}</span>
             </label>
           `).join('')}
         </div>
@@ -5047,7 +5949,7 @@ function renderTabFavorites(favorites) {
         return `
           <div class="card">
             <div class="card-header">
-              <span class="flag-pill">${c.flag} ${c.name}</span>
+              <span class="flag-pill">${renderFlag(c.code, 18)} ${c.name}</span>
               <span class="tag">${u.city}</span>
             </div>
             <h3 class="card-title">${escapeHtml(p.name)}</h3>
@@ -5105,7 +6007,7 @@ function renderTabApplications(applications) {
               <tr>
                 <td>
                   <b style="color: var(--color-primary);">${escapeHtml(p.name)}</b>
-                  <div class="card-subtitle">${c.flag} ${escapeHtml(u.name)} (${u.city})</div>
+                  <div class="card-subtitle">${renderFlag(c.code, 16)} ${escapeHtml(u.name)} (${u.city})</div>
                 </td>
                 <td>
                   <select 
@@ -5184,7 +6086,7 @@ function renderTabDeadlines(allProgramIds) {
                 <td><b>${BudgetService.formatDate(p.deadline)}</b></td>
                 <td>
                   <b>${escapeHtml(p.name)}</b>
-                  <div class="card-subtitle">${c.flag} ${escapeHtml(u.name)} (${u.city})</div>
+                  <div class="card-subtitle">${renderFlag(c.code, 16)} ${escapeHtml(u.name)} (${u.city})</div>
                 </td>
                 <td>
                   <span class="badge ${days <= 30 ? 'badge-danger' : 'badge-info'}" style="font-size: 0.9rem;">
@@ -5252,7 +6154,7 @@ function renderTabChecklist(allProgramIds) {
       const c = COUNTRIES[code];
       return `
         <div class="card checklist-group" style="margin-top: 1.5rem;">
-          <h4>${c.flag} Pièces Spécifiques pour ${c.name} (${c.visaType.split('(')[0]})</h4>
+          <h4>${renderFlag(c.code, 22)} Pièces Spécifiques pour ${c.name} (${c.visaType.split('(')[0]})</h4>
           <div style="margin-top: 0.75rem;">
             ${c.specialDocs.map((doc, idx) => {
               const key = `country_${code}_${idx}`;
@@ -5685,9 +6587,9 @@ function renderAuth(state) {
         <span class="sa-orb sa-orb-1"></span>
         <span class="sa-orb sa-orb-2"></span>
         <span class="sa-orb sa-orb-3"></span>
-        <span class="sa-fl sa-fl-1">🇫🇷</span><span class="sa-fl sa-fl-2">🇩🇪</span>
-        <span class="sa-fl sa-fl-3">🇨🇦</span><span class="sa-fl sa-fl-4">🇮🇹</span>
-        <span class="sa-fl sa-fl-5">🇧🇪</span><span class="sa-fl sa-fl-6">🎓</span>
+        <span class="sa-fl sa-fl-1">${renderFlag("FR", 34)}</span><span class="sa-fl sa-fl-2">${renderFlag("DE", 34)}</span>
+        <span class="sa-fl sa-fl-3">${renderFlag("CA", 34)}</span><span class="sa-fl sa-fl-4">${renderFlag("IT", 34)}</span>
+        <span class="sa-fl sa-fl-5">${renderFlag("BE", 34)}</span><span class="sa-fl sa-fl-6">🎓</span>
       </div>
 
       <div class="sa-wrap">

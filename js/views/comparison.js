@@ -5,7 +5,7 @@
 import { PROGRAMS } from "../data/programs.js";
 import { UNIVERSITIES } from "../data/universities.js";
 import { COUNTRIES } from "../data/countries.js";
-import { CONFIG } from "../config.js";
+import { CONFIG, renderFlag } from "../config.js";
 import { ScoringService } from "../services/scoring.js";
 import { BudgetService } from "../services/budget.js";
 import { Storage } from "../services/storage.js";
@@ -39,7 +39,7 @@ export function renderComparison(state) {
       render: (p) => {
         const u = UNIVERSITIES.find(uni => uni.id === p.universityId);
         const c = COUNTRIES[u.country];
-        return `<b>${escapeHtml(u.name)}</b><br><span style="color: var(--text-muted);">${c.flag} ${u.city}, ${c.name}</span>`;
+        return `<b>${escapeHtml(u.name)}</b><br><span style="color: var(--text-muted);">${renderFlag(c.code, 16)} ${u.city}, ${c.name}</span>`;
       }
     },
     {

@@ -5,7 +5,7 @@
 import { PROGRAMS } from "../data/programs.js";
 import { UNIVERSITIES } from "../data/universities.js";
 import { COUNTRIES } from "../data/countries.js";
-import { CONFIG } from "../config.js";
+import { CONFIG, renderFlag } from "../config.js";
 import { ScoringService } from "../services/scoring.js";
 import { BudgetService } from "../services/budget.js";
 import { Storage } from "../services/storage.js";
@@ -217,7 +217,7 @@ export function renderSearch(state) {
           <div class="card program-card">
             <div class="card-header">
               <div>
-                <span class="flag-pill">${c.flag} ${c.name}</span>
+                <span class="flag-pill">${renderFlag(c.code, 18)} ${c.name}</span>
                 <span class="card-subtitle" style="margin-left: 0.4rem;">${u.city}</span>
               </div>
               <div style="display: flex; gap: 0.35rem; align-items: center;">
