@@ -1,0 +1,29 @@
+{
+  "name": "studyway-tunisia",
+  "version": "2.0.0",
+  "description": "Plateforme complète pour accompagner les étudiants tunisiens dans leur projet d'études à l'étranger.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "db:init": "node server/cli.js init",
+    "db:backup": "node server/cli.js backup",
+    "db:reset": "node server/cli.js reset --yes",
+    "db:users": "node server/cli.js list-users",
+    "admin:create": "node server/cli.js create-admin"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "keywords": [
+    "study-abroad",
+    "tunisia",
+    "campus-france",
+    "uni-assist",
+    "universitaly",
+    "ircc",
+    "orientation"
+  ],
+  "author": "StudyWay Team",
+  "license": "MIT"
+}

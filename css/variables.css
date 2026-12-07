@@ -1,0 +1,143 @@
+/* ==========================================================================
+   StudyWay Tunisia - Design Tokens & CSS Variables
+   ========================================================================== */
+
+:root {
+  /* Color Palette - Light Theme */
+  --bg-primary: #f5f7fb;
+  --bg-secondary: #f1f5f9;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f8fafc;
+  --bg-surface-active: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-input: #ffffff;
+  --bg-modal: #ffffff;
+
+  /* Text & Content */
+  --text-primary: #0b1b33;
+  --text-secondary: #33425b;
+  --text-muted: #64748b;
+  --text-light: #94a3b8;
+  --text-inverse: #ffffff;
+
+  /* Primary Brand Colors (Deep Navy / Classic Academic) */
+  /* Brand palette extracted from the StudyWay logo */
+  --brand-navy: #052954;
+  --brand-navy-deep: #031c3c;
+  --brand-blue: #063c76;
+  --brand-gold: #d89933;
+  --brand-gold-light: #e8b455;
+
+  --color-primary: #052954;
+  --color-primary-hover: #0a3d7a;
+  --color-primary-light: #e9eff8;
+  --color-primary-rgb: 5, 41, 84;
+
+  /* Accent Colors */
+  --color-accent: #0a4a94;
+  --color-accent-hover: #063c76;
+  --color-accent-light: #eaf1fb;
+
+  --color-gold: #a86a0f;            /* gold for text on light backgrounds (AA contrast) */
+  --color-gold-bright: #d89933;     /* logo gold, for fills & accents */
+  --color-gold-hover: #c4871f;
+  --color-gold-light: #fbf1dc;
+
+  /* Status Colors */
+  --color-success: #15803d;
+  --color-success-bg: #f0fdf4;
+  --color-success-border: #bbf7d0;
+
+  --color-warning: #b45309;
+  --color-warning-bg: #fffbeb;
+  --color-warning-border: #fde68a;
+
+  --color-danger: #b91c1c;
+  --color-danger-bg: #fef2f2;
+  --color-danger-border: #fecaca;
+
+  --color-info: #0369a1;
+  --color-info-bg: #f0f9ff;
+  --color-info-border: #bae6fd;
+
+  /* Borders & Dividers */
+  --border-color: #e2e8f0;
+  --border-color-focus: #0a4a94;
+  --border-color-subtle: #f1f5f9;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(5, 41, 84, 0.09), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Layout & Spacing */
+  --max-width: 1240px;
+  --nav-height: 78px;
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+}
+
+/* Dark Theme Overrides */
+[data-theme="dark"] {
+  --bg-primary: #061528;
+  --bg-secondary: #0a1d38;
+  --bg-surface: #0e2444;
+  --bg-surface-hover: #143059;
+  --bg-surface-active: #1a3a6b;
+  --bg-card: #0e2444;
+  --bg-input: #143059;
+  --bg-modal: #0e2444;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-light: #64748b;
+  --text-inverse: #0f172a;
+
+  --color-primary: #7fb2ee;
+  --color-primary-hover: #a9cbf5;
+  --color-primary-light: rgba(127, 178, 238, 0.15);
+  --color-primary-rgb: 127, 178, 238;
+
+  --color-accent: #5fa0ea;
+  --color-accent-hover: #8ebcf2;
+  --color-accent-light: rgba(95, 160, 234, 0.15);
+
+  --color-gold: #e8b455;
+  --color-gold-bright: #e8b455;
+  --color-gold-hover: #f0c26e;
+  --color-gold-light: rgba(232, 180, 85, 0.15);
+
+  --color-success: #4ade80;
+  --color-success-bg: rgba(74, 222, 128, 0.12);
+  --color-success-border: rgba(74, 222, 128, 0.25);
+
+  --color-warning: #fbbf24;
+  --color-warning-bg: rgba(251, 191, 36, 0.12);
+  --color-warning-border: rgba(251, 191, 36, 0.25);
+
+  --color-danger: #f87171;
+  --color-danger-bg: rgba(248, 113, 113, 0.12);
+  --color-danger-border: rgba(248, 113, 113, 0.25);
+
+  --color-info: #38bdf8;
+  --color-info-bg: rgba(56, 189, 248, 0.12);
+  --color-info-border: rgba(56, 189, 248, 0.25);
+
+  --border-color: #1d3a66;
+  --border-color-focus: #7fb2ee;
+  --border-color-subtle: #143059;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6);
+}

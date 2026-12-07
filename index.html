@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>StudyWay Tunisie — Étudier à l'étranger depuis la Tunisie</title>
+  <meta name="description" content="Plateforme complète d'accompagnement pour les étudiants tunisiens : recherche de formations, calcul de compatibilité, guides visas Campus France / Uni-Assist / IRCC, estimation de budget en Dinars Tunisiens et suivi des candidatures.">
+  <meta name="theme-color" content="#052954">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Google Fonts: Inter & Source Serif 4 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&display=swap" rel="stylesheet">
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/views.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body>
+  <!-- Sticky Header Navigation -->
+  <header id="app-header"></header>
+
+  <!-- Main View Container -->
+  <main id="app-main"></main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img class="footer-logo" src="assets/logo-full.png" alt="StudyWay — From studying abroad to building your future career">
+          <p class="footer-tagline">
+            La référence pour réussir ses études universitaires en France, Allemagne, Italie, Canada et Belgique depuis la Tunisie.
+          </p>
+        </div>
+
+        <div class="row">
+          <button class="btn btn-sm btn-outline" onclick="window.app.navigate('search')">Formations</button>
+          <button class="btn btn-sm btn-outline" onclick="window.app.navigate('visa')">Guides Visas</button>
+          <button class="btn btn-sm btn-outline" onclick="window.app.navigate('tests')">Tests & IFT</button>
+          <button class="btn btn-sm btn-outline" onclick="window.app.navigate('guide')">Guide & FAQ</button>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer">
+        ⚠️ <b>Avertissement légal & Déontologie :</b> StudyWay Tunisie est un outil informatif et méthodologique d'aide à la décision. Les frais de scolarité, montants de comptes bloqués et conditions consulaires sont indicatifs et doivent impérativement être vérifiés auprès des portails officiels (Campus France Tunisie, DAAD Tunis, Universitaly, IRCC, Consulats) avant tout engagement. Le score de compatibilité ne constitue en aucun cas une garantie d'admission.
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          © 2026 StudyWay Tunisie — Développé pour la communauté étudiante tunisienne.
+        </div>
+        <div>
+          Taux de conversion indicatif : 1 € ≈ 3,35 DT · 1 $ CAD ≈ 2,28 DT
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Universal Script Loader: supports both file:// and http(s):// -->
+  <script>
+    (function() {
+      const isFileProtocol = window.location.protocol === 'file:';
+      const script = document.createElement('script');
+      if (isFileProtocol) {
+        script.src = 'js/bundle.js';
+      } else {
+        script.type = 'module';
+        script.src = 'js/app.js';
+      }
+      document.body.appendChild(script);
+    })();
+  </script>
+</body>
+</html>

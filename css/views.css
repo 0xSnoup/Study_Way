@@ -1,0 +1,569 @@
+/* ==========================================================================
+   StudyWay Tunisia - View Specific Styles
+   ========================================================================== */
+
+/* 1. HERO SECTION */
+.hero-banner {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(216, 153, 51, 0.20) 0%, rgba(216, 153, 51, 0) 42%),
+    linear-gradient(135deg, #031c3c 0%, #052954 50%, #063c76 100%);
+  border-radius: var(--radius-xl);
+  padding: 3.5rem 2.75rem;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+/* Gold swoosh echoing the logo */
+.hero-banner::before {
+  content: "";
+  position: absolute;
+  left: -25%; right: -25%; bottom: -300px;
+  height: 340px;
+  border-radius: 50%;
+  border-top: 3px solid rgba(232, 180, 85, 0.7);
+  background: radial-gradient(ellipse at 50% 0%, rgba(216, 153, 51, 0.12), transparent 60%);
+  pointer-events: none;
+}
+
+.hero-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(90deg, transparent 40%, #000 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 40%, #000 100%);
+  pointer-events: none;
+}
+
+.hero-content { position: relative; z-index: 1; }
+
+.hero-visual {
+  position: relative;
+  z-index: 1;
+  background: #ffffff;
+  border-radius: 28px;
+  padding: 1.5rem 1.75rem 1.1rem;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35), 0 0 0 6px rgba(216, 153, 51, 0.35);
+  width: 310px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transform: rotate(1.5deg);
+}
+
+.hero-visual img { width: 100%; height: auto; display: block; }
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(216, 153, 51, 0.16);
+  border: 1px solid rgba(232, 180, 85, 0.55);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #f6dfae;
+  margin-bottom: 1.25rem;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.15;
+  max-width: 760px;
+  margin-bottom: 1rem;
+}
+
+.hero-highlight {
+  color: var(--brand-gold-light);
+  background: linear-gradient(transparent 82%, rgba(216, 153, 51, 0.55) 82%);
+}
+
+.hero-lead {
+  font-size: 1.08rem;
+  color: #dbe5f3;
+  max-width: 680px;
+  line-height: 1.6;
+  margin-bottom: 1.75rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.hero-btn-primary {
+  background: var(--brand-gold);
+  color: var(--brand-navy);
+  border-color: var(--brand-gold);
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(216, 153, 51, 0.4);
+}
+
+.hero-btn-primary:hover {
+  background: var(--brand-gold-light);
+  border-color: var(--brand-gold-light);
+  color: var(--brand-navy);
+}
+
+.hero-btn-secondary {
+  background: rgba(255, 255, 255, 0.10);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.hero-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+@media (max-width: 960px) {
+  .hero-banner { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+  .hero-visual { width: 240px; order: -1; transform: none; padding: 1rem 1.25rem 0.8rem; border-radius: 22px; }
+}
+
+/* Feature & Step Cards */
+.step-card {
+  position: relative;
+  border-left: 3px solid var(--brand-gold);
+}
+
+.step-number {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--color-gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+/* 2. SEARCH & CATALOG VIEW */
+.search-controls {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  margin-bottom: 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-input-wrapper {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.search-input-wrapper input {
+  padding-left: 2.5rem;
+  font-size: 1rem;
+}
+
+.search-input-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.filter-active-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Program Card specifics */
+.program-card {
+  position: relative;
+  transition: all var(--transition-fast);
+}
+
+.program-card:hover {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.program-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.75rem 0;
+}
+
+.program-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin: 0.85rem 0;
+}
+
+.program-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.program-meta-icon {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  width: 18px;
+  text-align: center;
+}
+
+.deadline-pill {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.deadline-urgent {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger-border);
+}
+
+.deadline-normal {
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+}
+
+/* 3. COMPARISON VIEW */
+.comparison-table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  margin-top: 1.5rem;
+}
+
+.comparison-table th {
+  min-width: 200px;
+  text-align: left;
+}
+
+.comparison-table th:first-child {
+  min-width: 160px;
+  position: sticky;
+  left: 0;
+  background: var(--bg-secondary);
+  z-index: 2;
+}
+
+.comparison-table td:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--bg-surface);
+  font-weight: 600;
+  z-index: 1;
+}
+
+/* 4. VISA & ADMINISTRATIVE PROCEDURES */
+.country-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.country-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.procedure-steps {
+  list-style: none;
+  counter-reset: proc-counter;
+  margin: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.procedure-steps li {
+  counter-increment: proc-counter;
+  position: relative;
+  padding-left: 2.2rem;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.procedure-steps li::before {
+  content: counter(proc-counter);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.country-info-box {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  margin: 0.75rem 0;
+  font-size: 0.88rem;
+  border-left: 3px solid var(--color-gold);
+}
+
+/* 5. DASHBOARD VIEW */
+.dash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.checklist-group {
+  margin-bottom: 1.5rem;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  transition: background-color var(--transition-fast);
+}
+
+.checklist-item:last-child {
+  border-bottom: none;
+}
+
+.checklist-item:hover {
+  background: var(--bg-surface-hover);
+}
+
+.checklist-item.done span {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* 6. AUTH CARD */
+.auth-wrapper {
+  max-width: 440px;
+  margin: 2rem auto;
+}
+
+.auth-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 1.5rem;
+}
+
+.auth-tab {
+  flex: 1;
+  text-align: center;
+  padding: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all var(--transition-fast);
+}
+
+.auth-tab.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--brand-gold);
+}
+
+.demo-logins {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border-color);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* 7. FAQ & ACCORDIONS */
+.faq-details {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  margin-bottom: 0.75rem;
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.faq-summary {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-primary);
+}
+
+.faq-summary:hover {
+  background: var(--bg-surface-hover);
+}
+
+.faq-content {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  background: var(--bg-primary);
+}
+
+/* ==========================================================================
+   HERO — light variant (logo blends into the white banner)
+   Dark theme keeps the navy banner defined above.
+   ========================================================================== */
+[data-theme="light"] .hero-banner {
+  background:
+    radial-gradient(circle at 92% 8%, rgba(216, 153, 51, 0.18) 0%, rgba(216, 153, 51, 0) 38%),
+    radial-gradient(circle at 0% 100%, rgba(6, 60, 118, 0.07) 0%, rgba(6, 60, 118, 0) 45%),
+    #ffffff;
+  border: 1px solid var(--border-color);
+  border-top: 5px solid var(--brand-gold);
+  color: var(--text-primary);
+  box-shadow: 0 18px 40px rgba(5, 41, 84, 0.10);
+}
+[data-theme="light"] .hero-banner::before {
+  border-top-color: rgba(216, 153, 51, 0.45);
+  background: none;
+}
+[data-theme="light"] .hero-banner::after {
+  background-image: radial-gradient(rgba(5, 41, 84, 0.07) 1px, transparent 1px);
+}
+[data-theme="light"] .hero-visual {
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  width: 400px;
+  padding: 0;
+}
+[data-theme="light"] .hero-pill {
+  background: var(--color-gold-light);
+  border-color: rgba(216, 153, 51, 0.55);
+  color: var(--color-gold);
+}
+[data-theme="light"] .hero-title { color: var(--brand-navy); }
+[data-theme="light"] .hero-highlight {
+  color: var(--brand-navy);
+  background: linear-gradient(transparent 62%, rgba(216, 153, 51, 0.55) 62%);
+}
+[data-theme="light"] .hero-lead { color: var(--text-secondary); }
+[data-theme="light"] .hero-btn-primary {
+  background: var(--brand-navy);
+  border-color: var(--brand-navy);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(5, 41, 84, 0.28);
+}
+[data-theme="light"] .hero-btn-primary:hover {
+  background: var(--brand-blue);
+  border-color: var(--brand-blue);
+  color: #ffffff;
+}
+[data-theme="light"] .hero-btn-secondary {
+  background: var(--brand-gold);
+  border-color: var(--brand-gold);
+  color: var(--brand-navy);
+  font-weight: 700;
+}
+[data-theme="light"] .hero-btn-secondary:hover {
+  background: var(--brand-gold-light);
+  border-color: var(--brand-gold-light);
+  color: var(--brand-navy);
+}
+[data-theme="light"] .hero-actions .hero-btn-secondary:last-child {
+  background: #ffffff;
+  border: 2px solid var(--brand-navy) !important;
+  color: var(--brand-navy);
+}
+[data-theme="light"] .hero-actions .hero-btn-secondary:last-child:hover {
+  background: var(--color-primary-light);
+}
+@media (max-width: 960px) {
+  [data-theme="light"] .hero-visual { width: 260px; }
+}
+
+/* Make the logo's white background disappear on light surfaces */
+[data-theme="light"] .hero-visual img,
+[data-theme="light"] .logo-img { mix-blend-mode: multiply; }
+[data-theme="light"] .hero-visual { z-index: auto; }
+[data-theme="light"] .hero-banner::after { display: none; }
+
+/* ==========================================================================
+   LOGO AS BACKGROUND
+   ========================================================================== */
+.hero-banner { grid-template-columns: 1fr; min-height: 420px; align-content: center; }
+.hero-visual { display: none; }
+
+/* Large logo watermark inside the hero banner */
+.hero-banner::after,
+[data-theme="light"] .hero-banner::after {
+  display: block;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../assets/logo-full.png") no-repeat right 2% center / 520px auto;
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+  mask-image: none;
+  -webkit-mask-image: none;
+  pointer-events: none;
+}
+[data-theme="dark"] .hero-banner::after {
+  filter: invert(1);
+  mix-blend-mode: screen;
+  opacity: 0.12;
+}
+.hero-content { max-width: 640px; }
+.hero-lead { max-width: 560px; }
+
+@media (max-width: 960px) {
+  .hero-banner { min-height: 0; }
+  .hero-banner::after, [data-theme="light"] .hero-banner::after {
+    background-position: center bottom -20px; background-size: 90% auto; opacity: 0.10;
+  }
+}
