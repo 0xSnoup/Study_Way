@@ -4501,73 +4501,48 @@ function escapeQuotes(str) {
 // --- File: js/views/home.js ---
 /**
  * StudyWay Tunisia - Home View
- */
-function renderHome(state, router) {
+ */function renderHome(state, router) {
   const currentCurrency = BudgetService.getCurrentCurrency();
 
   return `
-    <!-- Hero Banner (BlockFrame × Wireframe Sketch Canvas) -->
+    <!-- Hero Banner -->
     <section class="hero-banner">
-      <div class="hero-chrome">
-        <div class="hero-chrome-dots"><span></span><span></span><span></span></div>
-        <div class="hero-chrome-url">studyway.tn / orientation-tunisie / catalogue-2026</div>
-        <div class="hero-pin"><span class="hero-pin-dot"></span>STUDIO UI · DEV</div>
+      <div class="hero-content">
+      <div class="hero-pill">
+        ${renderFlag("TN", 18)} Plateforme d'accompagnement · Étudiants & Bacheliers Tunisiens
       </div>
-
-      <div class="hero-grid">
-        <div class="hero-content">
-          <div class="hero-pill">
-            ${renderFlag("TN", 18)} Plateforme d'accompagnement · Étudiants & Bacheliers Tunisiens
-          </div>
-          <h1 class="hero-title">
-            Votre projet d'études à l'étranger, <span class="hero-highlight">en toute sérénité</span>.
-          </h1>
-          <p class="hero-lead">
-            Explorez les formations universitaires, maîtrisez les procédures officielles (Campus France Tunisie, Uni-Assist, Universitaly, IRCC), estimez votre budget en Dinars Tunisiens et suivez vos candidatures étape par étape.
-          </p>
-          <div class="hero-actions">
-            <button class="btn hero-btn-primary btn-lg" onclick="window.app.navigate('search')">
-              🔍 Trouver une formation
-            </button>
-            <button class="btn hero-btn-secondary btn-lg" onclick="window.app.navigate('visa')">
-              🛂 Guides Visas & Démarches
-            </button>
-            <button class="btn hero-btn-secondary btn-lg" onclick="window.app.openChatbot()">
-              💬 Conseiller IA (Chatbot)
-            </button>
-          </div>
-        </div>
-
-        <aside class="hero-aside">
-          <div class="hero-sticky">
-            <div class="hero-sticky-tape"></div>
-            <div class="hero-sticky-label">Note rapide · BCT & Visas</div>
-            <div class="hero-sticky-note">
-              Comparez ${PROGRAMS.length} formations dans ${Object.keys(COUNTRIES).length} pays, simulez votre budget en Dinars (DT) et suivez chaque deadline consulaire !
-            </div>
-            <div class="hero-sticky-meta">
-              <span class="hero-sticky-chip">1 € ≈ 3,35 DT</span>
-              <span class="hero-sticky-chip">Campus France</span>
-              <span class="hero-sticky-chip">Sperrkonto</span>
-              <span class="hero-sticky-chip">IRCC / CAQ</span>
-            </div>
-          </div>
-        </aside>
+      <h1 class="hero-title">
+        Votre projet d'études à l'étranger, <span class="hero-highlight">en toute sérénité</span>.
+      </h1>
+      <p class="hero-lead">
+        Explorez les formations universitaires, maîtrisez les procédures officielles (Campus France Tunisie, Uni-Assist, Universitaly, IRCC), estimez votre budget en Dinars Tunisiens et suivez vos candidatures étape par étape.
+      </p>
+      <div class="hero-actions">
+        <button class="btn hero-btn-primary btn-lg" onclick="window.app.navigate('search')">
+          🔍 Trouver une formation
+        </button>
+        <button class="btn hero-btn-secondary btn-lg" onclick="window.app.navigate('visa')">
+          🛂 Guides Visas & Démarches
+        </button>
+        <button class="btn hero-btn-secondary btn-lg" style="border-color: var(--brand-gold-light);" onclick="window.app.openChatbot()">
+          💬 Conseiller IA (Chatbot)
+        </button>
+      </div>
       </div>
     </section>
 
     <!-- Chatbot Assistant Banner -->
-    <div class="card advisor-banner">
+    <div class="card" style="margin-bottom: 2rem; background: linear-gradient(135deg, var(--bg-surface), var(--color-primary-light)); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
       <div style="display: flex; align-items: center; gap: 1rem;">
-        <div style="font-size: 2.1rem; background: var(--nb-yellow); padding: 0.45rem 0.65rem; border-radius: var(--radius-sm); border: 2px solid var(--border-ink); box-shadow: 3px 3px 0 var(--border-ink); line-height: 1;">👨🏻‍🎓</div>
+        <div style="font-size: 2.2rem; background: var(--bg-surface); padding: 0.4rem 0.6rem; border-radius: var(--radius-full); border: 1px solid var(--border-color); line-height: 1;">👨🏻‍🎓</div>
         <div>
-          <h3 style="margin: 0; font-size: 1.15rem;">Une question sur vos démarches ou visas ?</h3>
-          <p style="margin: 0.2rem 0 0; font-size: 0.9rem;">
+          <h3 style="margin: 0; font-size: 1.1rem; color: var(--color-primary);">Une question sur vos démarches ou visas ?</h3>
+          <p style="margin: 0.2rem 0 0; font-size: 0.88rem; color: var(--text-secondary);">
             Discutez en direct avec <b>Mohamed Salah</b>, votre conseiller virtuel spécialisé dans les procédures pour étudiants tunisiens (Campus France, compte bloqué, bourses, BCT).
           </p>
         </div>
       </div>
-      <button class="btn btn-gold" onclick="window.app.openChatbot()">
+      <button class="btn btn-primary" onclick="window.app.openChatbot()">
         💬 Discuter avec Mohamed Salah
       </button>
     </div>
