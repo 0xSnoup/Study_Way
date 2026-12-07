@@ -18,12 +18,16 @@ const { createApi } = require('./server/api');
 let api = null;
 if (!sqliteAvailable) {
   console.warn('⚠️  Node.js 22.5+ requis pour la base de données (node:sqlite). Le site fonctionne en mode local (navigateur).');
+} else if (process.env.VERCEL && !process.env.DATABASE_PATH) {
+  console.log('ℹ️  Vercel détecté : base SQLite locale désactivée (mode navigateur actif).');
 } else {
   try {
     api = createApi(openDatabase(CONFIG.dbPath), CONFIG);
     api.seed().catch(e => console.error('Seed:', e.message));
   } catch (e) { console.error('❌ Impossible d\'ouvrir la base de données :', e.message); }
 }
+
+const STATIC_ROOT = fs.existsSync(path.join(__dirname, 'index.html')) ? __dirname : process.cwd();
 
 const PORT = process.env.PORT || 3000;
 const AI = {
@@ -42,7 +46,7 @@ Règles :
 
 const ADV = `\nMODE CONSEILLER : produis un plan structuré en français avec : 1) synthèse du profil, 2) 3 pistes (formation/pays) avec justification, 3) points faibles et comment les corriger, 4) budget annuel estimé en dinars (taux indicatif 1 € ≈ 3,35 DT), 5) prochaines étapes datées. Reste prudent sur les montants non confirmés.`;
 const MIME = { '.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.ico':'image/x-icon' };
-const BLOCKED = new Set(['server.js','package.json','package-lock.json']);
+const BLOCKED = new Set(['server.js','package.json','package-lock.json','vercel.json']);
 const BLOCKED_DIRS = new Set(['server','data','node_modules','scripts']);
 
 // Limitation simple : 20 requêtes / minute / IP
@@ -58,7 +62,8 @@ function send(res, code, obj) {
 
 function handleChat(req, res) {
   if (!AI.key) return send(res, 503, { error: 'Clé API non configurée (voir .env.example)' });
-  if (limited(req.socket.remoteAddress)) return send(res, 429, { error: 'Trop de requêtes' });
+  const clientIp = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket?.remoteAddress || 'x';
+  if (limited(clientIp)) return send(res, 429, { error: 'Trop de requêtes' });
   let raw = '';
   req.on('data', c => { raw += c; if (raw.length > 60000) req.destroy(); });
   req.on('end', async () => {
@@ -97,10 +102,10 @@ http.createServer((req, res) => {
     return api.handle(req, res, reqPath);
   }
   if (reqPath === '/') reqPath = '/index.html';
-  const filePath = path.join(__dirname, reqPath);
+  const filePath = path.join(STATIC_ROOT, reqPath);
   const base = path.basename(filePath);
-  const firstDir = path.relative(__dirname, filePath).split(path.sep)[0];
-  if (!filePath.startsWith(__dirname + path.sep) || base.startsWith('.') || BLOCKED.has(base) || BLOCKED_DIRS.has(firstDir)) {
+  const firstDir = path.relative(STATIC_ROOT, filePath).split(path.sep)[0];
+  if (!filePath.startsWith(STATIC_ROOT + path.sep) || base.startsWith('.') || BLOCKED.has(base) || BLOCKED_DIRS.has(firstDir)) {
     res.writeHead(404); return res.end('404');
   }
   fs.stat(filePath, (err, st) => {
