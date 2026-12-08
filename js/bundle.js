@@ -4527,6 +4527,9 @@ function escapeQuotes(str) {
         <button class="btn hero-btn-secondary btn-lg" style="border-color: var(--brand-gold-light);" onclick="window.app.openChatbot()">
           💬 Conseiller IA (Chatbot)
         </button>
+        <a class="btn hero-btn-secondary btn-lg" href="studyway-story.html">
+          🎬 Voir l'animation StudyWay
+        </a>
       </div>
       </div>
     </section>

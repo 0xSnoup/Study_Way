@@ -1,0 +1,1248 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyWay Tunisie — Animation Canvas (Zéro Asset)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #0c1726;
+      color: #f8f5ec;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .stage-wrap {
+      position: relative;
+      width: min(100vw, calc((100vh - 76px) * 16 / 9));
+      aspect-ratio: 16 / 9;
+      background: #FBF7EE;
+      border: 2px solid rgba(216, 153, 51, 0.45);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: pointer;
+    }
+    .audio-hint {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(5, 41, 84, 0.88);
+      color: #FBF7EE;
+      border: 1px solid rgba(216, 153, 51, 0.7);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .audio-hint.muted-hidden { opacity: 0; }
+    .controls {
+      width: min(100vw, calc((100vh - 76px) * 16 / 9));
+      height: 60px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .ctrl-btn {
+      background: #052954;
+      color: #FBF7EE;
+      border: 1px solid rgba(216, 153, 51, 0.6);
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ctrl-btn:hover { background: #0a3e7a; }
+    .ctrl-btn.gold {
+      background: #D89933;
+      color: #052954;
+      border-color: #D89933;
+    }
+    .ctrl-btn.gold:hover { background: #e8b455; }
+    .scrubber {
+      flex: 1;
+      accent-color: #D89933;
+      cursor: pointer;
+    }
+    .timecode {
+      font-family: 'Courier New', ui-monospace, monospace;
+      font-size: 12px;
+      color: #c8d3e3;
+      min-width: 112px;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-wrap">
+    <canvas id="stage" width="1920" height="1080"></canvas>
+    <div class="audio-hint" id="audio-hint">Cliquez sur la scène ou Play pour activer le son synthétisé</div>
+  </div>
+
+  <div class="controls">
+    <button class="ctrl-btn gold" id="btn-play" type="button">▶ Play</button>
+    <button class="ctrl-btn" id="btn-sound" type="button">🔊 Son : ON</button>
+    <input class="scrubber" id="scrubber" type="range" min="0" max="539" value="0">
+    <span class="timecode" id="timecode">00.0s / 18.0s</span>
+    <a class="ctrl-btn" href="index.html">← Plateforme</a>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // ==================== 1. CONFIGURATION & STORYBOARD DATA ====================
+    const W = 1920;
+    const H = 1080;
+    const FPS = 30;
+    const DURATION_SEC = 18;
+    const TOTAL_FRAMES = FPS * DURATION_SEC; // 540
+    const BPM = 120;
+    const BEAT_FRAMES = (FPS * 60) / BPM; // 15 frames per beat
+
+    const PAL = {
+      paper: '#FBF7EE',
+      paperDark: '#F2EBD9',
+      grid: 'rgba(5, 41, 84, 0.065)',
+      navy: '#052954',
+      navyDeep: '#031C3C',
+      cobalt: '#0C4A94',
+      sky: '#DDF0FC',
+      gold: '#D89933',
+      goldSoft: '#FBE8BF',
+      terracotta: '#D14D30',
+      coralSoft: '#FCE2DB',
+      sage: '#1D7A4E',
+      sageSoft: '#D7F3E4',
+      ink: '#162032',
+      muted: '#52627A',
+      white: '#FFFFFF'
+    };
+
+    const LOOK = {
+      boil: 4,      // hand-drawn wobble seed shifts every 4 frames (~7.5Hz)
+      wobble: 1.6
+    };
+
+    const SECTIONS = [
+      { id: 'intro',   title: '01 · Départ de Tunis',       startFrame: 0,   endFrame: 105 },
+      { id: 'maze',    title: '02 · Parcours officiels',    startFrame: 105, endFrame: 225 },
+      { id: 'match',   title: '03 · Score & Budget TND',    startFrame: 225, endFrame: 345 },
+      { id: 'flight',  title: '04 · Du dossier au Visa',    startFrame: 345, endFrame: 465 },
+      { id: 'lockup',  title: '05 · StudyWay Tunisie',      startFrame: 465, endFrame: 540 }
+    ];
+
+    const SHOTS = [
+      { id: 'S1', section: 'intro',  start: 0,   end: 105, framing: 'wide-desk',    cam: { x0: 0, y0: 0, z0: 1.0,  x1: -20, y1: -10, z1: 1.05 }, desc: 'Étudiant tunisien à Tunis rêvant d\'horizons internationaux' },
+      { id: 'S2', section: 'maze',   start: 105, end: 225, framing: 'network-map',  cam: { x0: -25, y0: 0, z0: 0.98, x1: 15, y1: 0, z1: 1.02 },   desc: 'Routes animées vers 29 pays & portails officiels' },
+      { id: 'S3', section: 'match',  start: 225, end: 345, framing: 'split-cards',  cam: { x0: 0, y0: 10, z0: 0.98, x1: 0, y1: 0, z1: 1.0 },      desc: 'Score 92% et simulation budgétaire en Dinars (DT)' },
+      { id: 'S4', section: 'flight', start: 345, end: 465, framing: 'arc-tracking', cam: { x0: -30, y0: 12, z0: 1.02, x1: 20, y1: -8, z1: 1.04 }, desc: 'Trajet Tunis -> Monde avec 3 tampons clés sur le beat' },
+      { id: 'S5', section: 'lockup', start: 465, end: 540, framing: 'brand-lockup', cam: { x0: 0, y0: 0, z0: 1.06, x1: 0, y1: 0, z1: 1.0 },       desc: 'Emblème boussole StudyWay et appel à l\'action' }
+    ];
+
+    const EVENTS = [
+      { frame: 0,   type: 'cut',    label: 'Ouverture Tunis',             sfx: 'pad' },
+      { frame: 30,  type: 'action', label: 'Ouverture boussole dorée',    sfx: 'chime' },
+      { frame: 105, type: 'cut',    label: 'Transition carte 29 pays',    sfx: 'whoosh' },
+      { frame: 120, type: 'action', label: 'Badge France Campus France',  sfx: 'pop' },
+      { frame: 142, type: 'action', label: 'Badge Allemagne Sperrkonto',  sfx: 'pop' },
+      { frame: 165, type: 'action', label: 'Badge Italie & Canada',       sfx: 'pop' },
+      { frame: 188, type: 'action', label: 'Badge 29 Destinations',       sfx: 'chime' },
+      { frame: 225, type: 'cut',    label: 'Transition Score & Budget',   sfx: 'whoosh' },
+      { frame: 255, type: 'action', label: 'Jauge 92% atteinte',          sfx: 'chime' },
+      { frame: 285, type: 'action', label: 'Barres Budget TND affichées', sfx: 'pop' },
+      { frame: 345, type: 'cut',    label: 'Envol depuis Tunis',          sfx: 'whoosh' },
+      { frame: 375, type: 'action', label: 'Tampon Admission validée',    sfx: 'stamp' },
+      { frame: 405, type: 'action', label: 'Tampon Dossier BCT',          sfx: 'stamp' },
+      { frame: 435, type: 'action', label: 'Tampon Visa Accordé',         sfx: 'chime' },
+      { frame: 465, type: 'cut',    label: 'Lockup StudyWay Tunisie',     sfx: 'chord' }
+    ];
+
+    window.CUES = { fps: FPS, totalFrames: TOTAL_FRAMES, bpm: BPM, sections: SECTIONS, shots: SHOTS, events: EVENTS };
+
+    // ==================== 2. DETERMINISTIC PRNG & MATH ====================
+    function hash2(x, y) {
+      let h = Math.imul(x ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(y ^ 0xc2b2ae35, 0x27d4eb2f);
+      h ^= h >>> 15;
+      h = Math.imul(h, 0x2c1b3c6d);
+      h ^= h >>> 12;
+      return ((h >>> 0) / 4294967296);
+    }
+
+    function rng(seed) {
+      let s = (seed | 0) || 1;
+      return function () {
+        s ^= s << 13;
+        s ^= s >>> 17;
+        s ^= s << 5;
+        return ((s >>> 0) / 4294967296);
+      };
+    }
+
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+    const easeInOutCubic = (t) => {
+      const x = clamp(t, 0, 1);
+      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    };
+    const easeOutBack = (t) => {
+      const x = clamp(t, 0, 1);
+      const c1 = 1.70158;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+    };
+
+    // ==================== 3. LAYOUT CLAIMING & COLLISION SYSTEM ====================
+    let claimedBoxes = [];
+    function resetLayout() { claimedBoxes = []; }
+
+    function claim(x, y, w, h, kind, label) {
+      const box = { x, y, w, h, kind: kind || 'box', label: label || '' };
+      claimedBoxes.push(box);
+      return box;
+    }
+
+    function boxesOverlap(a, b, pad) {
+      const p = pad || 4;
+      return (
+        a.x < b.x + b.w + p &&
+        a.x + a.w + p > b.x &&
+        a.y < b.y + b.h + p &&
+        a.y + a.h + p > b.y
+      );
+    }
+
+    function placeFree(anchorX, anchorY, w, h, order, label) {
+      const dirs = order || ['above', 'right', 'left', 'below'];
+      const offsets = {
+        above: { x: anchorX - w / 2, y: anchorY - h - 22 },
+        below: { x: anchorX - w / 2, y: anchorY + 22 },
+        right: { x: anchorX + 24,    y: anchorY - h / 2 },
+        left:  { x: anchorX - w - 24, y: anchorY - h / 2 }
+      };
+      for (const d of dirs) {
+        const cand = offsets[d] || offsets.above;
+        const clamped = {
+          x: clamp(cand.x, 40, W - w - 40),
+          y: clamp(cand.y, 40, H - h - 40),
+          w, h
+        };
+        if (!claimedBoxes.some(b => boxesOverlap(clamped, b, 6))) {
+          return claim(clamped.x, clamped.y, w, h, 'text', label);
+        }
+      }
+      return claim(clamp(offsets[dirs[0]].x, 40, W - w - 40), clamp(offsets[dirs[0]].y, 40, H - h - 40), w, h, 'text', label);
+    }
+
+    // ==================== 4. HAND-DRAWN INK & VECTOR PRIMITIVES ====================
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+
+    function boilSeed(frame, salt) {
+      return Math.floor(frame / LOOK.boil) * 97 + (salt || 0) * 31;
+    }
+
+    function roundRectPath(x, y, w, h, r) {
+      const rad = Math.min(r || 10, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.lineTo(x + w - rad, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+      ctx.lineTo(x + w, y + h - rad);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      ctx.lineTo(x + rad, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+      ctx.lineTo(x, y + rad);
+      ctx.quadraticCurveTo(x, y, x + rad, y);
+      ctx.closePath();
+    }
+
+    function drawWobblyLine(x1, y1, x2, y2, frame, salt, amp) {
+      const a = amp === undefined ? LOOK.wobble : amp;
+      const dist = Math.hypot(x2 - x1, y2 - y1);
+      const steps = Math.max(4, Math.min(18, Math.floor(dist / 35)));
+      const seed = boilSeed(frame, salt);
+      const nx = dist ? -(y2 - y1) / dist : 0;
+      const ny = dist ? (x2 - x1) / dist : 0;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      for (let i = 1; i < steps; i++) {
+        const t = i / steps;
+        const j = (hash2(seed + i * 7, salt + i * 13) - 0.5) * 2 * a;
+        ctx.lineTo(lerp(x1, x2, t) + nx * j, lerp(y1, y2, t) + ny * j);
+      }
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+    }
+
+    function drawSketchCard(x, y, w, h, fill, stroke, shadowOffset, r) {
+      const off = shadowOffset || 8;
+      ctx.save();
+      roundRectPath(x + off, y + off, w, h, r || 14);
+      ctx.fillStyle = PAL.ink;
+      ctx.fill();
+
+      roundRectPath(x, y, w, h, r || 14);
+      ctx.fillStyle = fill || PAL.white;
+      ctx.fill();
+      ctx.lineWidth = 3.5;
+      ctx.strokeStyle = stroke || PAL.ink;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawBadgeText(x, y, text, bg, fg, fontSpec, frame, salt, align) {
+      ctx.save();
+      ctx.font = fontSpec || '700 22px system-ui, -apple-system, sans-serif';
+      const m = ctx.measureText(text);
+      const pw = m.width + 36;
+      const ph = 42;
+      const bx = align === 'left' ? x : x - pw / 2;
+      const cx = bx + pw / 2;
+      const by = y - ph / 2;
+      roundRectPath(bx + 4, by + 4, pw, ph, 10);
+      ctx.fillStyle = PAL.ink;
+      ctx.fill();
+      roundRectPath(bx, by, pw, ph, 10);
+      ctx.fillStyle = bg || PAL.goldSoft;
+      ctx.fill();
+      ctx.lineWidth = 2.8;
+      ctx.strokeStyle = PAL.ink;
+      ctx.stroke();
+
+      ctx.fillStyle = fg || PAL.ink;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, cx, y + 1);
+      ctx.restore();
+      claim(bx, by, pw, ph, 'text', text);
+    }
+
+    function drawTitleBlock(x, y, title, subtitle, align) {
+      ctx.save();
+      ctx.textAlign = align || 'left';
+      ctx.textBaseline = 'top';
+      ctx.font = '700 58px Georgia, "Times New Roman", serif';
+      const tm = ctx.measureText(title);
+      const tx = align === 'center' ? x - tm.width / 2 : x;
+      ctx.fillStyle = PAL.navy;
+      ctx.fillText(title, x, y);
+      claim(tx, y, tm.width, 64, 'text', title);
+
+      if (subtitle) {
+        ctx.font = '500 26px system-ui, -apple-system, sans-serif';
+        const sm = ctx.measureText(subtitle);
+        const sx = align === 'center' ? x - sm.width / 2 : x;
+        ctx.fillStyle = PAL.muted;
+        ctx.fillText(subtitle, x, y + 72);
+        claim(sx, y + 72, sm.width, 32, 'text', subtitle);
+      }
+      ctx.restore();
+    }
+
+    function drawVectorFlag(x, y, code, w, h) {
+      ctx.save();
+      roundRectPath(x, y, w, h, 4);
+      ctx.clip();
+      if (code === 'TN') {
+        ctx.fillStyle = '#E70013'; ctx.fillRect(x, y, w, h);
+        ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2, h * 0.28, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#E70013'; ctx.beginPath(); ctx.arc(x + w * 0.53, y + h / 2, h * 0.21, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(x + w * 0.57, y + h / 2, h * 0.16, 0, Math.PI * 2); ctx.fill();
+      } else if (code === 'FR') {
+        ctx.fillStyle = '#002395'; ctx.fillRect(x, y, w / 3, h);
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(x + w / 3, y, w / 3, h);
+        ctx.fillStyle = '#ED2939'; ctx.fillRect(x + 2 * w / 3, y, w / 3, h);
+      } else if (code === 'DE') {
+        ctx.fillStyle = '#000000'; ctx.fillRect(x, y, w, h / 3);
+        ctx.fillStyle = '#DD0000'; ctx.fillRect(x, y + h / 3, w, h / 3);
+        ctx.fillStyle = '#FFCE00'; ctx.fillRect(x, y + 2 * h / 3, w, h / 3);
+      } else if (code === 'IT') {
+        ctx.fillStyle = '#009246'; ctx.fillRect(x, y, w / 3, h);
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(x + w / 3, y, w / 3, h);
+        ctx.fillStyle = '#CE2B37'; ctx.fillRect(x + 2 * w / 3, y, w / 3, h);
+      } else if (code === 'CA') {
+        ctx.fillStyle = '#D80621'; ctx.fillRect(x, y, w * 0.25, h);
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(x + w * 0.25, y, w * 0.5, h);
+        ctx.fillStyle = '#D80621'; ctx.fillRect(x + w * 0.75, y, w * 0.25, h);
+        ctx.beginPath();
+        ctx.moveTo(x + w * 0.5, y + h * 0.22);
+        ctx.lineTo(x + w * 0.58, y + h * 0.48);
+        ctx.lineTo(x + w * 0.66, y + h * 0.45);
+        ctx.lineTo(x + w * 0.56, y + h * 0.68);
+        ctx.lineTo(x + w * 0.53, y + h * 0.82);
+        ctx.lineTo(x + w * 0.47, y + h * 0.82);
+        ctx.lineTo(x + w * 0.44, y + h * 0.68);
+        ctx.lineTo(x + w * 0.34, y + h * 0.45);
+        ctx.lineTo(x + w * 0.42, y + h * 0.48);
+        ctx.closePath();
+        ctx.fill();
+      } else if (code === 'GB') {
+        ctx.fillStyle = '#012169'; ctx.fillRect(x, y, w, h);
+        ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = h * 0.2;
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w, y + h); ctx.moveTo(x + w, y); ctx.lineTo(x, y + h); ctx.stroke();
+        ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = h * 0.32;
+        ctx.beginPath(); ctx.moveTo(x + w / 2, y); ctx.lineTo(x + w / 2, y + h); ctx.moveTo(x, y + h / 2); ctx.lineTo(x + w, y + h / 2); ctx.stroke();
+        ctx.strokeStyle = '#C8102E'; ctx.lineWidth = h * 0.18;
+        ctx.beginPath(); ctx.moveTo(x + w / 2, y); ctx.lineTo(x + w / 2, y + h); ctx.moveTo(x, y + h / 2); ctx.lineTo(x + w, y + h / 2); ctx.stroke();
+      } else if (code === 'CH') {
+        ctx.fillStyle = '#D52B1E'; ctx.fillRect(x, y, w, h);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(x + w * 0.42, y + h * 0.2, w * 0.16, h * 0.6);
+        ctx.fillRect(x + w * 0.3, y + h * 0.38, w * 0.4, h * 0.24);
+      } else if (code === 'ES') {
+        ctx.fillStyle = '#AA151B'; ctx.fillRect(x, y, w, h * 0.25);
+        ctx.fillStyle = '#F1BF00'; ctx.fillRect(x, y + h * 0.25, w, h * 0.5);
+        ctx.fillStyle = '#AA151B'; ctx.fillRect(x, y + h * 0.75, w, h * 0.25);
+        ctx.fillStyle = '#AA151B'; ctx.fillRect(x + w * 0.22, y + h * 0.34, w * 0.12, h * 0.32);
+      } else {
+        ctx.fillStyle = PAL.cobalt; ctx.fillRect(x, y, w, h);
+        ctx.strokeStyle = PAL.gold; ctx.lineWidth = 2; ctx.strokeRect(x + 4, y + 4, w - 8, h - 8);
+      }
+      ctx.restore();
+      ctx.save();
+      roundRectPath(x, y, w, h, 4);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = PAL.ink;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // ==================== 5. SHARED PAPER BACKGROUND & CAMERA ====================
+    function drawPaperBackground(frame) {
+      ctx.fillStyle = PAL.paper;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle architectural grid
+      ctx.strokeStyle = PAL.grid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 48) {
+        ctx.moveTo(x, 0); ctx.lineTo(x, H);
+      }
+      for (let y = 0; y <= H; y += 48) {
+        ctx.moveTo(0, y); ctx.lineTo(W, y);
+      }
+      ctx.stroke();
+
+      // Subtle paper grain dots (deterministic, static pattern)
+      ctx.fillStyle = 'rgba(22, 32, 50, 0.045)';
+      for (let i = 0; i < 160; i++) {
+        const px = Math.floor(hash2(i * 17, 11) * W);
+        const py = Math.floor(hash2(i * 23, 37) * H);
+        ctx.fillRect(px, py, 2, 2);
+      }
+    }
+
+    function withCamera(shot, localT, fn) {
+      const e = easeInOutCubic(localT);
+      const camX = lerp(shot.cam.x0, shot.cam.x1, e);
+      const camY = lerp(shot.cam.y0, shot.cam.y1, e);
+      const camZ = lerp(shot.cam.z0, shot.cam.z1, e);
+      ctx.save();
+      ctx.translate(W / 2 + camX, H / 2 + camY);
+      ctx.scale(camZ, camZ);
+      ctx.translate(-W / 2, -H / 2);
+      fn();
+      ctx.restore();
+    }
+
+    // ==================== 6. CHARACTER & ILLUSTRATION HELPERS ====================
+    // Explicit back-to-front draw order with rounded forms (per animation_SKILL.md)
+    function drawStudentCharacter(cx, cy, scale, frame, reachProgress) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+
+      const bob = Math.sin((frame / BEAT_FRAMES) * Math.PI) * 4;
+      const armReach = easeOutCubic(reachProgress);
+
+      // 1. Back hair (drawn first)
+      ctx.fillStyle = '#1D2433';
+      roundRectPath(-56, -188 + bob, 112, 92, 46);
+      ctx.fill();
+
+      // 2. Torso (rounded hoodie form)
+      ctx.fillStyle = PAL.navy;
+      ctx.strokeStyle = PAL.ink;
+      ctx.lineWidth = 4;
+      roundRectPath(-84, -76 + bob * 0.5, 168, 178, 44);
+      ctx.fill();
+      ctx.stroke();
+
+      // Gold collar detail
+      ctx.fillStyle = PAL.gold;
+      roundRectPath(-34, -76 + bob * 0.5, 68, 22, 11);
+      ctx.fill();
+      ctx.stroke();
+
+      // 3. Neck
+      ctx.fillStyle = '#E8B892';
+      roundRectPath(-20, -104 + bob * 0.8, 40, 36, 16);
+      ctx.fill();
+      ctx.stroke();
+
+      // 4. Head (ellipse, rounded)
+      ctx.beginPath();
+      ctx.ellipse(0, -142 + bob, 50, 56, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#F2C6A0';
+      ctx.fill();
+      ctx.stroke();
+
+      // 5. Face features (eyes + warm smile)
+      ctx.fillStyle = PAL.ink;
+      ctx.beginPath();
+      ctx.ellipse(-18, -144 + bob, 5, 6.5, 0, 0, Math.PI * 2);
+      ctx.ellipse(18, -144 + bob, 5, 6.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = PAL.ink;
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(0, -124 + bob, 15, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+
+      // 6. Front hair + graduation cap accent
+      ctx.fillStyle = '#1D2433';
+      ctx.beginPath();
+      ctx.ellipse(-6, -184 + bob, 50, 22, -0.1, Math.PI, Math.PI * 2);
+      ctx.fill();
+
+      // Cap top
+      ctx.fillStyle = PAL.navyDeep;
+      ctx.strokeStyle = PAL.ink;
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(0, -222 + bob);
+      ctx.lineTo(74, -198 + bob);
+      ctx.lineTo(0, -176 + bob);
+      ctx.lineTo(-74, -198 + bob);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Gold tassel
+      ctx.strokeStyle = PAL.gold;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(46, -192 + bob);
+      ctx.quadraticCurveTo(64, -170 + bob, 56, -146 + bob);
+      ctx.stroke();
+
+      // 7. Left resting arm + right reaching arm & rounded hands
+      ctx.strokeStyle = PAL.navy;
+      ctx.lineWidth = 26;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-64, -36 + bob * 0.5);
+      ctx.quadraticCurveTo(-92, 18, -72, 68 + bob * 0.2);
+      ctx.stroke();
+
+      ctx.strokeStyle = PAL.ink;
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.ellipse(-70, 72 + bob * 0.2, 16, 13, 0.2, 0, Math.PI * 2);
+      ctx.fillStyle = '#F2C6A0';
+      ctx.fill();
+      ctx.stroke();
+
+      const handX = lerp(92, 138, armReach);
+      const handY = lerp(22, -16, armReach) + bob * 0.4;
+      ctx.strokeStyle = PAL.navy;
+      ctx.lineWidth = 28;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(64, -40 + bob * 0.5);
+      ctx.quadraticCurveTo(96, -10, handX, handY);
+      ctx.stroke();
+
+      ctx.strokeStyle = PAL.ink;
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.ellipse(handX, handY, 17, 14, -0.2, 0, Math.PI * 2);
+      ctx.fillStyle = '#F2C6A0';
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.restore();
+      claim(cx - 95 * scale, cy - 230 * scale, 260 * scale, 330 * scale, 'actor', 'Étudiant StudyWay');
+    }
+
+    function drawCompassEmblem(cx, cy, radius, spinAngle, reveal) {
+      const r = radius * easeOutBack(reveal);
+      if (r <= 1) return;
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      // Outer gold halo
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 1.12, 0, Math.PI * 2);
+      ctx.fillStyle = PAL.goldSoft;
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = PAL.ink;
+      ctx.stroke();
+
+      // Compass dial
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.9, 0, Math.PI * 2);
+      ctx.fillStyle = PAL.white;
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = PAL.navy;
+      ctx.stroke();
+
+      // Cardinal ticks
+      for (let i = 0; i < 8; i++) {
+        const a = (i * Math.PI) / 4;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * r * 0.72, Math.sin(a) * r * 0.72);
+        ctx.lineTo(Math.cos(a) * r * 0.86, Math.sin(a) * r * 0.86);
+        ctx.lineWidth = i % 2 === 0 ? 4 : 2;
+        ctx.strokeStyle = PAL.navy;
+        ctx.stroke();
+      }
+
+      // Rotating compass needle
+      ctx.save();
+      ctx.rotate(spinAngle);
+      ctx.beginPath();
+      ctx.moveTo(0, -r * 0.65);
+      ctx.lineTo(r * 0.16, 0);
+      ctx.lineTo(-r * 0.16, 0);
+      ctx.closePath();
+      ctx.fillStyle = PAL.terracotta;
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = PAL.ink;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(0, r * 0.65);
+      ctx.lineTo(r * 0.16, 0);
+      ctx.lineTo(-r * 0.16, 0);
+      ctx.closePath();
+      ctx.fillStyle = PAL.navy;
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.11, 0, Math.PI * 2);
+      ctx.fillStyle = PAL.gold;
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.restore();
+      claim(cx - r * 1.15, cy - r * 1.15, r * 2.3, r * 2.3, 'object', 'Boussole');
+    }
+
+    // ==================== 7. SCENE RENDERERS (SHOTS 1..5) ====================
+    function drawShot1Intro(frame, localF) {
+      const t = localF / 105;
+
+      // Stylized Tunis / Sidi Bou Said horizon silhouette in background
+      ctx.save();
+      ctx.strokeStyle = 'rgba(5, 41, 84, 0.22)';
+      ctx.lineWidth = 3;
+      const archY = 580;
+      for (let i = 0; i < 4; i++) {
+        const ax = 150 + i * 240;
+        ctx.beginPath();
+        ctx.moveTo(ax, archY);
+        ctx.lineTo(ax, archY - 120);
+        ctx.arc(ax + 70, archY - 120, 70, Math.PI, 0);
+        ctx.lineTo(ax + 140, archY);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Desk surface
+      ctx.fillStyle = PAL.paperDark;
+      ctx.fillRect(0, 790, W, 290);
+      ctx.strokeStyle = PAL.ink;
+      ctx.lineWidth = 4;
+      drawWobblyLine(0, 790, W, 790, frame, 1, 1.8);
+
+      // Header title & badge
+      drawBadgeText(130, 120, 'TUNISIE -> MONDE · 29 DESTINATIONS', PAL.sky, PAL.navy, '700 20px "Courier New", monospace', frame, 2, 'left');
+      drawTitleBlock(130, 180, 'De Tunis vers le monde', 'Un seul espace pour préparer vos études à l\'étranger', 'left');
+
+      // Student character + Tunisian flag card on desk
+      drawStudentCharacter(490, 700, 1.28, frame, clamp((localF - 15) / 40, 0, 1));
+
+      // Golden Compass revealing on beat 2 (frame 30)
+      const compProg = clamp((localF - 20) / 30, 0, 1);
+      const spin = lerp(-2.2, 0.42, easeOutCubic(clamp((localF - 22) / 55, 0, 1)));
+      drawCompassEmblem(1150, 560, 165, spin, compProg);
+
+      // Floating passport / Tunisia card
+      const cardPop = easeOutBack(clamp((localF - 40) / 28, 0, 1));
+      if (cardPop > 0.05) {
+        ctx.save();
+        ctx.translate(1590, 620);
+        ctx.scale(cardPop, cardPop);
+        drawSketchCard(-160, -90, 320, 180, PAL.white, PAL.ink, 8, 16);
+        drawVectorFlag(-130, -60, 'TN', 78, 52);
+        ctx.fillStyle = PAL.navy;
+        ctx.font = '700 24px system-ui, sans-serif';
+        ctx.fillText('Départ Tunis', -30, -34);
+        ctx.fillStyle = PAL.muted;
+        ctx.font = '500 18px system-ui, sans-serif';
+        ctx.fillText('Bac & Licence TN', -30, -4);
+        ctx.fillStyle = PAL.gold;
+        ctx.font = '700 18px "Courier New", monospace';
+        ctx.fillText('45 FORMATIONS', -130, 54);
+        ctx.restore();
+        claim(1430, 530, 320, 180, 'card', 'Carte Tunis');
+      }
+    }
+
+    function drawShot2Maze(frame, localF) {
+      drawBadgeText(130, 115, 'DÉMARCHES OFFICIELLES STRUCTURÉES', PAL.goldSoft, PAL.ink, '700 20px "Courier New", monospace', frame, 4, 'left');
+      drawTitleBlock(130, 172, 'Fini le flou administratif', 'Procédures vérifiées pour chaque portail officiel', 'left');
+
+      // Origin hub on left (Tunis)
+      const hubX = 290, hubY = 610;
+      drawSketchCard(hubX - 135, hubY - 95, 270, 190, PAL.navy, PAL.ink, 8, 18);
+      drawVectorFlag(hubX - 42, hubY - 64, 'TN', 84, 56);
+      ctx.fillStyle = PAL.white;
+      ctx.textAlign = 'center';
+      ctx.font = '700 24px system-ui, sans-serif';
+      ctx.fillText('Tunis · StudyWay', hubX, hubY + 28);
+      ctx.fillStyle = PAL.gold;
+      ctx.font = '600 17px "Courier New", monospace';
+      ctx.fillText('41 UNIVERSITÉS', hubX, hubY + 62);
+      claim(hubX - 135, hubY - 95, 270, 190, 'object', 'Hub Tunis');
+
+      const dests = [
+        { code: 'FR', name: 'France',     sub: 'Campus France · 7 380 €/an',  y: 340, appear: 12, color: PAL.sky },
+        { code: 'DE', name: 'Allemagne',  sub: 'Uni-Assist · Sperrkonto 11 904 €', y: 505, appear: 32, color: PAL.goldSoft },
+        { code: 'IT', name: 'Italie',     sub: 'Universitaly · Bourses DSU',  y: 670, appear: 52, color: PAL.sageSoft },
+        { code: 'CA', name: 'Canada',     sub: 'CAQ Québec & Permis IRCC',    y: 835, appear: 72, color: PAL.coralSoft }
+      ];
+
+      dests.forEach((d, idx) => {
+        const lineP = easeOutCubic(clamp((localF - d.appear + 10) / 26, 0, 1));
+        const cardP = easeOutBack(clamp((localF - d.appear) / 22, 0, 1));
+        const targetX = 760;
+
+        // Animated connecting curve
+        if (lineP > 0.01) {
+          ctx.save();
+          ctx.strokeStyle = PAL.navy;
+          ctx.lineWidth = 4.5;
+          ctx.setLineDash([12, 8]);
+          ctx.beginPath();
+          const cx1 = lerp(hubX + 135, targetX, lineP);
+          ctx.moveTo(hubX + 135, hubY);
+          ctx.bezierCurveTo(hubX + 310, hubY, hubX + 310, d.y, cx1, lerp(hubY, d.y, lineP));
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Destination card
+        if (cardP > 0.05) {
+          ctx.save();
+          ctx.translate(targetX + 265, d.y);
+          ctx.scale(cardP, cardP);
+          drawSketchCard(-265, -58, 530, 116, d.color, PAL.ink, 6, 14);
+          drawVectorFlag(-238, -28, d.code, 76, 52);
+          ctx.textAlign = 'left';
+          ctx.fillStyle = PAL.ink;
+          ctx.font = '700 26px system-ui, sans-serif';
+          ctx.fillText(d.name, -142, -10);
+          ctx.fillStyle = PAL.muted;
+          ctx.font = '600 18px system-ui, sans-serif';
+          ctx.fillText(d.sub, -142, 24);
+          ctx.restore();
+          claim(targetX, d.y - 58, 530, 116, 'card', d.name);
+        }
+      });
+
+      // Right summary pill
+      const sumP = easeOutBack(clamp((localF - 80) / 25, 0, 1));
+      if (sumP > 0.05) {
+        ctx.save();
+        ctx.translate(1590, 590);
+        ctx.scale(sumP, sumP);
+        drawSketchCard(-185, -165, 370, 330, PAL.white, PAL.ink, 9, 18);
+        drawVectorFlag(-140, -120, 'GB', 68, 44);
+        drawVectorFlag(-40,  -120, 'CH', 68, 44);
+        drawVectorFlag(60,   -120, 'ES', 68, 44);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = PAL.navy;
+        ctx.font = '700 72px Georgia, serif';
+        ctx.fillText('+25', 0, 0);
+        ctx.fillStyle = PAL.ink;
+        ctx.font = '700 24px system-ui, sans-serif';
+        ctx.fillText('Autres destinations', 0, 46);
+        ctx.fillStyle = PAL.muted;
+        ctx.font = '500 19px system-ui, sans-serif';
+        ctx.fillText('Royaume-Uni, Suisse, Japon,', 0, 86);
+        ctx.fillText('Pays-Bas, Corée, EAU...', 0, 114);
+        ctx.restore();
+        claim(1405, 425, 370, 330, 'card', '25 autres pays');
+      }
+    }
+
+    function drawShot3Match(frame, localF) {
+      drawBadgeText(130, 115, 'ALGORITHME & BUDGET RÉEL EN DINARS', PAL.sageSoft, PAL.sage, '700 20px "Courier New", monospace', frame, 7, 'left');
+      drawTitleBlock(130, 172, 'Score personnalisé & Coût en DT', 'Comparez vos chances et votre budget avant de postuler', 'left');
+
+      // Left Card: Compatibility Score Gauge
+      const leftX = 130, leftY = 325, leftW = 790, leftH = 610;
+      drawSketchCard(leftX, leftY, leftW, leftH, PAL.white, PAL.ink, 10, 18);
+      claim(leftX, leftY, leftW, leftH, 'card', 'Carte Score');
+
+      ctx.fillStyle = PAL.navy;
+      ctx.font = '700 30px system-ui, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('Compatibilité avec votre profil', leftX + 44, leftY + 56);
+
+      const gaugeProgress = easeOutCubic(clamp((localF - 10) / 45, 0, 1));
+      const scoreVal = Math.round(92 * gaugeProgress);
+      const gx = leftX + 210, gy = leftY + 320, gr = 145;
+
+      // Track ring
+      ctx.beginPath();
+      ctx.arc(gx, gy, gr, 0, Math.PI * 2);
+      ctx.lineWidth = 28;
+      ctx.strokeStyle = PAL.paperDark;
+      ctx.stroke();
+
+      // Active arc
+      ctx.beginPath();
+      ctx.arc(gx, gy, gr, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (scoreVal / 100));
+      ctx.lineWidth = 28;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = PAL.sage;
+      ctx.stroke();
+
+      ctx.fillStyle = PAL.ink;
+      ctx.textAlign = 'center';
+      ctx.font = '700 72px Georgia, serif';
+      ctx.fillText(scoreVal + '%', gx, gy + 16);
+      ctx.fillStyle = PAL.muted;
+      ctx.font = '600 18px "Courier New", monospace';
+      ctx.fillText('MATCH OPTIMAL', gx, gy + 56);
+
+      // Criteria bars on right side of left card
+      const bars = [
+        { label: 'Moyenne (14.2/20)', pct: 0.92, col: PAL.sage },
+        { label: 'Langue (C1 / B2)',  pct: 0.88, col: PAL.cobalt },
+        { label: 'Domaine & Niveau',  pct: 0.96, col: PAL.gold },
+        { label: 'Budget familial',   pct: 0.84, col: PAL.terracotta }
+      ];
+      bars.forEach((b, i) => {
+        const bp = easeOutCubic(clamp((localF - 18 - i * 8) / 28, 0, 1));
+        const bx = leftX + 410, by = leftY + 170 + i * 98, bw = 330;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = PAL.ink;
+        ctx.font = '600 20px system-ui, sans-serif';
+        ctx.fillText(b.label, bx, by);
+
+        roundRectPath(bx, by + 16, bw, 22, 8);
+        ctx.fillStyle = PAL.paperDark;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = PAL.ink;
+        ctx.stroke();
+
+        roundRectPath(bx, by + 16, Math.max(16, bw * b.pct * bp), 22, 8);
+        ctx.fillStyle = b.col;
+        ctx.fill();
+      });
+
+      // Right Card: TND Budget Breakdown
+      const rightX = 990, rightY = 325, rightW = 800, rightH = 610;
+      drawSketchCard(rightX, rightY, rightW, rightH, PAL.paperDark, PAL.ink, 10, 18);
+      claim(rightX, rightY, rightW, rightH, 'card', 'Carte Budget');
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = PAL.navy;
+      ctx.font = '700 30px system-ui, sans-serif';
+      ctx.fillText('Simulation Budget (1 € ≈ 3,35 DT)', rightX + 44, rightY + 56);
+
+      const budgetP = easeOutCubic(clamp((localF - 25) / 45, 0, 1));
+      const tndTotal = Math.round(38450 * budgetP);
+      ctx.fillStyle = PAL.terracotta;
+      ctx.font = '700 62px Georgia, serif';
+      ctx.fillText(tndTotal.toLocaleString('fr-FR') + ' DT / an', rightX + 44, rightY + 140);
+
+      const items = [
+        { k: 'Logement & Cité U', v: '17 200 DT', w: 0.78, c: PAL.cobalt },
+        { k: 'Frais de scolarité', v: '12 600 DT', w: 0.58, c: PAL.gold },
+        { k: 'Alimentation & Transport', v: '6 850 DT', w: 0.36, c: PAL.sage },
+        { k: 'Visa, Assurance & Vol', v: '1 800 DT', w: 0.16, c: PAL.terracotta }
+      ];
+      items.forEach((it, i) => {
+        const ip = easeOutCubic(clamp((localF - 35 - i * 8) / 26, 0, 1));
+        const iy = rightY + 215 + i * 92;
+        ctx.fillStyle = PAL.ink;
+        ctx.font = '600 20px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(it.k, rightX + 44, iy);
+        ctx.textAlign = 'right';
+        ctx.font = '700 20px "Courier New", monospace';
+        ctx.fillText(it.v, rightX + rightW - 44, iy);
+
+        roundRectPath(rightX + 44, iy + 14, rightW - 88, 22, 8);
+        ctx.fillStyle = PAL.white;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = PAL.ink;
+        ctx.stroke();
+
+        roundRectPath(rightX + 44, iy + 14, Math.max(14, (rightW - 88) * it.w * ip), 22, 8);
+        ctx.fillStyle = it.c;
+        ctx.fill();
+      });
+    }
+
+    function drawShot4Flight(frame, localF) {
+      drawBadgeText(130, 115, 'SUIVI DES CANDIDATURES & DEADLINES', PAL.coralSoft, PAL.terracotta, '700 20px "Courier New", monospace', frame, 11, 'left');
+      drawTitleBlock(130, 172, 'De la candidature au visa accordé', 'Checklists consulaires & compte à rebours intégrés', 'left');
+
+      // Curved arc flight trajectory from Tunis (left) to Global Hub (right), clear above stamp cards
+      const p0 = { x: 220, y: 600 };
+      const p1 = { x: 960, y: 245 };
+      const p2 = { x: 1680, y: 460 };
+      const flightT = easeInOutCubic(clamp(localF / 100, 0, 1));
+
+      // Subtle origin/destination pins
+      ctx.save();
+      ctx.fillStyle = PAL.terracotta;
+      ctx.beginPath(); ctx.arc(p0.x, p0.y, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = PAL.ink; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.fillStyle = PAL.sage;
+      ctx.beginPath(); ctx.arc(p2.x, p2.y, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = PAL.navy;
+      ctx.font = '700 17px "Courier New", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillText('TUNIS (TUN)', p0.x, p0.y + 34);
+      ctx.fillText('CAMPUS MONDE', p2.x, p2.y + 34);
+      ctx.restore();
+      claim(p0.x - 65, p0.y + 34, 130, 22, 'text', 'TUNIS (TUN)');
+      claim(p2.x - 75, p2.y + 34, 150, 22, 'text', 'CAMPUS MONDE');
+
+      // Draw full dotted guide path
+      ctx.save();
+      ctx.strokeStyle = 'rgba(5, 41, 84, 0.25)';
+      ctx.lineWidth = 4;
+      ctx.setLineDash([14, 12]);
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.quadraticCurveTo(p1.x, p1.y, p2.x, p2.y);
+      ctx.stroke();
+
+      // Solid progress path up to flightT
+      ctx.setLineDash([]);
+      ctx.strokeStyle = PAL.gold;
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      for (let i = 0; i <= 40; i++) {
+        const s = (i / 40) * flightT;
+        const px = (1 - s) * (1 - s) * p0.x + 2 * (1 - s) * s * p1.x + s * s * p2.x;
+        const py = (1 - s) * (1 - s) * p0.y + 2 * (1 - s) * s * p1.y + s * s * p2.y;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Plane icon at flightT
+      const ax = (1 - flightT) * (1 - flightT) * p0.x + 2 * (1 - flightT) * flightT * p1.x + flightT * flightT * p2.x;
+      const ay = (1 - flightT) * (1 - flightT) * p0.y + 2 * (1 - flightT) * flightT * p1.y + flightT * flightT * p2.y;
+      const dx = 2 * (1 - flightT) * (p1.x - p0.x) + 2 * flightT * (p2.x - p1.x);
+      const dy = 2 * (1 - flightT) * (p1.y - p0.y) + 2 * flightT * (p2.y - p1.y);
+      const angle = Math.atan2(dy, dx);
+
+      ctx.save();
+      ctx.translate(ax, ay);
+      ctx.rotate(angle);
+      ctx.beginPath();
+      ctx.moveTo(36, 0);
+      ctx.lineTo(-22, -20);
+      ctx.lineTo(-10, 0);
+      ctx.lineTo(-22, 20);
+      ctx.closePath();
+      ctx.fillStyle = PAL.navy;
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = PAL.ink;
+      ctx.stroke();
+      ctx.restore();
+      claim(ax - 32, ay - 26, 68, 52, 'object', 'Avion');
+
+      // 3 Stamp Cards landing on beats (frames 30, 60, 90 in shot -> global 375, 405, 435)
+      const stamps = [
+        { x: 410,  y: 795, title: '01 · Dossier & Tests',    tag: 'ADMISSION REÇUE ✓', appear: 28, bg: PAL.sky },
+        { x: 960,  y: 760, title: '02 · Finances & BCT',     tag: 'ATTESTATION BCT ✓', appear: 58, bg: PAL.goldSoft },
+        { x: 1510, y: 795, title: '03 · Démarche Visa',      tag: 'VISA ACCORDÉ ✓',    appear: 86, bg: PAL.sageSoft }
+      ];
+      stamps.forEach((st, idx) => {
+        const p = easeOutBack(clamp((localF - st.appear) / 18, 0, 1));
+        if (p <= 0.05) return;
+        ctx.save();
+        ctx.translate(st.x, st.y);
+        ctx.scale(p, p);
+        drawSketchCard(-210, -85, 420, 170, PAL.white, PAL.ink, 8, 16);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = PAL.navy;
+        ctx.font = '700 24px system-ui, sans-serif';
+        ctx.fillText(st.title, 0, -24);
+        roundRectPath(-165, 6, 330, 50, 10);
+        ctx.fillStyle = st.bg;
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = PAL.ink;
+        ctx.stroke();
+        ctx.fillStyle = PAL.ink;
+        ctx.font = '700 20px "Courier New", monospace';
+        ctx.fillText(st.tag, 0, 38);
+        ctx.restore();
+        claim(st.x - 210, st.y - 85, 420, 170, 'card', st.title);
+      });
+    }
+
+    function drawShot5Lockup(frame, localF) {
+      const p = easeOutBack(clamp(localF / 28, 0, 1));
+
+      // Center compass emblem
+      drawCompassEmblem(W / 2, 345, 130, 0.35 + Math.sin(localF * 0.06) * 0.08, p);
+
+      // Lockup Title
+      ctx.save();
+      ctx.globalAlpha = clamp(localF / 18, 0, 1);
+      drawTitleBlock(W / 2, 535, 'StudyWay Tunisie', 'Votre projet d\'études à l\'étranger, en toute sérénité.', 'center');
+
+      // Metrics strip
+      const chips = [
+        { text: '45 Formations', bg: PAL.sky, x: W / 2 - 360 },
+        { text: '41 Universités', bg: PAL.goldSoft, x: W / 2 },
+        { text: '29 Destinations', bg: PAL.sageSoft, x: W / 2 + 360 }
+      ];
+      chips.forEach((ch, idx) => {
+        const cp = easeOutBack(clamp((localF - 14 - idx * 6) / 18, 0, 1));
+        if (cp > 0.05) {
+          ctx.save();
+          ctx.translate(ch.x, 735);
+          ctx.scale(cp, cp);
+          ctx.translate(-ch.x, -735);
+          drawBadgeText(ch.x, 735, ch.text, ch.bg, PAL.ink, '700 24px system-ui, sans-serif', frame, 20 + idx);
+          ctx.restore();
+        }
+      });
+
+      drawBadgeText(W / 2, 875, 'studyway.tn · Découvrir le catalogue →', PAL.navy, PAL.white, '700 24px "Courier New", monospace', frame, 30);
+      ctx.restore();
+    }
+
+    // ==================== 8. MASTER PURE RENDER FUNCTION ====================
+    function draw(frameInput) {
+      const frame = clamp(Math.round(frameInput), 0, TOTAL_FRAMES - 1);
+      resetLayout();
+
+      // Background
+      drawPaperBackground(frame);
+
+      // Active shot
+      const shot = SHOTS.find(s => frame >= s.start && frame < s.end) || SHOTS[SHOTS.length - 1];
+      const localF = frame - shot.start;
+      const localT = localF / Math.max(1, shot.end - shot.start);
+
+      withCamera(shot, localT, () => {
+        if (shot.id === 'S1') drawShot1Intro(frame, localF);
+        else if (shot.id === 'S2') drawShot2Maze(frame, localF);
+        else if (shot.id === 'S3') drawShot3Match(frame, localF);
+        else if (shot.id === 'S4') drawShot4Flight(frame, localF);
+        else drawShot5Lockup(frame, localF);
+      });
+
+      // Subtle footer timeline progress line on canvas
+      const pct = frame / (TOTAL_FRAMES - 1);
+      ctx.fillStyle = 'rgba(5, 41, 84, 0.14)';
+      ctx.fillRect(0, H - 8, W, 8);
+      ctx.fillStyle = PAL.gold;
+      ctx.fillRect(0, H - 8, W * pct, 8);
+
+      window.LAYOUT = { frame, shot: shot.id, boxes: claimedBoxes };
+      return window.LAYOUT;
+    }
+
+    // ==================== 9. WEB AUDIO SYNTHESIZED SOUNDTRACK ====================
+    const Sound = {
+      ctx: null,
+      enabled: true,
+      lastBeatTriggered: -1,
+      triggeredEvents: new Set(),
+
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      },
+
+      tone(freq, dur, type, gainVal) {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = type || 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(gainVal || 0.08, now + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(g);
+        g.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      },
+
+      tick(frame) {
+        if (!this.enabled || !this.ctx) return;
+        const beat = Math.floor(frame / BEAT_FRAMES);
+        if (beat !== this.lastBeatTriggered) {
+          this.lastBeatTriggered = beat;
+          // Warm acoustic arpeggio scale (D minor / F major / C major / A minor)
+          const notes = [293.66, 349.23, 440.00, 523.25, 392.00, 440.00, 329.63, 293.66];
+          this.tone(notes[beat % notes.length], 0.38, 'triangle', 0.055);
+          if (beat % 2 === 0) this.tone(110, 0.14, 'sine', 0.05);
+        }
+        for (const ev of EVENTS) {
+          if (Math.abs(frame - ev.frame) <= 1 && !this.triggeredEvents.has(ev.frame)) {
+            this.triggeredEvents.add(ev.frame);
+            if (ev.sfx === 'chime') this.tone(880, 0.32, 'sine', 0.06);
+            else if (ev.sfx === 'pop') this.tone(620, 0.12, 'triangle', 0.065);
+            else if (ev.sfx === 'stamp') this.tone(150, 0.18, 'square', 0.045);
+            else if (ev.sfx === 'chord') { this.tone(523.25, 0.7, 'triangle', 0.06); this.tone(659.25, 0.7, 'sine', 0.05); }
+          }
+        }
+      },
+
+      reset() {
+        this.lastBeatTriggered = -1;
+        this.triggeredEvents.clear();
+      }
+    };
+
+    // ==================== 10. PLAYER & DETERMINISTIC SEEK API ====================
+    let currentFrame = 0;
+    let isPlaying = true;
+    let playStartTs = null;
+    let playStartFrame = 0;
+
+    const scrubber = document.getElementById('scrubber');
+    const timecode = document.getElementById('timecode');
+    const btnPlay = document.getElementById('btn-play');
+    const btnSound = document.getElementById('btn-sound');
+    const audioHint = document.getElementById('audio-hint');
+
+    function updateHud(frame) {
+      scrubber.value = frame;
+      const sec = (frame / FPS).toFixed(1).padStart(4, '0');
+      timecode.textContent = `${sec}s / ${DURATION_SEC.toFixed(1)}s`;
+      btnPlay.textContent = isPlaying ? '⏸ Pause' : '▶ Play';
+    }
+
+    function renderFrame(frame) {
+      currentFrame = clamp(Math.round(frame), 0, TOTAL_FRAMES - 1);
+      draw(currentFrame);
+      updateHud(currentFrame);
+    }
+
+    function loop(ts) {
+      if (isPlaying) {
+        if (playStartTs === null) playStartTs = ts;
+        const elapsed = (ts - playStartTs) / 1000;
+        const nextFrame = Math.floor(playStartFrame + elapsed * FPS);
+        if (nextFrame >= TOTAL_FRAMES) {
+          playStartTs = ts;
+          playStartFrame = 0;
+          Sound.reset();
+          renderFrame(0);
+        } else {
+          renderFrame(nextFrame);
+          Sound.tick(nextFrame);
+        }
+      }
+      requestAnimationFrame(loop);
+    }
+
+    // Exposed deterministic seek API for headless rendering & layout checks
+    window.seekFrame = function (frame) {
+      isPlaying = false;
+      renderFrame(frame);
+      return window.LAYOUT;
+    };
+    window.drawFrame = draw;
+
+    function togglePlay() {
+      Sound.init();
+      audioHint.classList.add('muted-hidden');
+      isPlaying = !isPlaying;
+      if (isPlaying) {
+        playStartTs = null;
+        playStartFrame = currentFrame >= TOTAL_FRAMES - 1 ? 0 : currentFrame;
+        if (playStartFrame === 0) Sound.reset();
+      }
+      updateHud(currentFrame);
+    }
+
+    canvas.addEventListener('click', togglePlay);
+    btnPlay.addEventListener('click', togglePlay);
+    btnSound.addEventListener('click', () => {
+      Sound.init();
+      audioHint.classList.add('muted-hidden');
+      Sound.enabled = !Sound.enabled;
+      btnSound.textContent = Sound.enabled ? '🔊 Son : ON' : '🔇 Son : OFF';
+    });
+    scrubber.addEventListener('input', () => {
+      isPlaying = false;
+      Sound.reset();
+      renderFrame(Number(scrubber.value));
+    });
+
+    // Initial deterministic draw & optional ?frame=N seek for still inspection
+    const qFrame = new URLSearchParams(window.location.search).get('frame');
+    if (qFrame !== null && !Number.isNaN(Number(qFrame))) {
+      isPlaying = false;
+      audioHint.classList.add('muted-hidden');
+      renderFrame(Number(qFrame));
+    } else {
+      renderFrame(0);
+      requestAnimationFrame(loop);
+    }
+  })();
+  </script>
+</body>
+</html>
